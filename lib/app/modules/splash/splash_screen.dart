@@ -4,6 +4,7 @@ import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/data/local/secure_storage/secure_storage.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -14,7 +15,6 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -22,20 +22,20 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   time() async {
-      Timer(
-        const Duration(seconds: 3),
-        () async {
-          // await SecureStorage.deleteAll();
+    Timer(
+      const Duration(seconds: 3),
+      () async {
+        // await SecureStorage.deleteAll();
 
-          String isLoggedIn = await SecureStorage.readSecureData(AppValues.IS_LOGGED_IN);
-          if (isLoggedIn == '1') {
-            Get.offNamed(RouterName.home);
-          } else {
-            Get.offNamed(RouterName.login);
-          }
-        },
-      );
-
+        String isLoggedIn =
+            await SecureStorage.readSecureData(AppValues.IS_LOGGED_IN);
+        if (isLoggedIn == '1') {
+          Get.offNamed(RouterName.home);
+        } else {
+          Get.offNamed(RouterName.login);
+        }
+      },
+    );
   }
 
   @override
@@ -52,10 +52,13 @@ class _SplashScreenState extends State<SplashScreen> {
                 alignment: Alignment.center,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 40),
-                  // child: Image.asset(
-                  //   'assets/image/logo1.png',
-                  //   height: 146,
-                  // ),
+                  child: Text(
+                    "SHARE DOCS",
+                    style: TextStyle(
+                      fontSize: 28.r,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
             ],

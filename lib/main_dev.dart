@@ -7,12 +7,9 @@ import 'app/my_app/views/my_app.dart';
 
 void main() {
   EnvConfig devConfig = EnvConfig(
-    appName: "TripAid",
-    baseUrl: "https://api.tripaid.co.uk/",
-    // baseUrl: "http://43.204.8.145:8001/",
-    chatBaseUrl: "https://api.tripaid.co.uk/",
-
-    // baseUrl: "http://43.204.8.145:4000/",
+    appName: "Share Docs",
+    baseUrl: "https://api/",
+    chatBaseUrl: "https://api/",
     shouldCollectCrashLog: true,
   );
 
