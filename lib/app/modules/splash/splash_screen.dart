@@ -18,7 +18,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // time();
+    time();
   }
 
   time() async {
@@ -32,7 +32,7 @@ class _SplashScreenState extends State<SplashScreen> {
         if (isLoggedIn == '1') {
           Get.offNamed(RouterName.home);
         } else {
-          Get.offNamed(RouterName.login);
+          Get.offNamed(RouterName.intro);
         }
       },
     );
@@ -51,11 +51,11 @@ class _SplashScreenState extends State<SplashScreen> {
               Align(
                 alignment: Alignment.center,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 40),
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Text(
-                    "SHARE DOCS",
+                    "SHARe Docs",
                     style: TextStyle(
-                      fontSize: 28.r,
+                      fontSize: 44.r,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
