@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_controller.dart';
 import 'package:document_management_system/app/data/repository/repository.dart';
+import 'package:document_management_system/app/routes/router_name.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
@@ -39,6 +40,8 @@ class RegisterController extends BaseController {
       showErrorSnackBar("Please enter phone");
     } else {
       //success register api
+      FocusManager.instance.primaryFocus?.unfocus();
+      Get.toNamed(RouterName.verifyOtp);
     }
   }
 }

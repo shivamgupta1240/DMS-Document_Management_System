@@ -1,12 +1,22 @@
+import 'package:document_management_system/app/modules/dashboard/dashboard_binding.dart';
+import 'package:document_management_system/app/modules/dashboard/dashboard_screen.dart';
+import 'package:document_management_system/app/modules/file/file_binding.dart';
+import 'package:document_management_system/app/modules/file/file_screen.dart';
 import 'package:document_management_system/app/modules/forget_password/forget_password_binding.dart';
 import 'package:document_management_system/app/modules/forget_password/forget_password_screen.dart';
 import 'package:document_management_system/app/modules/intro/intro_binding.dart';
 import 'package:document_management_system/app/modules/intro/intro_screen.dart';
 import 'package:document_management_system/app/modules/login/login_binding.dart';
 import 'package:document_management_system/app/modules/login/login_screen.dart';
+import 'package:document_management_system/app/modules/profile/profile_binding.dart';
+import 'package:document_management_system/app/modules/profile/profile_screen.dart';
+import 'package:document_management_system/app/modules/project/project_screen.dart';
 import 'package:document_management_system/app/modules/register/register_binding.dart';
 import 'package:document_management_system/app/modules/register/register_screen.dart';
 import 'package:document_management_system/app/modules/splash/splash_screen.dart';
+import 'package:document_management_system/app/modules/verify_otp/verify_otp_binding.dart';
+import 'package:document_management_system/app/modules/verify_otp/verify_otp_screen.dart';
+import 'package:document_management_system/app/my_app/views/main_view.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
 import 'package:get/get.dart';
 
@@ -19,6 +29,10 @@ class AppPages {
     GetPage(
       name: RouterName.splash,
       page: () => const SplashScreen(),
+    ),
+    GetPage(
+      name: RouterName.main,
+      page: () => MainView(),
     ),
     GetPage(
       name: RouterName.intro,
@@ -39,6 +53,31 @@ class AppPages {
       name: RouterName.forgetPassword,
       page: () => ForgetPasswordScreen(),
       binding: ForgetPasswordBinding(),
+    ),
+    GetPage(
+      name: RouterName.verifyOtp,
+      page: () => VerifyOtpScreen(),
+      binding: VerifyOtpBinding(),
+    ),
+    GetPage(
+      name: RouterName.dashboard,
+      page: () => DashboardScreen(),
+      binding: DashboardBinding(),
+    ),
+    GetPage(
+      name: RouterName.files,
+      page: () => FileScreen(),
+      binding: FileBinding(),
+    ),
+    GetPage(
+      name: RouterName.project,
+      page: () => ProjectScreen(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: RouterName.profile,
+      page: () => ProfileScreen(),
+      binding: ProfileBinding(),
     ),
   ];
 }

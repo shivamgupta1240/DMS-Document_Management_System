@@ -30,9 +30,10 @@ class _SplashScreenState extends State<SplashScreen> {
         String isLoggedIn =
             await SecureStorage.readSecureData(AppValues.IS_LOGGED_IN);
         if (isLoggedIn == '1') {
-          Get.offNamed(RouterName.home);
+          Get.offNamed(RouterName.main);
         } else {
-          Get.offNamed(RouterName.intro);
+          // Get.offNamed(RouterName.intro);
+          Get.offNamed(RouterName.main);
         }
       },
     );
