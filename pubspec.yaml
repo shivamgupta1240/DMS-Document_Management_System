@@ -45,3 +45,65 @@ flutter:
   assets:
     - assets/font/
     - assets/images/
+
+  fonts:
+    - family: Nexa-T-Black
+      fonts:
+        - asset: assets/font/Nexa-Black.ttf
+    - family: Nexa-T-Black-Italic
+      fonts:
+        - asset: assets/font/Nexa-Black-Italic.ttf
+    - family: Nexa-O-Bold
+      fonts:
+        - asset: assets/font/Nexa-Bold.otf
+    - family: Nexa-T-Bold
+      fonts:
+        - asset: assets/font/Nexa-Bold.ttf
+    - family: Nexa-T-Bold-Italic
+      fonts:
+        - asset: assets/font/Nexa-Bold-Italic.ttf
+    - family: Nexa-T-Book
+      fonts:
+        - asset: assets/font/Nexa-Book.ttf
+    - family: Nexa-T-Book-Italic
+      fonts:
+        - asset: assets/font/Nexa-Book-Italic.ttf
+    - family: Nexa-T-Heavy
+      fonts:
+        - asset: assets/font/Nexa-Heavy.ttf
+    - family: Nexa-T-Heavy-Italic
+      fonts:
+        - asset: assets/font/Nexa-Heavy-Italic.ttf
+    - family: Nexa-O-Light
+      fonts:
+        - asset: assets/font/Nexa-Light.otf
+    - family: Nexa-T-Light
+      fonts:
+        - asset: assets/font/Nexa-Light.ttf
+    - family: Nexa-T-Light-Italic
+      fonts:
+        - asset: assets/font/Nexa-Light-Italic.ttf
+    - family: Nexa-T-Regular
+      fonts:
+        - asset: assets/font/Nexa-Regular.ttf
+    - family: Nexa-T-Thin
+      fonts:
+        - asset: assets/font/Nexa-Thin.ttf
+    - family: Nexa-T-XBold
+      fonts:
+        - asset: assets/font/Nexa-XBold.ttf
+    - family: NexaRustExtras-O-Free
+      fonts:
+        - asset: assets/font/NexaRustExtras-Free.otf
+    - family: NexaRustHandmade-O-Extended
+      fonts:
+        - asset: assets/font/NexaRustHandmade-Extended.otf
+    - family: NexaRustSans-O-Black
+      fonts:
+        - asset: assets/font/NexaRustSans-Black.otf
+    - family: NexaRustScriptL-O
+      fonts:
+        - asset: assets/font/NexaRustScriptL-0.otf
+    - family: NexaRustSlab-BlackShadowO1
+      fonts:
+        - asset: assets/font/NexaRustSlab-BlackShadow01.otf

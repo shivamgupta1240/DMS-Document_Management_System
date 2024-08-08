@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class MainView extends BaseView<MainController> {
@@ -17,17 +18,34 @@ class MainView extends BaseView<MainController> {
           children: controller.pages,
         );
       }),
-      // bottomNavigationBar: Stack(
+      bottomNavigationBar: CustomBottomNavBar(),
+      floatingActionButton: GestureDetector(
+        onTap: () {},
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            SvgPicture.asset(
+              "assets/images/cir.svg",
+              height: 82.r,
+              width: 82.r,
+            ),
+            SvgPicture.asset(
+              "assets/images/add.svg",
+              height: 29.02.r,
+              width: 29.02.r,
+            ),
+          ],
+        ),
+      ),
+      // floatingActionButton: Stack(
       //   alignment: Alignment.topCenter,
       //   children: [
       //     Column(
-      //       mainAxisSize: MainAxisSize.min,
       //       mainAxisAlignment: MainAxisAlignment.end,
       //       children: [
-      //         Container(
+      //         SizedBox(
       //           height: 50.r,
       //           width: 50.r,
-      //           color: Colors.red,
       //         ),
       //         CustomBottomNavBar(),
       //       ],
@@ -37,7 +55,7 @@ class MainView extends BaseView<MainController> {
       //       child: CircleAvatar(
       //         radius: 25.r,
       //         backgroundColor: Colors.blue,
-      //         child: Icon(
+      //         child: const Icon(
       //           Icons.add,
       //           color: Colors.white,
       //         ),
@@ -45,32 +63,6 @@ class MainView extends BaseView<MainController> {
       //     ),
       //   ],
       // ),
-      floatingActionButton: Stack(
-        alignment: Alignment.topCenter,
-        children: [
-          Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              SizedBox(
-                height: 50.r,
-                width: 50.r,
-              ),
-              CustomBottomNavBar(),
-            ],
-          ),
-          Positioned(
-            bottom: 50,
-            child: CircleAvatar(
-              radius: 25.r,
-              backgroundColor: Colors.blue,
-              child: const Icon(
-                Icons.add,
-                color: Colors.white,
-              ),
-            ),
-          ),
-        ],
-      ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );
   }

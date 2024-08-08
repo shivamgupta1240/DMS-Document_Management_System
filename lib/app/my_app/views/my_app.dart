@@ -30,7 +30,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: const Size(394, 775),
+      designSize: const Size(430, 1028),
       builder: (_, __) => Obx(
         () => GetMaterialApp(
           title: _envConfig.appName,

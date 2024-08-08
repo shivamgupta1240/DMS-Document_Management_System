@@ -9,7 +9,7 @@ abstract class AppColors {
   static const Color appBarTextColor = Color(0xFFFFFFFF);
 
   static const Color centerTextColor = Colors.grey;
-  static MaterialColor colorPrimarySwatch = MaterialColorGenerator.from(AppColors.color3);
+  static MaterialColor colorPrimarySwatch = MaterialColorGenerator.from(AppColors.orange);
   static const Color colorPrimary = Color(0xFF38686A);
   static const Color colorAccent = Color(0xFF38686A);
   static const Color colorLightGreen = Color(0xFF00EFA7);
@@ -109,92 +109,25 @@ abstract class AppColors {
   static const Color textfield_Bg = Color(0xffe3e3e3);
   static const Color halfGrey = Color(0xffE0E0E0);
 
-  static const Color newColor0 = Color(0xffECECEC);
-  static const Color newColor1 = Color(0xffAA1914);
-  static const Color newColor2 = Color(0xffAAAAAA);
-  static const Color newColor3 = Color(0xffD69E45);
-  static const Color newColor4 = Color(0xffF00000);
-  static const Color newColor5 = Color(0xff4DAF2A);
-  static const Color newColor6 = Color(0xffBCBCBC);
-  static const Color newColor7 = Color(0xffD1D1D1);
-  static const Color newColor8 = Color(0xffFFB906);
-  static const Color newColor9 = Color(0xff8A8A8A);
-  static const Color newColor10 = Color(0xffADADAD);
-  static const Color newColor11 = Color(0xffF2F2F2);
-  static const Color newColor12 = Color(0xff838383);
-  static const Color newColor13 = Color(0xffC3C3C3);
-  static const Color newColor14 = Color(0xffEF2A2A);
-  static const Color newColor15 = Color(0xff2DCE28);
-  static const Color newColor16 = Color(0xffD9D9D9);
-  static const Color newColor17 = Color(0xff171717);
-  static const Color newColor18 = Color(0xff929292);
-  static const Color newColor19 = Color(0xff7D1914);
-  static const Color newColor20 = Color(0xffF4F4F4);
-  static const Color newColor21 = Color(0xffD2D2D2);
-  static const Color newColor22 = Color(0xff1A1A1A);
-  static const Color newColor23 = Color(0xff29AA14);
-  static const Color newColor24 = Color(0xffA91914);
-  static const Color newColor25 = Color(0xffAFAFAF);
-  static const Color newColor26 = Color(0xffF9F9F9);
-  static const Color newColor27 = Color(0xff891914);
-  static const Color newColor28 = Color(0xffFFE1E0);
-  static const Color newColor29 = Color(0xffD4D4D4);
-  static const Color newColor30 = Color(0xffF0F0F0);
-  static const Color newColor31 = Color(0xffE4E4E4);
-  static const Color newColor32 = Color(0xff838282);
-  static const Color newColor33 = Color(0xff6C6C6C);
-  static const Color newColor34 = Color(0xffC5C5C5);
-  static const Color newColor35 = Color(0xffF3F3F3);
-  static const Color newColor36 = Color(0xff888888);
-  static const Color newColor37 = Color(0xff7A1914);
-  static const Color newColor38 = Color(0xff535353);
-  static const Color newColor39 = Color(0xff979797);
-  static const Color newColor40 = Color(0xff7B1914);
-  static const Color newColor41 = Color(0xff199505);
-  static const Color newColor42 = Color(0xffA7A7A7);
-  static const Color newColor43 = Color(0xff5D5D5D);
-  static const Color newColor44 = Color(0xff282828);
-  static const Color newColor45 = Color(0xff8B1914);
-  static const Color newColor46 = Color(0xffD9FFE6);
-  static const Color newColor47 = Color(0xff0A9E3E);
+  static const Color newColor0 = Color(0xffFFFFFF);
+  static const Color newColor1 = Color(0xff000000);
+  static const Color newColor2 = Color(0xff0066DD);
+  static const Color newColor3 = Color(0xffF5A238);
+  static const Color newColor4 = Color(0xff7281FF);
+  static const Color newColor5 = Color(0xff81DD91);
+  static const Color newColor6 = Color(0xff8CC230);
+  static const Color newColor7 = Color(0xffE984FF);
+  static const Color newColor8 = Color(0xffB5AF3F);
+  static const Color newColor9 = Color(0xff0B8A09);
+  static const Color newColor10 = Color(0xffE94F5F);
+  static const Color newColor11 = Color(0xff2D7AD4);
+  static const Color newColor12 = Color(0xff8D8B8B);
+  static const Color newColor13 = Color(0xff898989);
 
-  static const Color color1 = Color(0xffA3A8BE);
-  static const Color color2 = Color(0xffADB1C4);
-  static const Color color3 = Color(0xff243063);
-  static const Color color4 = Color(0xff171A1F);
-  static const Color color5 = Color(0xff16214D);
-  static const Color color6 = Color(0xffE6E7F6);
-  static const Color color7 = Color(0xff384371);
-  static const Color color8 = Color(0xffEA3939);
-  static const Color color9 = Color(0xff1E1E20);
-  static const Color color10 = Color(0xff2D3869);
-  static const Color color11 = Color(0xffAAABB6);
-  static const Color color12 = Color(0xff2E3A6A);
-  static const Color color13 = Color(0xff262B49);
-  static const Color color14 = Color(0xffE83A39);
-  static const Color color15 = Color(0xff263266);
-  static const Color color16 = Color(0xff696969);
-  static const Color color17 = Color(0xff2D3559);
-  static const Color color18 = Color(0xffE5E6F8);
-  static const Color color19 = Color(0xff1F1E42);
-  static const Color color20 = Color(0xff31395B);
-  static const Color color21 = Color(0xff364171);
-  static const Color color22 = Color(0xffBDC3C7);
-  static const Color color23 = Color(0xff323D6C);
-  static const Color color24 = Color(0xff050B28);
-  static const Color color25 = Color(0xff3F4A77);
-  static const Color color26 = Color(0xffE5E7F8);
-  static const Color color27 = Color(0xffBFC3C6);
-  static const Color color28 = Color(0xffF6ACAB);
 
   static const appGradient = LinearGradient(
     begin: Alignment(1.00, 0.00),
     end: Alignment(-1, 0),
     colors: [Color(0xFF7A1914), Color(0xFFAA1914)],
   );
-// static  appdGradient = LinearGradient(
-//   begin: Alignment(0.00, -1.00),
-//   end: Alignment(0, 1),
-//   colors: [Colors.black.withOpacity(0), Colors.black],
-// );
 }

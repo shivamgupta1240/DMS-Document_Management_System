@@ -1,6 +1,8 @@
+import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/modules/main/controller/bottom_nav_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
@@ -16,68 +18,121 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      return Container(
-        color: Colors.white,
-        padding: EdgeInsets.symmetric(vertical: 10.r),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: _navItems.map((item) {
-            int index = _navItems.indexOf(item);
-            return GestureDetector(
-              onTap: () => bottomNavController.changeIndex(index),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    item['icon'],
-                    color: bottomNavController.selectedIndex.value == index
-                        ? Colors.blue
-                        : Colors.black,
-                  ),
-                  Text(
-                    item['label'],
-                    style: TextStyle(
-                      color: bottomNavController.selectedIndex.value == index
-                          ? Colors.blue
-                          : Colors.black,
+      return Material(
+        elevation: 10,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(40.r),
+          topRight: Radius.circular(40.r),
+        ),
+        child: Container(
+          height: 80.r,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(40.r),
+              topRight: Radius.circular(40.r),
+            ),
+            color: AppColors.newColor0,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                flex: 3,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    GestureDetector(
+                      onTap: () => bottomNavController.changeIndex(0),
+                      child: Container(
+                        height: 50.r,
+                        width: 50.r,
+                        color: Colors.transparent,
+                        child: Center(
+                          child: SvgPicture.asset(
+                            "assets/images/home.svg",
+                            height: 21.02.r,
+                            width: 20.15.r,
+                            fit: BoxFit.cover,
+                            color: bottomNavController.selectedIndex.value == 0
+                                ? AppColors.newColor2
+                                : AppColors.newColor13,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                    GestureDetector(
+                      onTap: () => bottomNavController.changeIndex(1),
+                      child: Container(
+                        height: 50.r,
+                        width: 50.r,
+                        color: Colors.transparent,
+                        child: Center(
+                          child: SvgPicture.asset(
+                            "assets/images/proj.svg",
+                            height: 23.r,
+                            width: 27.r,
+                            fit: BoxFit.cover,
+                            color: bottomNavController.selectedIndex.value == 1
+                                ? AppColors.newColor2
+                                : AppColors.newColor13,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            );
-          }).toList(),
+              const Spacer(),
+              Expanded(
+                flex: 3,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    GestureDetector(
+                      onTap: () => bottomNavController.changeIndex(2),
+                      child: Container(
+                        height: 50.r,
+                        width: 50.r,
+                        color: Colors.transparent,
+                        child: Center(
+                          child: SvgPicture.asset(
+                            "assets/images/file.svg",
+                            height: 22.93.r,
+                            width: 22.93.r,
+                            fit: BoxFit.cover,
+                            color: bottomNavController.selectedIndex.value == 2
+                                ? AppColors.newColor2
+                                : AppColors.newColor13,
+                          ),
+                        ),
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () => bottomNavController.changeIndex(3),
+                      child: Container(
+                        height: 50.r,
+                        width: 50.r,
+                        color: Colors.transparent,
+                        child: Center(
+                          child: SvgPicture.asset(
+                            "assets/images/set.svg",
+                            height: 21.r,
+                            width: 20.r,
+                            fit: BoxFit.cover,
+                            color: bottomNavController.selectedIndex.value == 3
+                                ? AppColors.newColor2
+                                : AppColors.newColor13,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       );
     });
-  }
-}
-
-class BottomNavPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    Paint paint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.fill;
-
-    Path path = Path()
-      ..moveTo(0, 0)
-      ..lineTo(size.width * 0.35, 0)
-      ..quadraticBezierTo(
-          size.width * 0.40, 0, size.width * 0.40, 10) // Minor curve
-      ..arcToPoint(Offset(size.width * 0.60, 10),
-          radius: Radius.circular(20.0), clockwise: false) // Minor curve
-      ..quadraticBezierTo(size.width * 0.60, 0, size.width * 0.65, 0)
-      ..lineTo(size.width, 0)
-      ..lineTo(size.width, size.height)
-      ..lineTo(0, size.height)
-      ..close();
-
-    canvas.drawShadow(path, Colors.black, 5, true);
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(CustomPainter oldDelegate) {
-    return false;
   }
 }
