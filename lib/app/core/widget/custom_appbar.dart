@@ -1,5 +1,8 @@
+import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomAppBar extends StatefulWidget {
   final String title;
@@ -13,41 +16,35 @@ class CustomAppBar extends StatefulWidget {
 class _CustomAppBarState extends State<CustomAppBar> {
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Column(
       children: [
+        SizedBox(
+          height: 20.r,
+        ),
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Icon(
-              Icons.menu,
-              color: Colors.blue,
-            ),
-            SizedBox(
-              width: 15.r,
+            SvgPicture.asset(
+              "assets/images/back.svg",
+              height: 49.78.r,
+              width: 49.78.r,
+              fit: BoxFit.cover,
             ),
             Text(
               widget.title,
-              style: TextStyle(
-                fontSize: 20.r,
-                fontWeight: FontWeight.bold,
-                color: Colors.blue,
+              style: nexaTRegular.copyWith(
+                fontSize: 20.sp,
+                color: AppColors.newColor1,
               ),
+            ),
+            SvgPicture.asset(
+              "assets/images/notification.svg",
+              height: 49.78.r,
+              width: 49.78.r,
+              fit: BoxFit.cover,
             ),
           ],
         ),
-        Row(
-          children: [
-            Icon(
-              Icons.notifications,
-            ),
-            SizedBox(
-              width: 15.r,
-            ),
-            Icon(
-              Icons.more_vert,
-            ),
-          ],
-        )
       ],
     );
   }

@@ -1,9 +1,22 @@
+import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ProjectGridWidget extends StatefulWidget {
-  const ProjectGridWidget({super.key});
+  final Color primaryColor;
+  final Color secondaryColor;
+  final Color ternaryColor;
+  final int index;
+
+  const ProjectGridWidget({
+    super.key,
+    required this.primaryColor,
+    required this.secondaryColor,
+    required this.ternaryColor,
+    required this.index,
+  });
 
   @override
   State<ProjectGridWidget> createState() => _ProjectGridWidgetState();
@@ -12,176 +25,174 @@ class ProjectGridWidget extends StatefulWidget {
 class _ProjectGridWidgetState extends State<ProjectGridWidget> {
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Stack(
       children: [
-        Row(
-          children: [
-            Text(
-              "Project",
-              style: TextStyle(
-                fontSize: 15.r,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(
-              width: 5.r,
-            ),
-            Icon(Icons.arrow_upward)
-          ],
-        ),
-        SizedBox(
-          height: 10.r,
-        ),
         Container(
-          // color: Colors.red,
-          height: 410,
-          child: GridView.builder(
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              childAspectRatio: 0.9,
-              crossAxisSpacing: 25.r,
-              mainAxisSpacing: 25.r,
-            ),
-            itemCount: 4,
-            itemBuilder: (BuildContext context, int index) {
-              return Container(
-                decoration: BoxDecoration(
-                  // color: Colors.orange,
-                  borderRadius: BorderRadius.circular(30.r),
-                    gradient: LinearGradient(
-                      begin: Alignment.topRight,
-                      end: Alignment.bottomLeft,
-                      stops: [
-                        0.01,
-                        // 0.4,
-                        // 0.6,
-                        0.35,
-                      ],
-                      colors: [
-                        // Colors.yellow,
-                        // Colors.red,
-                        Colors.white,
-                        Colors.orange,
-                      ],
-                    )
+          padding: EdgeInsets.all(19.r),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(15.r),
+            color: widget.secondaryColor,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Text(
+                "Gujarat\nProject",
+                style: nexaTBold.copyWith(
+                  fontSize: 18.sp,
+                  color: AppColors.newColor24,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 20.r),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Icon(Icons.folder, color: Colors.white),
-                          Icon(
-                            Icons.more_vert,
-                            color: Colors.white,
-                          ),
-                        ],
-                      ),
+                maxLines: 2,
+              ),
+              SizedBox(
+                height: 13.r,
+              ),
+              Text(
+                "45 DOCS",
+                style: nexaTBold.copyWith(
+                  fontSize: 15.sp,
+                  color: widget.primaryColor,
+                ),
+              ),
+              SizedBox(
+                height: 13.r,
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Collaboration : ',
+                    style: nexaTRegular.copyWith(
+                      color: AppColors.newColor1,
+                      fontSize: 12.sp,
                     ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 20.r),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Gujarat Project',
-                            style: TextStyle(color: Colors.white),
-                          ),
-                          // SizedBox(
-                          //   height: 5.r,
-                          // ),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 10.r,
-                              vertical: 5.r,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(100.r),
-                            ),
-                            child: Text(
-                              '45 Docs',
-                              style: TextStyle(
-                                  color: Colors.white, fontSize: 10.r),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      height: 1.r,
-                      color: Colors.white,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                  ),
+                  SizedBox(
+                    height: 7.r,
+                  ),
+                  SizedBox(
+                    width: Get.width,
+                    child: Stack(
                       children: [
-                        Text(
-                          'Collaboration : ',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 9.sp,
+                        Container(
+                          decoration: BoxDecoration(
+                            color: AppColors.newColor0,
+                            borderRadius: BorderRadius.circular(100.r),
+                          ),
+                          padding: EdgeInsets.all(3.r),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(100.r),
+                            child: Image.network(
+                              "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
+                              fit: BoxFit.cover,
+                              height: 29.r,
+                              width: 29.r,
+                            ),
                           ),
                         ),
-                        SizedBox(
-                          width: 55.r,
-                          child: Stack(
-                            children: [
-                              CircleAvatar(
-                                backgroundColor: Colors.blue.withOpacity(0.8),
-                                radius: 10.r,
-                                child: Text(
-                                  "SG",
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 8.sp,
-                                  ),
-                                ),
-                                // child: ,
+                        Positioned(
+                          left: 25.r,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: AppColors.newColor0,
+                              borderRadius: BorderRadius.circular(100.r),
+                            ),
+                            padding: EdgeInsets.all(3.r),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(100.r),
+                              child: Image.network(
+                                "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
+                                fit: BoxFit.cover,
+                                height: 29.r,
+                                width: 29.r,
                               ),
-                              Positioned(
-                                left: 15.r,
-                                child: CircleAvatar(
-                                  backgroundColor: Colors.blue.withOpacity(0.8),
-                                  radius: 10.r,
-                                  child: Text(
-                                    "SG",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 8.sp,
-                                    ),
-                                  ),
-                                  // child: ,
-                                ),
-                              ),
-                              Positioned(
-                                left: 30.r,
-                                child: CircleAvatar(
-                                  backgroundColor: Colors.blue.withOpacity(0.8),
-                                  radius: 10.r,
-                                  child: Text(
-                                    "4",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 8.sp,
-                                    ),
-                                  ),
-                                  // child: ,
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
-                        )
+                        ),
+                        Positioned(
+                          left: 50.r,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: AppColors.newColor0,
+                              borderRadius: BorderRadius.circular(100.r),
+                            ),
+                            padding: EdgeInsets.all(3.r),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(100.r),
+                              child: Image.network(
+                                "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
+                                fit: BoxFit.cover,
+                                height: 29.r,
+                                width: 29.r,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: 75.r,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: AppColors.newColor0,
+                              borderRadius: BorderRadius.circular(100.r),
+                            ),
+                            padding: EdgeInsets.all(3.r),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(100.r),
+                              child: Image.network(
+                                "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
+                                fit: BoxFit.cover,
+                                height: 29.r,
+                                width: 29.r,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: 115.r,
+                          top: 0,
+                          bottom: 0,
+                          child: Container(
+                            // color: Colors.red,
+                            alignment: Alignment.center,
+                            child: Text(
+                              "6+",
+                              style: nexaTBold.copyWith(
+                                color: widget.primaryColor,
+                                fontSize: 12.sp,
+                              ),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
-                  ],
-                ),
-              );
-            },
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        Positioned(
+          top: -45,
+          right: -10,
+          child: Text(
+            // cjkdh
+            widget.index == 1
+                ? "C"
+                : widget.index == 2
+                    ? "J"
+                    : widget.index == 3
+                        ? "D"
+                        : widget.index == 4
+                            ? "H"
+                            : widget.index == 5
+                                ? "K"
+                                : "G",
+            style: nexaTXBold.copyWith(
+              fontSize: 130.sp,
+              color: widget.ternaryColor,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
       ],

@@ -32,8 +32,8 @@ class MainController extends BaseController {
 
   final List<Widget> pages = [
     DashboardScreen(),
-    FileScreen(),
     ProjectScreen(),
+    FileScreen(),
     ProfileScreen(),
   ];
 

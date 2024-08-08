@@ -38,7 +38,7 @@ class DashboardScreen extends BaseView<DashboardController> {
                           SizedBox(
                             height: 30.r,
                           ),
-                          ProjectGridWidget(),
+                          // ProjectGridWidget(),
                           SizedBox(
                             height: 30.r,
                           ),

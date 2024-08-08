@@ -50,12 +50,10 @@ class CustomBottomNavBar extends StatelessWidget {
                         child: Center(
                           child: SvgPicture.asset(
                             "assets/images/home.svg",
-                            height: 21.02.r,
-                            width: 20.15.r,
+                            height: 21.02.w,
+                            width: 20.15.w,
                             fit: BoxFit.cover,
-                            color: bottomNavController.selectedIndex.value == 0
-                                ? AppColors.newColor2
-                                : AppColors.newColor13,
+                            color: bottomNavController.selectedIndex.value == 0 ? AppColors.newColor2 : AppColors.newColor13,
                           ),
                         ),
                       ),
@@ -68,13 +66,11 @@ class CustomBottomNavBar extends StatelessWidget {
                         color: Colors.transparent,
                         child: Center(
                           child: SvgPicture.asset(
-                            "assets/images/proj.svg",
-                            height: 23.r,
-                            width: 27.r,
+                            "assets/images/folder.svg",
+                            height: 21.50.w,
+                            width: 22.79.w,
                             fit: BoxFit.cover,
-                            color: bottomNavController.selectedIndex.value == 1
-                                ? AppColors.newColor2
-                                : AppColors.newColor13,
+                            color: bottomNavController.selectedIndex.value == 1 ? AppColors.newColor2 : AppColors.newColor13,
                           ),
                         ),
                       ),
@@ -97,12 +93,10 @@ class CustomBottomNavBar extends StatelessWidget {
                         child: Center(
                           child: SvgPicture.asset(
                             "assets/images/file.svg",
-                            height: 22.93.r,
-                            width: 22.93.r,
+                            height: 22.93.w,
+                            width: 22.93.w,
                             fit: BoxFit.cover,
-                            color: bottomNavController.selectedIndex.value == 2
-                                ? AppColors.newColor2
-                                : AppColors.newColor13,
+                            color: bottomNavController.selectedIndex.value == 2 ? AppColors.newColor2 : AppColors.newColor13,
                           ),
                         ),
                       ),
@@ -115,13 +109,11 @@ class CustomBottomNavBar extends StatelessWidget {
                         color: Colors.transparent,
                         child: Center(
                           child: SvgPicture.asset(
-                            "assets/images/set.svg",
-                            height: 21.r,
-                            width: 20.r,
+                            "assets/images/pro.svg",
+                            height: 22.w,
+                            width: 26.81.w,
                             fit: BoxFit.cover,
-                            color: bottomNavController.selectedIndex.value == 3
-                                ? AppColors.newColor2
-                                : AppColors.newColor13,
+                            color: bottomNavController.selectedIndex.value == 3 ? AppColors.newColor2 : AppColors.newColor13,
                           ),
                         ),
                       ),
