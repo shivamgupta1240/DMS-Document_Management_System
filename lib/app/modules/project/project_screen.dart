@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_search_widget.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/core/widget/project_grid_widget.dart';
@@ -21,43 +22,7 @@ class ProjectScreen extends BaseView<ProjectController> {
               padding: EdgeInsets.symmetric(horizontal: 20.r),
               child: Column(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.menu,
-                            color: Colors.blue,
-                          ),
-                          SizedBox(
-                            width: 15.r,
-                          ),
-                          Text(
-                            "Projects",
-                            style: TextStyle(
-                              fontSize: 20.r,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.blue,
-                            ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.notifications,
-                          ),
-                          SizedBox(
-                            width: 15.r,
-                          ),
-                          Icon(
-                            Icons.more_vert,
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
+                  const CustomAppBar(title: "Projects"),
                   SizedBox(
                     height: 15.r,
                   ),

@@ -9,7 +9,7 @@ class FileBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut(
-          () => FileController(),
+      () => FileController(),
     );
   }
 }
@@ -17,24 +17,18 @@ class FileBinding extends Bindings {
 class FileController extends BaseController {
   final Repository repository = Get.find(tag: (Repository).toString());
   var isLoading = false.obs;
-  final otpPinFieldController = GlobalKey<OtpPinFieldState>();
 
+  List<String> fileTypeList = [
+    'All',
+    'Images',
+    'Docs',
+    'XLS',
+    'PDF',
+    'Video',
+    'Audio'
+  ];
   @override
   void onInit() {
     super.onInit();
-  }
-
-  checkValidation() {
-    if (otpPinFieldController.currentState?.controller.text.trim().isEmpty ==
-        true) {
-      showErrorSnackBar("Please enter OTP");
-    } else if (otpPinFieldController.currentState!.controller.text
-        .trim()
-        .length <
-        6) {
-      showErrorSnackBar("Please enter valid OTP");
-    } else {
-      // success verifyOtp api
-    }
   }
 }
