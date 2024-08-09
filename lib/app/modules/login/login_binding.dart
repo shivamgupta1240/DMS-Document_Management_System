@@ -27,9 +27,7 @@ class LoginController extends BaseController {
   }
 
   bool isEmail(String email) {
-    final bool emailValid = RegExp(
-            r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-        .hasMatch(email);
+    final bool emailValid = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+").hasMatch(email);
     return emailValid;
   }
 
@@ -42,8 +40,12 @@ class LoginController extends BaseController {
       showErrorSnackBar("Please enter password");
     } else {
       //success login api
+      // isLoading.value = true;
+      // update();
       FocusManager.instance.primaryFocus?.unfocus();
       Get.offNamed(RouterName.main);
+      // isLoading.value = false;
+      // update();
     }
   }
 }

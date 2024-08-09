@@ -20,6 +20,8 @@ class DashboardController extends BaseController {
   var isLoading = false.obs;
   final BottomNavController bottomNavController = Get.find();
 
+  String selectedProject = "Gujarat";
+
   List<String> projectList = ["Gujarat", "Jharkand", "Chennai", "Uttar Pradesh", "Kolkata", "Delhi"];
 
   @override

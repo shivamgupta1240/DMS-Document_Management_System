@@ -1,4 +1,6 @@
+import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LoaderWidget extends StatelessWidget {
   const LoaderWidget({Key? key}) : super(key: key);
@@ -9,16 +11,17 @@ class LoaderWidget extends StatelessWidget {
       color: Colors.black.withOpacity(0.2),
       child: Center(
         child: Container(
-          padding: EdgeInsets.all(10),
+          padding: EdgeInsets.all(10.r),
           height: double.infinity,
           width: double.infinity,
           alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            // borderRadius: BorderRadius.circular(10),
+          decoration: const BoxDecoration(
+            color: AppColors.newColor0,
           ),
-          child: Center(
-            child: CircularProgressIndicator(),
+          child: const Center(
+            child: CircularProgressIndicator(
+              color: AppColors.newColor2,
+            ),
           ),
         ),
       ),

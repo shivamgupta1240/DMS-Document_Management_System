@@ -177,14 +177,17 @@ class DashboardScreen extends BaseView<DashboardController> {
                                 return Align(
                                   alignment: Alignment.center,
                                   child: GestureDetector(
-                                    onTap: () {},
+                                    onTap: () {
+                                      controller.selectedProject = project;
+                                      controller.update();
+                                    },
                                     child: Stack(
                                       children: [
                                         Padding(
                                           padding: EdgeInsets.only(left: 9.r, right: 9.r, bottom: 8.r, top: 8.r),
                                           child: Text(
                                             project,
-                                            style: project == "Gujarat"
+                                            style: project == controller.selectedProject
                                                 ? nexaTHeavy.copyWith(
                                                     fontSize: 16.sp,
                                                     color: AppColors.newColor2,
@@ -192,7 +195,7 @@ class DashboardScreen extends BaseView<DashboardController> {
                                                 : nexaTRegular.copyWith(fontSize: 16.sp, color: AppColors.newColor1),
                                           ),
                                         ),
-                                        if (project == "Gujarat") ...[
+                                        if (project == controller.selectedProject) ...[
                                           Positioned(
                                             left: 0,
                                             right: 0,

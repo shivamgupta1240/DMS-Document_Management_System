@@ -22,6 +22,7 @@ class MainView extends BaseView<MainController> {
       bottomNavigationBar: CustomBottomNavBar(),
       floatingActionButton: GestureDetector(
         onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
           showUploadOptions(context);
         },
         child: Stack(
