@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_submit_button.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/modules/verify_otp/verify_otp_binding.dart';
@@ -12,93 +13,121 @@ class VerifyOtpScreen extends BaseView<VerifyOtpController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.newColor0,
       body: Stack(
         children: [
-          SafeArea(
-              child: Stack(
-            children: [
-              SizedBox(
-                height: Get.height,
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: Image.network(
-                    "https://www.californiabeat.org/wp-content/uploads/2019/07/secure-1024x682.jpg",
-                    fit: BoxFit.cover,
-                    height: Get.height * 0.5,
-                    width: Get.width,
+          SingleChildScrollView(
+            child: SizedBox(
+              height: Get.height * 0.9,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 34.r),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "OTP",
+                          style: nexaTBold.copyWith(
+                            fontSize: 46.sp,
+                            color: AppColors.newColor2,
+                          ),
+                        ),
+                        Text(
+                          "Verification",
+                          style: nexaTBold.copyWith(
+                            fontSize: 46.sp,
+                            color: AppColors.newColor1,
+                          ),
+                        ),
+                        SizedBox(
+                          height: 10.h,
+                        ),
+                        Text(
+                          "Enter the code from the sms we sent to",
+                          style: nexaTRegular.copyWith(
+                            fontSize: 14.3.sp,
+                            color: AppColors.newColor40,
+                          ),
+                        ),
+                        Text(
+                          "+919544515451",
+                          style: nexaTRegular.copyWith(
+                            fontSize: 14.3.sp,
+                            color: AppColors.newColor2,
+                          ),
+                        ),
+                        SizedBox(
+                          height: 26.h,
+                        ),
+                        Center(
+                          child: Text(
+                            "${controller.counter.inMinutes.toString().padLeft(2, '0')}:${controller.counter.inSeconds.remainder(60).toString().padLeft(2, '0')}",
+                            // "02:32",
+                            style: nexaTRegular.copyWith(
+                              fontSize: 16.sp,
+                              color: AppColors.newColor2,
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 34.h,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Container(
-                  color: AppColors.white,
-                  padding: EdgeInsets.symmetric(horizontal: 0.r),
-                  width: Get.width,
-                  height: Get.height * 0.6,
-                  child: Column(
-                    children: [
-                      SizedBox(
-                        height: 40.r,
-                      ),
-                      Text(
-                        "Verification Code",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 24.r,
-                          fontWeight: FontWeight.bold,
+                  OtpPinField(
+                    key: controller.otpPinFieldController,
+                    autoFillEnable: false,
+                    textInputAction: TextInputAction.done,
+                    onSubmit: (text) {
+                      debugPrint('Entered pin is $text');
+                    },
+                    onChange: (text) {
+                      debugPrint('Enter on change pin is $text');
+                    },
+                    otpPinFieldStyle: OtpPinFieldStyle(
+                        fieldBorderWidth: 2.r,
+                        defaultFieldBorderColor: AppColors.newColor41,
+                        activeFieldBorderColor: AppColors.newColor2,
+                        textStyle: nexaTRegular.copyWith(
+                          fontSize: 18.sp,
+                          color: AppColors.newColor42,
+                        )),
+                    maxLength: 6,
+                    showCursor: true,
+                    cursorColor: AppColors.newColor2,
+                    showCustomKeyboard: false,
+                    cursorWidth: 2.r,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    otpPinFieldDecoration: OtpPinFieldDecoration.defaultPinBoxDecoration,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 34.r),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          height: 50.h,
                         ),
-                      ),
-                      SizedBox(
-                        height: 30.r,
-                      ),
-                      OtpPinField(
-                        key: controller.otpPinFieldController,
-                        autoFillEnable: false,
-                        textInputAction: TextInputAction.done,
-                        onSubmit: (text) {
-                          debugPrint('Entered pin is $text');
-                        },
-                        onChange: (text) {
-                          debugPrint('Enter on change pin is $text');
-                        },
-                        otpPinFieldStyle: OtpPinFieldStyle(
-                          fieldBorderWidth: 2.r,
-                          defaultFieldBorderColor:
-                              Colors.black.withOpacity(0.3),
-                          activeFieldBorderColor: Colors.black,
-                        ),
-                        maxLength: 6,
-                        showCursor: true,
-                        cursorColor: Colors.black,
-                        showCustomKeyboard: false,
-                        cursorWidth: 2.r,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        otpPinFieldDecoration:
-                            OtpPinFieldDecoration.defaultPinBoxDecoration,
-                      ),
-                      SizedBox(
-                        height: 40.r,
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 40.r),
-                        child: CustomSubmitButton(
+                        CustomSubmitButton(
                           title: "Submit",
                           onTap: () {
                             controller.checkValidation();
                           },
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              )
-            ],
-          )),
-          Obx(() => controller.isLoading.value
-              ? const LoaderWidget()
-              : const SizedBox.shrink())
+                ],
+              ),
+            ),
+          ),
+          Obx(() => controller.isLoading.value ? const LoaderWidget() : const SizedBox.shrink())
         ],
       ),
     );

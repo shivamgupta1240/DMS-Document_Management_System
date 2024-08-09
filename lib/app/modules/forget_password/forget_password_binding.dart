@@ -23,9 +23,7 @@ class ForgetPasswordController extends BaseController {
   }
 
   bool isEmail(String email) {
-    final bool emailValid = RegExp(
-            r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-        .hasMatch(email);
+    final bool emailValid = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+").hasMatch(email);
     return emailValid;
   }
 
@@ -36,6 +34,7 @@ class ForgetPasswordController extends BaseController {
       showErrorSnackBar("Please enter valid Email ID");
     } else {
       //success forgotPass api
+      showSuccessSnackBar("Check your email");
     }
   }
 }

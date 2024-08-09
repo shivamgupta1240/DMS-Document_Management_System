@@ -18,6 +18,10 @@ class RegisterController extends BaseController {
   var isLoading = false.obs;
   TextEditingController emailController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  TextEditingController confirmPasswordController = TextEditingController();
+  bool isPasswordVisible = true;
+  bool isConfirmPasswordVisible = true;
 
   @override
   void onInit() {
@@ -25,9 +29,7 @@ class RegisterController extends BaseController {
   }
 
   bool isEmail(String email) {
-    final bool emailValid = RegExp(
-            r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-        .hasMatch(email);
+    final bool emailValid = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+").hasMatch(email);
     return emailValid;
   }
 
@@ -38,6 +40,12 @@ class RegisterController extends BaseController {
       showErrorSnackBar("Please enter valid Email ID");
     } else if (phoneController.text.trim().isEmpty) {
       showErrorSnackBar("Please enter phone");
+    } else if (passwordController.text.trim().isEmpty) {
+      showErrorSnackBar("Please enter password");
+    } else if (confirmPasswordController.text.trim().isEmpty) {
+      showErrorSnackBar("Please enter confirm password");
+    } else if (passwordController.text.trim() != confirmPasswordController.text.trim()) {
+      showErrorSnackBar("Password and confirm password should be same");
     } else {
       //success register api
       FocusManager.instance.primaryFocus?.unfocus();

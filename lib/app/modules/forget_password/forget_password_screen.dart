@@ -1,119 +1,152 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_submit_button.dart';
-import 'package:document_management_system/app/core/widget/custom_textfield.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
+import 'package:document_management_system/app/core/widget/new_custom_textfield.dart';
 import 'package:document_management_system/app/modules/forget_password/forget_password_binding.dart';
-import 'package:document_management_system/app/routes/router_name.dart';
-import 'package:flutter/gestures.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 class ForgetPasswordScreen extends BaseView<ForgetPasswordController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.newColor0,
       body: Stack(
         children: [
-          SafeArea(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 30.r),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      FocusManager.instance.primaryFocus?.unfocus();
-                      Get.back();
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 15.r),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.arrow_back,
-                            color: Colors.blue,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 34.r),
+            child: SingleChildScrollView(
+              child: SizedBox(
+                height: Get.height * 0.9,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Forget",
+                      style: nexaTBold.copyWith(
+                        fontSize: 46.sp,
+                        color: AppColors.newColor2,
+                      ),
+                    ),
+                    Text(
+                      "Password",
+                      style: nexaTBold.copyWith(
+                        fontSize: 46.sp,
+                        color: AppColors.newColor1,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 10.h,
+                    ),
+                    Text(
+                      "Lorem ipsum dolor sit amet consectetur. Hendrerit nulla ornare pharetra elit erat",
+                      style: nexaTRegular.copyWith(
+                        fontSize: 14.3.sp,
+                        color: AppColors.newColor32,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 40.h,
+                    ),
+                    NewCustomTextField(
+                      controller: controller.emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      hintText: "Email ID",
+                      prefixIcon: SvgPicture.asset(
+                        "assets/images/email.svg",
+                        height: 24.r,
+                        width: 27.r,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 50.h,
+                    ),
+                    CustomSubmitButton(
+                      title: "Send",
+                      onTap: () {
+                        controller.checkValidation();
+                      },
+                    ),
+                    SizedBox(
+                      height: 22.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            height: 1.r,
+                            color: AppColors.newColor36,
                           ),
-                          SizedBox(
-                            width: 20.r,
+                        ),
+                        Text(
+                          " Or ",
+                          style: nexaTRegular.copyWith(
+                            fontSize: 12.sp,
+                            color: AppColors.newColor37,
                           ),
-                          Text(
-                            "Back",
-                            style: TextStyle(
-                              fontSize: 15.r,
-                              color: Colors.blue,
-                              fontWeight: FontWeight.bold,
+                        ),
+                        Expanded(
+                          child: Container(
+                            height: 1.r,
+                            color: AppColors.newColor36,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 22.h,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        FocusManager.instance.primaryFocus?.unfocus();
+                        Get.back();
+                      },
+                      child: Container(
+                        width: Get.width,
+                        padding: EdgeInsets.symmetric(vertical: 15.r),
+                        decoration: BoxDecoration(
+                          color: AppColors.newColor0,
+                          borderRadius: BorderRadius.circular(15.r),
+                          border: Border.all(
+                            width: 1.r,
+                            color: AppColors.newColor2,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SvgPicture.asset(
+                              "assets/images/left.svg",
+                              fit: BoxFit.cover,
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 20.r,
-                  ),
-                  Text(
-                    "Reset Password",
-                    style: TextStyle(
-                      fontSize: 22.r,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10.r,
-                  ),
-                  Text(
-                    "Enter the email associated with your account and we'll send an email with instructions to reset your password.",
-                    style: TextStyle(
-                      fontSize: 15.r,
-                      color: Colors.black.withOpacity(0.5),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 40.r,
-                  ),
-                  CustomTextField(
-                    controller: controller.emailController,
-                    keyboardType: TextInputType.emailAddress,
-                    maxLines: 1,
-                    minLines: 1,
-                    labelWidget: const Text(
-                      'Email ID',
-                      style: TextStyle(
-                        color: Colors.grey,
-                      ),
-                    ),
-                    prefixIcon: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 10.r),
-                      child: Text(
-                        "@",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 16.r,
-                          color: Colors.grey,
+                            SizedBox(
+                              width: 20.r,
+                            ),
+                            Text(
+                              "Back to log in",
+                              style: nexaTXBold.copyWith(
+                                fontSize: 17.sp,
+                                color: AppColors.newColor2,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                  ),
-                  SizedBox(
-                    height: 30.r,
-                  ),
-                  CustomSubmitButton(
-                    title: "Send",
-                    onTap: () {
-                      controller.checkValidation();
-                    },
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
-          Obx(() => controller.isLoading.value
-              ? const LoaderWidget()
-              : const SizedBox.shrink())
+          Obx(() => controller.isLoading.value ? const LoaderWidget() : const SizedBox.shrink())
         ],
       ),
     );

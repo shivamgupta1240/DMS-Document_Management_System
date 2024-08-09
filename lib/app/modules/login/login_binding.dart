@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_controller.dart';
 import 'package:document_management_system/app/data/repository/repository.dart';
+import 'package:document_management_system/app/routes/router_name.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
@@ -18,6 +19,7 @@ class LoginController extends BaseController {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   bool isPasswordVisible = true;
+  bool rememberMe = false;
 
   @override
   void onInit() {
@@ -40,6 +42,8 @@ class LoginController extends BaseController {
       showErrorSnackBar("Please enter password");
     } else {
       //success login api
+      FocusManager.instance.primaryFocus?.unfocus();
+      Get.offNamed(RouterName.main);
     }
   }
 }

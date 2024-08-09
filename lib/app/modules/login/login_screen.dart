@@ -1,8 +1,9 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_submit_button.dart';
-import 'package:document_management_system/app/core/widget/custom_textfield.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
+import 'package:document_management_system/app/core/widget/new_custom_textfield.dart';
 import 'package:document_management_system/app/modules/login/login_binding.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
 import 'package:flutter/cupertino.dart';
@@ -10,149 +11,189 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class LoginScreen extends BaseView<LoginController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.newColor0,
       body: Stack(
         children: [
-          SafeArea(
-              child: Stack(
-            children: [
-              SizedBox(
-                height: Get.height,
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: Image.network(
-                    "https://www.securitymagazine.com/ext/resources/SEC/2018/April/Account-Lockouts-Adaptive-Policies-Security-Magazine.jpg?1521734084",
-                    fit: BoxFit.cover,
-                    height: Get.height * 0.5,
-                    width: Get.width,
-                  ),
-                ),
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Container(
-                  color: AppColors.white,
-                  padding: EdgeInsets.symmetric(horizontal: 40.r),
-                  width: Get.width,
-                  height: Get.height * 0.6,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Text(
-                        "SHARe Docs",
-                        style: TextStyle(
-                          color: Colors.blue,
-                          fontSize: 44.r,
-                          fontWeight: FontWeight.bold,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 34.r),
+            child: SingleChildScrollView(
+              child: SizedBox(
+                height: Get.height * 0.9,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Welcome",
+                      style: nexaTBold.copyWith(
+                        fontSize: 46.sp,
+                        color: AppColors.newColor2,
+                      ),
+                    ),
+                    Text(
+                      "back!",
+                      style: nexaTBold.copyWith(
+                        fontSize: 46.sp,
+                        color: AppColors.newColor1,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 10.h,
+                    ),
+                    Text(
+                      "Lorem ipsum dolor sit amet consectetur. Hendrerit nulla ornare pharetra elit erat",
+                      style: nexaTRegular.copyWith(
+                        fontSize: 14.3.sp,
+                        color: AppColors.newColor32,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 40.h,
+                    ),
+                    NewCustomTextField(
+                      controller: controller.emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      hintText: "Email ID",
+                      prefixIcon: SvgPicture.asset(
+                        "assets/images/email.svg",
+                        height: 24.r,
+                        width: 27.r,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 20.h,
+                    ),
+                    NewCustomTextField(
+                      controller: controller.passwordController,
+                      keyboardType: TextInputType.visiblePassword,
+                      obscureText: controller.isPasswordVisible,
+                      hintText: "Password",
+                      prefixIcon: SvgPicture.asset(
+                        "assets/images/lock.svg",
+                        height: 30.r,
+                        width: 23.95.r,
+                        fit: BoxFit.cover,
+                      ),
+                      suffixIcon: GestureDetector(
+                        onTap: () {
+                          controller.isPasswordVisible = !controller.isPasswordVisible;
+                          controller.update();
+                        },
+                        child: SvgPicture.asset(
+                          "assets/images/eyeoff.svg",
+                          height: 24.r,
+                          width: 27.r,
+                          fit: BoxFit.cover,
+                          color: controller.isPasswordVisible == false ? AppColors.newColor2 : AppColors.newColor35,
                         ),
                       ),
-                      CustomTextField(
-                        controller: controller.emailController,
-                        keyboardType: TextInputType.emailAddress,
-                        maxLines: 1,
-                        minLines: 1,
-                        labelWidget: const Text(
-                          'Email ID',
-                          style: TextStyle(
-                            color: Colors.grey,
-                          ),
-                        ),
-                        prefixIcon: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 10.r),
-                          child: Text(
-                            "@",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 16.r,
-                              color: Colors.grey,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          CustomTextField(
-                            controller: controller.passwordController,
-                            keyboardType: TextInputType.visiblePassword,
-                            obscureText: controller.isPasswordVisible,
-                            maxLines: 1,
-                            minLines: 1,
-                            labelWidget: const Text(
-                              'Password',
-                              style: TextStyle(
-                                color: Colors.grey,
-                              ),
-                            ),
-                            prefixIcon: Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 10.r),
-                              child: Icon(
-                                Icons.lock_open_outlined,
-                                color: Colors.grey,
-                                size: 18.r,
-                              ),
-                            ),
-                            suffixIcon: GestureDetector(
-                              onTap: () {
-                                controller.isPasswordVisible =
-                                    !controller.isPasswordVisible;
+                    ),
+                    SizedBox(
+                      height: 10.h,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Checkbox(
+                              value: controller.rememberMe,
+                              onChanged: (value) {
+                                controller.rememberMe = value!;
                                 controller.update();
                               },
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 15.r),
-                                child: Icon(
-                                  !controller.isPasswordVisible
-                                      ? Icons.remove_red_eye
-                                      : Icons.remove_red_eye_outlined,
-                                  color: Colors.grey,
-                                  size: 22.r,
-                                ),
+                              activeColor: AppColors.newColor2,
+                              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(5.r),
                               ),
                             ),
-                          ),
-                          SizedBox(
-                            height: 10.r,
-                          ),
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: GestureDetector(
-                              onTap: () {
-                                FocusManager.instance.primaryFocus?.unfocus();
-                                Get.toNamed(RouterName.forgetPassword);
-                              },
-                              child: const Text(
-                                "Forget Password?",
+                            Text(
+                              "Remember me",
+                              style: nexaTRegular.copyWith(
+                                fontSize: 14.3.sp,
+                                color: AppColors.newColor32,
                               ),
                             ),
+                          ],
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            FocusManager.instance.primaryFocus?.unfocus();
+                            Get.toNamed(RouterName.forgetPassword);
+                          },
+                          child: Text(
+                            "Forget password ?",
+                            style: nexaTRegular.copyWith(
+                              fontSize: 14.3.sp,
+                              color: AppColors.newColor32,
+                            ),
                           ),
-                          SizedBox(
-                            height: 25.r,
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 30.h,
+                    ),
+                    CustomSubmitButton(
+                      title: "Login",
+                      onTap: () {
+                        controller.checkValidation();
+                      },
+                    ),
+                    SizedBox(
+                      height: 40.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            height: 1.r,
+                            color: AppColors.newColor36,
                           ),
-                          CustomSubmitButton(
-                            title: "Login",
-                            onTap: () {
-                              controller.checkValidation();
-                            },
+                        ),
+                        Text(
+                          " Or ",
+                          style: nexaTRegular.copyWith(
+                            fontSize: 12.sp,
+                            color: AppColors.newColor37,
                           ),
-                        ],
-                      ),
-                      RichText(
+                        ),
+                        Expanded(
+                          child: Container(
+                            height: 1.r,
+                            color: AppColors.newColor36,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 40.h,
+                    ),
+                    Center(
+                      child: RichText(
                         text: TextSpan(
-                          text: "Don't have an account? ",
-                          style: const TextStyle(
-                            color: Colors.black,
+                          text: 'Don’t have an account? ',
+                          style: nexaTRegular.copyWith(
+                            fontSize: 14.sp,
+                            color: AppColors.newColor38,
                           ),
                           children: <TextSpan>[
                             TextSpan(
                               text: 'Register Now',
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.bold),
+                              style: nexaTRegular.copyWith(
+                                fontSize: 14.sp,
+                                color: AppColors.newColor39,
+                              ),
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () {
                                   FocusManager.instance.primaryFocus?.unfocus();
@@ -162,15 +203,13 @@ class LoginScreen extends BaseView<LoginController> {
                           ],
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              )
-            ],
-          )),
-          Obx(() => controller.isLoading.value
-              ? const LoaderWidget()
-              : const SizedBox.shrink())
+              ),
+            ),
+          ),
+          Obx(() => controller.isLoading.value ? const LoaderWidget() : const SizedBox.shrink())
         ],
       ),
     );
