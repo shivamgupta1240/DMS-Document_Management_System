@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
-import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_search_widget.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
@@ -28,7 +27,7 @@ class ProjectScreen extends BaseView<ProjectController> {
               padding: EdgeInsets.symmetric(horizontal: 34.r),
               child: Column(
                 children: [
-                  const CustomAppBar(title: "Projects"),
+                  const CustomAppBar(title: "Projects", isBaseScreen: true),
                   SizedBox(
                     height: 15.r,
                   ),
@@ -79,9 +78,9 @@ class ProjectScreen extends BaseView<ProjectController> {
                             ),
                             itemCount: 10,
                             itemBuilder: (BuildContext context, int index) {
-                              final primaryColor = controller.primaryColors[index % controller.primaryColors.length];
-                              final secondaryColor = controller.secondaryColors[index % controller.secondaryColors.length];
-                              final ternaryColor = controller.ternaryColors[index % controller.ternaryColors.length];
+                              final primaryColor = AppColors.primaryColors[index % AppColors.primaryColors.length];
+                              final secondaryColor = AppColors.secondaryColors[index % AppColors.secondaryColors.length];
+                              final ternaryColor = AppColors.ternaryColors[index % AppColors.ternaryColors.length];
                               return ProjectGridWidget(
                                 primaryColor: primaryColor,
                                 secondaryColor: secondaryColor,

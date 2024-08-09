@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/app_values.dart';
+import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/data/local/secure_storage/secure_storage.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
 import 'package:flutter/material.dart';
@@ -27,8 +28,7 @@ class _SplashScreenState extends State<SplashScreen> {
       () async {
         // await SecureStorage.deleteAll();
 
-        String isLoggedIn =
-            await SecureStorage.readSecureData(AppValues.IS_LOGGED_IN);
+        String isLoggedIn = await SecureStorage.readSecureData(AppValues.IS_LOGGED_IN);
         if (isLoggedIn == '1') {
           Get.offNamed(RouterName.main);
         } else {
@@ -43,7 +43,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppColors.newColor0,
         body: SizedBox(
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
@@ -51,14 +51,12 @@ class _SplashScreenState extends State<SplashScreen> {
             children: [
               Align(
                 alignment: Alignment.center,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Text(
-                    "SHARe Docs",
-                    style: TextStyle(
-                      fontSize: 44.r,
-                      fontWeight: FontWeight.bold,
-                    ),
+                child: Text(
+                  "SHAReDOCS",
+                  style: nexaTXBold.copyWith(
+                    fontSize: 44.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.newColor2,
                   ),
                 ),
               ),

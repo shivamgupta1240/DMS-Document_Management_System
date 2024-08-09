@@ -1,6 +1,5 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
-import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_search_widget.dart';
 import 'package:document_management_system/app/core/widget/file_list_widget.dart';
@@ -27,7 +26,7 @@ class FileScreen extends BaseView<FileController> {
                 children: [
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 34.r),
-                    child: const CustomAppBar(title: "Files"),
+                    child: const CustomAppBar(title: "Files", isBaseScreen: true),
                   ),
                   SizedBox(
                     height: 20.r,
@@ -80,8 +79,8 @@ class FileScreen extends BaseView<FileController> {
                             padding: EdgeInsets.symmetric(horizontal: 34.r),
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
-                              final primaryColor = controller.primaryColors[index % controller.primaryColors.length];
-                              final secondaryColor = controller.secondaryColors[index % controller.secondaryColors.length];
+                              final primaryColor = AppColors.primaryColors[index % AppColors.primaryColors.length];
+                              final secondaryColor = AppColors.secondaryColors[index % AppColors.secondaryColors.length];
                               return FileListWidget(
                                 primaryColor: primaryColor,
                                 secondaryColor: secondaryColor,

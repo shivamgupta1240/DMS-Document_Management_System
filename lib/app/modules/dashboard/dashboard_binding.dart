@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_controller.dart';
 import 'package:document_management_system/app/data/repository/repository.dart';
+import 'package:document_management_system/app/modules/main/controller/bottom_nav_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -17,24 +18,12 @@ class DashboardBinding extends Bindings {
 class DashboardController extends BaseController {
   final Repository repository = Get.find(tag: (Repository).toString());
   var isLoading = false.obs;
-  final otpPinFieldController = GlobalKey<OtpPinFieldState>();
+  final BottomNavController bottomNavController = Get.find();
+
+  List<String> projectList = ["Gujarat", "Jharkand", "Chennai", "Uttar Pradesh", "Kolkata", "Delhi"];
 
   @override
   void onInit() {
     super.onInit();
-  }
-
-  checkValidation() {
-    if (otpPinFieldController.currentState?.controller.text.trim().isEmpty ==
-        true) {
-      showErrorSnackBar("Please enter OTP");
-    } else if (otpPinFieldController.currentState!.controller.text
-            .trim()
-            .length <
-        6) {
-      showErrorSnackBar("Please enter valid OTP");
-    } else {
-      // success verifyOtp api
-    }
   }
 }

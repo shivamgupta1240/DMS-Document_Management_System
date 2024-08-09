@@ -6,8 +6,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomAppBar extends StatefulWidget {
   final String title;
+  final bool? isBaseScreen;
 
-  const CustomAppBar({super.key, required this.title});
+  const CustomAppBar({super.key, required this.title, this.isBaseScreen = false});
 
   @override
   State<CustomAppBar> createState() => _CustomAppBarState();
@@ -24,12 +25,17 @@ class _CustomAppBarState extends State<CustomAppBar> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            SvgPicture.asset(
-              "assets/images/back.svg",
-              height: 49.78.r,
-              width: 49.78.r,
-              fit: BoxFit.cover,
-            ),
+            widget.isBaseScreen == false
+                ? SvgPicture.asset(
+                    "assets/images/back.svg",
+                    height: 49.78.r,
+                    width: 49.78.r,
+                    fit: BoxFit.cover,
+                  )
+                : SizedBox(
+                    height: 49.78.r,
+                    width: 49.78.r,
+                  ),
             Text(
               widget.title,
               style: nexaTRegular.copyWith(

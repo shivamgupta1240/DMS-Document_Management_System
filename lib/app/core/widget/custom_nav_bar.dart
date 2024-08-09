@@ -8,13 +8,6 @@ import 'package:get/get.dart';
 class CustomBottomNavBar extends StatelessWidget {
   final BottomNavController bottomNavController = Get.find();
 
-  final List<Map<String, dynamic>> _navItems = [
-    {'icon': Icons.home, 'label': 'Dashboard'},
-    {'icon': Icons.search, 'label': 'Files'},
-    {'icon': Icons.person, 'label': 'Projects'},
-    {'icon': Icons.account_circle, 'label': 'Profile'},
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Obx(() {

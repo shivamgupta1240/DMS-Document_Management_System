@@ -1,7 +1,7 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
-import 'package:document_management_system/app/core/widget/custom_appbar.dart';
-import 'package:document_management_system/app/core/widget/custom_search_widget.dart';
+import 'package:document_management_system/app/core/values/text_styles.dart';
+import 'package:document_management_system/app/core/widget/file_list_widget.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/core/widget/project_grid_widget.dart';
 import 'package:document_management_system/app/modules/dashboard/dashboard_binding.dart';
@@ -9,241 +9,333 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 class DashboardScreen extends BaseView<DashboardController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.newColor0,
       body: Stack(
         children: [
           SafeArea(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.r),
-              child: Column(
-                children: [
-                  const CustomAppBar(title: 'SHARe Docs'),
-                  SizedBox(
-                    height: 15.r,
-                  ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: Column(
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 10.r,
+                ),
+                Padding(
+                  padding: EdgeInsets.only(left: 24.r, right: 29.r),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        color: Colors.transparent,
+                        padding: EdgeInsets.all(10.r),
+                        child: SvgPicture.asset(
+                          "assets/images/more.svg",
+                          height: 18.r,
+                          width: 4.r,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          SizedBox(
-                            height: 15.r,
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(100.r),
+                            child: Image.network(
+                              "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
+                              fit: BoxFit.cover,
+                              height: 36.r,
+                              width: 36.r,
+                            ),
                           ),
-                          CustomSearchWidget(),
                           SizedBox(
-                            height: 30.r,
+                            width: 13.r,
                           ),
-                          // ProjectGridWidget(),
-                          SizedBox(
-                            height: 30.r,
+                          Container(
+                            color: Colors.transparent,
+                            padding: EdgeInsets.all(5.r),
+                            child: SvgPicture.asset(
+                              "assets/images/noti.svg",
+                              height: 24.r,
+                              width: 24.r,
+                              fit: BoxFit.cover,
+                            ),
                           ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 16.r,
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        SizedBox(
+                          height: 15.r,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 34.r),
+                          child: Row(
                             children: [
-                              Text(
-                                "Recent Document",
-                                style: TextStyle(
-                                  fontSize: 15.r,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(
-                                height: 10.r,
-                              ),
-                              Container(
-                                // color: Colors.red,
-                                height: Get.height,
-                                child: GridView.builder(
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  gridDelegate:
-                                      SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    childAspectRatio: 0.7,
-                                    crossAxisSpacing: 25.r,
-                                    mainAxisSpacing: 25.r,
-                                  ),
-                                  itemCount: 4,
-                                  itemBuilder:
-                                      (BuildContext context, int index) {
-                                    return Container(
-                                      decoration: BoxDecoration(
-                                        color: Colors.grey.withOpacity(0.1),
-                                        borderRadius:
-                                            BorderRadius.circular(30.r),
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceEvenly,
-                                        children: [
-                                          Padding(
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 20.r),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Expanded(
-                                                  child: Text(
-                                                    "30/07/2024 Invoice Report",
-                                                    style: TextStyle(
-                                                        fontSize: 11.sp),
-                                                  ),
-                                                ),
-                                                Icon(
-                                                  Icons.more_vert,
-                                                  color: Colors.black,
-                                                ),
-                                              ],
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    RichText(
+                                      text: TextSpan(
+                                        text: 'Hello ',
+                                        style: nexaTBold.copyWith(
+                                          fontSize: 30.sp,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors.newColor1,
+                                        ),
+                                        children: <TextSpan>[
+                                          TextSpan(
+                                            text: "John",
+                                            style: nexaTBold.copyWith(
+                                              fontSize: 30.sp,
+                                              fontWeight: FontWeight.w700,
+                                              color: AppColors.newColor31,
                                             ),
                                           ),
-                                          Padding(
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 20.r),
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Row(
-                                                  children: [
-                                                    Icon(Icons.picture_as_pdf),
-                                                    SizedBox(
-                                                      width: 10.r,
-                                                    ),
-                                                    Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          'Gujarat Project',
-                                                          style: TextStyle(
-                                                              fontSize: 10.sp,
-                                                              color:
-                                                                  Colors.black),
-                                                        ),
-                                                        Text(
-                                                          'Updating 1 Min ago',
-                                                          style: TextStyle(
-                                                              fontSize: 9.sp,
-                                                              color:
-                                                                  Colors.black),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ],
-                                                ),
-                                                SizedBox(
-                                                  height: 10.r,
-                                                ),
-                                                Image.network(
-                                                  "https://freelineeng.ae/wp-content/uploads/2022/06/asian-two-business-man-construction-engineers-supervising-progress-construction-project-construction-site.jpg",
-                                                  height: 80.r,
-                                                  width: Get.width,
-                                                  fit: BoxFit.cover,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Container(
-                                            height: 1.r,
-                                            color:
-                                                Colors.black.withOpacity(0.3),
-                                          ),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                'Collaboration : ',
-                                                style: TextStyle(
-                                                  color: Colors.black,
-                                                  fontSize: 9.sp,
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                width: 55.r,
-                                                child: Stack(
-                                                  children: [
-                                                    CircleAvatar(
-                                                      backgroundColor: Colors
-                                                          .blue
-                                                          .withOpacity(0.8),
-                                                      radius: 10.r,
-                                                      child: Text(
-                                                        "SG",
-                                                        style: TextStyle(
-                                                          color: Colors.white,
-                                                          fontSize: 8.sp,
-                                                        ),
-                                                      ),
-                                                      // child: ,
-                                                    ),
-                                                    Positioned(
-                                                      left: 15.r,
-                                                      child: CircleAvatar(
-                                                        backgroundColor: Colors
-                                                            .blue
-                                                            .withOpacity(0.8),
-                                                        radius: 10.r,
-                                                        child: Text(
-                                                          "SG",
-                                                          style: TextStyle(
-                                                            color: Colors.white,
-                                                            fontSize: 8.sp,
-                                                          ),
-                                                        ),
-                                                        // child: ,
-                                                      ),
-                                                    ),
-                                                    Positioned(
-                                                      left: 30.r,
-                                                      child: CircleAvatar(
-                                                        backgroundColor: Colors
-                                                            .blue
-                                                            .withOpacity(0.8),
-                                                        radius: 10.r,
-                                                        child: Text(
-                                                          "4",
-                                                          style: TextStyle(
-                                                            color: Colors.white,
-                                                            fontSize: 8.sp,
-                                                          ),
-                                                        ),
-                                                        // child: ,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              )
-                                            ],
-                                          )
                                         ],
                                       ),
-                                    );
-                                  },
+                                    ),
+                                    SizedBox(
+                                      height: 5.r,
+                                    ),
+                                    RichText(
+                                      text: TextSpan(
+                                        text: 'Welcome to ',
+                                        style: nexaTBold.copyWith(
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors.newColor1,
+                                        ),
+                                        children: <TextSpan>[
+                                          TextSpan(
+                                            text: "SHAReDOCS",
+                                            style: nexaTBold.copyWith(
+                                              fontSize: 18.sp,
+                                              fontWeight: FontWeight.w700,
+                                              color: AppColors.newColor2,
+                                            ),
+                                          ),
+                                          const TextSpan(
+                                            text: " Project",
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SvgPicture.asset(
+                                "assets/images/search.svg",
+                                height: 54.r,
+                                width: 42.r,
+                                fit: BoxFit.cover,
+                              )
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 26.r,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 34.r),
+                          child: Container(
+                            height: 70.r,
+                            width: Get.width,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15.r),
+                              color: AppColors.newColor0,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.grey.withOpacity(0.4), //color of shadow
+                                  spreadRadius: 1,
+                                  blurRadius: 5,
+                                  offset: const Offset(0, 2), // changes position of shadow
+                                ),
+                              ],
+                            ),
+                            alignment: Alignment.center,
+                            child: ListView.builder(
+                              itemCount: controller.projectList.length,
+                              padding: EdgeInsets.symmetric(horizontal: 9.r),
+                              scrollDirection: Axis.horizontal,
+                              itemBuilder: (context, index) {
+                                var project = controller.projectList[index];
+                                return Align(
+                                  alignment: Alignment.center,
+                                  child: GestureDetector(
+                                    onTap: () {},
+                                    child: Stack(
+                                      children: [
+                                        Padding(
+                                          padding: EdgeInsets.only(left: 9.r, right: 9.r, bottom: 8.r, top: 8.r),
+                                          child: Text(
+                                            project,
+                                            style: project == "Gujarat"
+                                                ? nexaTHeavy.copyWith(
+                                                    fontSize: 16.sp,
+                                                    color: AppColors.newColor2,
+                                                  )
+                                                : nexaTRegular.copyWith(fontSize: 16.sp, color: AppColors.newColor1),
+                                          ),
+                                        ),
+                                        if (project == "Gujarat") ...[
+                                          Positioned(
+                                            left: 0,
+                                            right: 0,
+                                            bottom: 0,
+                                            child: Center(
+                                              child: Container(
+                                                height: 7.r,
+                                                width: 7.r,
+                                                decoration: BoxDecoration(
+                                                  borderRadius: BorderRadius.circular(100.r),
+                                                  color: AppColors.newColor2,
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                        ],
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 36.r,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 34.r),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                "Gujarat Projects",
+                                style: nexaTBold.copyWith(
+                                  fontSize: 20.sp,
+                                  color: AppColors.newColor1,
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  controller.bottomNavController.changeIndex(1);
+                                  controller.update();
+                                },
+                                child: Text(
+                                  "See More",
+                                  style: nexaTBold.copyWith(
+                                    fontSize: 14.sp,
+                                    color: AppColors.newColor2,
+                                  ),
                                 ),
                               ),
                             ],
                           ),
-                        ],
-                      ),
+                        ),
+                        SizedBox(
+                          height: 26.r,
+                        ),
+                        GridView.builder(
+                          shrinkWrap: true,
+                          padding: EdgeInsets.symmetric(horizontal: 34.r),
+                          physics: const NeverScrollableScrollPhysics(),
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            childAspectRatio: 173.r / 198.r,
+                            crossAxisSpacing: 12.r,
+                            mainAxisSpacing: 12.r,
+                          ),
+                          itemCount: 2,
+                          itemBuilder: (BuildContext context, int index) {
+                            final primaryColor = AppColors.primaryColors[index % AppColors.primaryColors.length];
+                            final secondaryColor = AppColors.secondaryColors[index % AppColors.secondaryColors.length];
+                            final ternaryColor = AppColors.ternaryColors[index % AppColors.ternaryColors.length];
+                            return ProjectGridWidget(
+                              primaryColor: primaryColor,
+                              secondaryColor: secondaryColor,
+                              ternaryColor: ternaryColor,
+                              index: index,
+                            );
+                          },
+                        ),
+                        SizedBox(
+                          height: 32.r,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 34.r),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                "Recent Documents",
+                                style: nexaTBold.copyWith(
+                                  fontSize: 20.sp,
+                                  color: AppColors.newColor1,
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  controller.bottomNavController.changeIndex(2);
+                                  controller.update();
+                                },
+                                child: Text(
+                                  "See More",
+                                  style: nexaTBold.copyWith(
+                                    fontSize: 14.sp,
+                                    color: AppColors.newColor2,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(
+                          height: 24.r,
+                        ),
+                        ListView.builder(
+                          itemCount: 3,
+                          physics: const NeverScrollableScrollPhysics(),
+                          padding: EdgeInsets.symmetric(horizontal: 34.r),
+                          shrinkWrap: true,
+                          itemBuilder: (context, index) {
+                            final primaryColor = AppColors.primaryColors[index % AppColors.primaryColors.length];
+                            final secondaryColor = AppColors.secondaryColors[index % AppColors.secondaryColors.length];
+                            return FileListWidget(
+                              primaryColor: primaryColor,
+                              secondaryColor: secondaryColor,
+                              index: index,
+                            );
+                          },
+                        ),
+                        SizedBox(
+                          height: 70.r,
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-          Obx(() => controller.isLoading.value
-              ? const LoaderWidget()
-              : const SizedBox.shrink())
+          Obx(() => controller.isLoading.value ? const LoaderWidget() : const SizedBox.shrink())
         ],
       ),
     );

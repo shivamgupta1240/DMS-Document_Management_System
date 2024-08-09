@@ -83,31 +83,6 @@ abstract class AppColors {
   static const Color lightGrey = Color(0xffE9E9E9);
   static const Color darkBlack = Color(0xff3A3A3A);
   static const Color newBlack = Color(0xff5B5B5B);
-  static const Color chatColor_1 = Color(0xffCBEEFF);
-  static const Color chatColor_2 = Color(0xffEFEFEF);
-  static const Color chatColor_3 = Color(0xff444649);
-  static const Color chatColor_4 = Color(0xffA4A4A4);
-  static const Color textColor = Color(0xff111111);
-  static const Color textColor_2 = Color(0xff6B6B6B);
-  static const Color textColor_3 = Color(0xff494949);
-  static const Color textColor_4 = Color(0xffDEDEDE);
-  static const Color textColor_5 = Color(0xffDBDBDB);
-  static const Color textColor_6 = Color(0xff9A9A9A);
-  static const Color textColor_7 = Color(0xffEAEAEA);
-  static const Color textColor_8 = Color(0xffF1F1F1);
-  static const Color textColor_9 = Color(0xffF20C0C);
-  static const Color textColor_10 = Color(0xffD9D9D9);
-  static const Color textColor_11 = Color(0xffDF0F0F0);
-  static const Color textColor_12 = Color(0xffD7D7D7);
-  static const Color textColor_13 = Color(0xffB6B6B6);
-  static const Color textColor_14 = Color(0xff797979);
-  static const Color textColor_15 = Color(0xff7D7D7D);
-  static const Color textColor_60 = Color(0xff7A7A7A);
-  static const Color bg_1 = Color(0xffF9F9F9);
-  static const Color bg_2 = Color(0xff48C51C);
-  static const Color purpleColor = Color(0xff7639ff);
-  static const Color textfield_Bg = Color(0xffe3e3e3);
-  static const Color halfGrey = Color(0xffE0E0E0);
 
   static const Color newColor0 = Color(0xffFFFFFF);
   static const Color newColor1 = Color(0xff000000);
@@ -140,10 +115,38 @@ abstract class AppColors {
   static const Color newColor28 = Color(0xffE2F4C3);
   static const Color newColor29 = Color(0xffEFDCF4);
   static const Color newColor30 = Color(0xffF4F1C5);
+  static const Color newColor31 = Color(0xff4E4949);
 
   static const appGradient = LinearGradient(
     begin: Alignment(1.00, 0.00),
     end: Alignment(-1, 0),
     colors: [Color(0xFF7A1914), Color(0xFFAA1914)],
   );
+
+  static List<Color> primaryColors = [
+    AppColors.newColor3,
+    AppColors.newColor4,
+    AppColors.newColor5,
+    AppColors.newColor6,
+    AppColors.newColor7,
+    AppColors.newColor8,
+  ];
+
+  static List<Color> secondaryColors = [
+    AppColors.newColor17,
+    AppColors.newColor18,
+    AppColors.newColor19,
+    AppColors.newColor20,
+    AppColors.newColor21,
+    AppColors.newColor22,
+  ];
+
+  static List<Color> ternaryColors = [
+    AppColors.newColor25,
+    AppColors.newColor26,
+    AppColors.newColor27,
+    AppColors.newColor28,
+    AppColors.newColor29,
+    AppColors.newColor30,
+  ];
 }

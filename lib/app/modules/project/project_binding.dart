@@ -23,33 +23,6 @@ class ProjectController extends BaseController {
   var isLoading = false.obs;
   final otpPinFieldController = GlobalKey<OtpPinFieldState>();
 
-  final List<Color> primaryColors = [
-    AppColors.newColor3,
-    AppColors.newColor4,
-    AppColors.newColor5,
-    AppColors.newColor6,
-    AppColors.newColor7,
-    AppColors.newColor8,
-  ];
-
-  final List<Color> secondaryColors = [
-    AppColors.newColor17,
-    AppColors.newColor18,
-    AppColors.newColor19,
-    AppColors.newColor20,
-    AppColors.newColor21,
-    AppColors.newColor22,
-  ];
-
-  final List<Color> ternaryColors = [
-    AppColors.newColor25,
-    AppColors.newColor26,
-    AppColors.newColor27,
-    AppColors.newColor28,
-    AppColors.newColor29,
-    AppColors.newColor30,
-  ];
-
   @override
   void onInit() {
     super.onInit();
