@@ -1,4 +1,5 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
+import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/widget/custom_nav_bar.dart';
 import 'package:document_management_system/app/modules/main/controller/main_controller.dart';
 import 'package:flutter/cupertino.dart';
@@ -20,7 +21,9 @@ class MainView extends BaseView<MainController> {
       }),
       bottomNavigationBar: CustomBottomNavBar(),
       floatingActionButton: GestureDetector(
-        onTap: () {},
+        onTap: () {
+          showUploadOptions(context);
+        },
         child: Stack(
           alignment: Alignment.center,
           children: [
@@ -64,6 +67,154 @@ class MainView extends BaseView<MainController> {
       //   ],
       // ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+    );
+  }
+
+  showUploadOptions(context) {
+    return showModalBottomSheet<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return Wrap(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: AppColors.newColor0,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(40.r),
+                  topRight: Radius.circular(40.r),
+                ),
+              ),
+              padding: EdgeInsets.symmetric(horizontal: 34.r),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  SizedBox(
+                    height: 15.r,
+                  ),
+                  SvgPicture.asset(
+                    "assets/images/line.svg",
+                    height: 5.r,
+                    width: 78.r,
+                    fit: BoxFit.cover,
+                  ),
+                  SizedBox(
+                    height: 24.r,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8.r),
+                          child: GestureDetector(
+                            onTap: () {},
+                            child: SvgPicture.asset(
+                              "assets/images/imgf.svg",
+                              height: 56.r,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 24.r,
+                      ),
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8.r),
+                          child: GestureDetector(
+                            onTap: () {},
+                            child: SvgPicture.asset(
+                              "assets/images/wordf.svg",
+                              height: 56.r,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 16.r,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8.r),
+                          child: GestureDetector(
+                            onTap: () {},
+                            child: SvgPicture.asset(
+                              "assets/images/excelf.svg",
+                              height: 56.r,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 24.r,
+                      ),
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8.r),
+                          child: GestureDetector(
+                            onTap: () {},
+                            child: SvgPicture.asset(
+                              "assets/images/pdff.svg",
+                              height: 56.r,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 16.r,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8.r),
+                          child: GestureDetector(
+                            onTap: () {},
+                            child: SvgPicture.asset(
+                              "assets/images/vidf.svg",
+                              height: 56.r,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 24.r,
+                      ),
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8.r),
+                          child: GestureDetector(
+                            onTap: () {},
+                            child: SvgPicture.asset(
+                              "assets/images/audf.svg",
+                              height: 56.r,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 36.r,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

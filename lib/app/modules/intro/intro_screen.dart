@@ -67,17 +67,14 @@ class IntroScreen extends BaseView<IntroController> {
                                 Expanded(
                                   child: GestureDetector(
                                     onTap: () {
-                                      FocusManager.instance.primaryFocus
-                                          ?.unfocus();
+                                      FocusManager.instance.primaryFocus?.unfocus();
                                       Get.offNamed(RouterName.login);
                                     },
                                     child: Container(
-                                      padding:
-                                          EdgeInsets.symmetric(vertical: 12.r),
+                                      padding: EdgeInsets.symmetric(vertical: 12.r),
                                       decoration: BoxDecoration(
                                         color: Colors.black,
-                                        borderRadius:
-                                            BorderRadius.circular(5.r),
+                                        borderRadius: BorderRadius.circular(5.r),
                                         border: Border.all(
                                           color: Colors.black,
                                         ),
@@ -97,8 +94,7 @@ class IntroScreen extends BaseView<IntroController> {
                                 Expanded(
                                   child: GestureDetector(
                                     onTap: () {
-                                      FocusManager.instance.primaryFocus
-                                          ?.unfocus();
+                                      FocusManager.instance.primaryFocus?.unfocus();
                                       Get.offNamed(RouterName.register);
                                     },
                                     child: Container(
@@ -125,9 +121,7 @@ class IntroScreen extends BaseView<IntroController> {
               ),
             ),
           ),
-          Obx(() => controller.isLoading.value
-              ? const LoaderWidget()
-              : const SizedBox.shrink())
+          Obx(() => controller.isLoading.value ? const LoaderWidget() : const SizedBox.shrink())
         ],
       ),
     );

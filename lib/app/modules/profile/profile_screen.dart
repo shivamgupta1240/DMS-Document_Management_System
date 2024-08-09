@@ -1,8 +1,14 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/text_styles.dart';
+import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/modules/profile/profile_binding.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class ProfileScreen extends BaseView<ProfileController> {
@@ -13,15 +19,242 @@ class ProfileScreen extends BaseView<ProfileController> {
       body: Stack(
         children: [
           SafeArea(
-            child: Column(
-              children: [
-                Center(child: Text("Profile Screen")),
-              ],
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 34.r),
+              child: Column(
+                children: [
+                  const CustomAppBar(title: "Profile", isBaseScreen: true),
+                  SizedBox(
+                    height: 15.r,
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: 45.r,
+                          ),
+                          Stack(
+                            alignment: Alignment.topRight,
+                            children: [
+                              Container(
+                                padding: EdgeInsets.all(18.r),
+                                decoration: BoxDecoration(
+                                  color: AppColors.newColor2,
+                                  borderRadius: BorderRadius.circular(10.r),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Stack(
+                                      alignment: Alignment.topRight,
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(10.r),
+                                          child: Image.network(
+                                            "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
+                                            fit: BoxFit.cover,
+                                            height: 105.r,
+                                            width: 105.r,
+                                          ),
+                                        ),
+                                        Padding(
+                                          padding: EdgeInsets.only(top: 5.r, right: 5.r),
+                                          child: SvgPicture.asset(
+                                            "assets/images/cam.svg",
+                                            height: 24.r,
+                                            width: 24.r,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(
+                                      width: 18.r,
+                                    ),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            "John Doe",
+                                            style: nexaTBold.copyWith(
+                                              fontSize: 15.sp,
+                                              color: AppColors.newColor0,
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            height: 5.r,
+                                          ),
+                                          Row(
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            children: [
+                                              SvgPicture.asset(
+                                                "assets/images/contact.svg",
+                                                height: 18.r,
+                                                width: 18.r,
+                                                fit: BoxFit.cover,
+                                              ),
+                                              SizedBox(
+                                                width: 12.r,
+                                              ),
+                                              Text(
+                                                "+91 8954763732",
+                                                style: nexaTRegular.copyWith(
+                                                  fontSize: 10.sp,
+                                                  color: AppColors.newColor0,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(
+                                            height: 5.r,
+                                          ),
+                                          Row(
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            children: [
+                                              SvgPicture.asset(
+                                                "assets/images/mail.svg",
+                                                height: 18.r,
+                                                width: 18.r,
+                                                fit: BoxFit.cover,
+                                              ),
+                                              SizedBox(
+                                                width: 12.r,
+                                              ),
+                                              Text(
+                                                "moni122@gmail.com",
+                                                style: nexaTRegular.copyWith(
+                                                  fontSize: 10.sp,
+                                                  color: AppColors.newColor0,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.all(11.r),
+                                child: SvgPicture.asset(
+                                  "assets/images/edit.svg",
+                                  height: 33.r,
+                                  width: 33.r,
+                                  fit: BoxFit.cover,
+                                ),
+                              )
+                            ],
+                          ),
+                          SizedBox(
+                            height: 35.r,
+                          ),
+                          Text(
+                            "Settings",
+                            style: nexaTXBold.copyWith(
+                              fontSize: 18.sp,
+                              color: AppColors.newColor1,
+                            ),
+                          ),
+                          SizedBox(
+                            height: 34.r,
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(20.r),
+                                  child: SvgPicture.asset(
+                                    "assets/images/fav.svg",
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 27.r,
+                              ),
+                              Expanded(
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(20.r),
+                                  child: SvgPicture.asset(
+                                    "assets/images/up.svg",
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 25.r,
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(20.r),
+                                  child: Image.asset(
+                                    "assets/images/share.png",
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 27.r,
+                              ),
+                              Expanded(
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(20.r),
+                                  child: SvgPicture.asset(
+                                    "assets/images/trash.svg",
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 25.r,
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(20.r),
+                                  child: SvgPicture.asset(
+                                    "assets/images/forPas.svg",
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 27.r,
+                              ),
+                              Expanded(
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(20.r),
+                                  child: SvgPicture.asset(
+                                    "assets/images/logout.svg",
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 70.r,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-          Obx(() => controller.isLoading.value
-              ? const LoaderWidget()
-              : const SizedBox.shrink())
+          Obx(() => controller.isLoading.value ? const LoaderWidget() : const SizedBox.shrink())
         ],
       ),
     );
