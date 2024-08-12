@@ -10,6 +10,8 @@ import 'package:document_management_system/app/modules/login/login_binding.dart'
 import 'package:document_management_system/app/modules/login/login_screen.dart';
 import 'package:document_management_system/app/modules/my_favorite/my_favorite_binding.dart';
 import 'package:document_management_system/app/modules/my_favorite/my_favorite_screen.dart';
+import 'package:document_management_system/app/modules/my_uploads/my_uploads_binding.dart';
+import 'package:document_management_system/app/modules/my_uploads/my_uploads_screen.dart';
 import 'package:document_management_system/app/modules/notification/notification_binding.dart';
 import 'package:document_management_system/app/modules/notification/notification_screen.dart';
 import 'package:document_management_system/app/modules/profile/profile_binding.dart';
@@ -17,7 +19,11 @@ import 'package:document_management_system/app/modules/profile/profile_screen.da
 import 'package:document_management_system/app/modules/project/project_screen.dart';
 import 'package:document_management_system/app/modules/register/register_binding.dart';
 import 'package:document_management_system/app/modules/register/register_screen.dart';
+import 'package:document_management_system/app/modules/shared_with_me/shared_with_me_binding.dart';
+import 'package:document_management_system/app/modules/shared_with_me/shared_with_me_screen.dart';
 import 'package:document_management_system/app/modules/splash/splash_screen.dart';
+import 'package:document_management_system/app/modules/trash/trash_binding.dart';
+import 'package:document_management_system/app/modules/trash/trash_screen.dart';
 import 'package:document_management_system/app/modules/verify_otp/verify_otp_binding.dart';
 import 'package:document_management_system/app/modules/verify_otp/verify_otp_screen.dart';
 import 'package:document_management_system/app/my_app/views/main_view.dart';
@@ -92,6 +98,21 @@ class AppPages {
       name: RouterName.notification,
       page: () => NotificationScreen(),
       binding: NotificationBinding(),
+    ),
+    GetPage(
+      name: RouterName.myUploads,
+      page: () => MyUploadsScreen(),
+      binding: MyUploadsBinding(),
+    ),
+    GetPage(
+      name: RouterName.sharedWithMe,
+      page: () => SharedWithMeScreen(),
+      binding: SharedWithMeBinding(),
+    ),
+    GetPage(
+      name: RouterName.trash,
+      page: () => TrashScreen(),
+      binding: TrashBinding(),
     ),
   ];
 }

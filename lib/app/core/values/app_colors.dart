@@ -136,6 +136,7 @@ abstract class AppColors {
   static const Color newColor49 = Color(0xffFCF4E9);
   static const Color newColor50 = Color(0xffEAEAFF);
   static const Color newColor51 = Color(0xffF3F2F8);
+  static const Color newColor52 = Color(0xffDDDDDD);
 
   static const appGradient = LinearGradient(
     begin: Alignment(1.00, 0.00),

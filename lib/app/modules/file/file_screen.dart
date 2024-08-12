@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_search_widget.dart';
 import 'package:document_management_system/app/core/widget/file_list_widget.dart';
@@ -52,9 +53,8 @@ class FileScreen extends BaseView<FileController> {
                               children: [
                                 Text(
                                   "File",
-                                  style: TextStyle(
-                                    fontSize: 15.r,
-                                    fontWeight: FontWeight.w500,
+                                  style: nexaTRegular.copyWith(
+                                    fontSize: 20.sp,
                                     color: AppColors.newColor1,
                                   ),
                                 ),

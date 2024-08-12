@@ -183,11 +183,16 @@ class ProfileScreen extends BaseView<ProfileController> {
                                 width: 27.r,
                               ),
                               Expanded(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(20.r),
-                                  child: SvgPicture.asset(
-                                    "assets/images/up.svg",
-                                    fit: BoxFit.cover,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    Get.toNamed(RouterName.myUploads);
+                                  },
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20.r),
+                                    child: SvgPicture.asset(
+                                      "assets/images/up.svg",
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -199,11 +204,16 @@ class ProfileScreen extends BaseView<ProfileController> {
                           Row(
                             children: [
                               Expanded(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(20.r),
-                                  child: Image.asset(
-                                    "assets/images/share.png",
-                                    fit: BoxFit.cover,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    Get.toNamed(RouterName.sharedWithMe);
+                                  },
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20.r),
+                                    child: Image.asset(
+                                      "assets/images/share.png",
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -211,11 +221,16 @@ class ProfileScreen extends BaseView<ProfileController> {
                                 width: 27.r,
                               ),
                               Expanded(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(20.r),
-                                  child: SvgPicture.asset(
-                                    "assets/images/trash.svg",
-                                    fit: BoxFit.cover,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    Get.toNamed(RouterName.trash);
+                                  },
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20.r),
+                                    child: SvgPicture.asset(
+                                      "assets/images/trash.svg",
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
                               ),

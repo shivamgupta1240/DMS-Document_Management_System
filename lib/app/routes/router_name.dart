@@ -12,4 +12,7 @@ class RouterName {
   static const String profile = '/profile';
   static const String myFavorite = '/myFavorite';
   static const String notification = '/notification';
+  static const String myUploads = '/myUploads';
+  static const String sharedWithMe = '/sharedWithMe';
+  static const String trash = '/trash';
 }
