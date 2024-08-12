@@ -8,6 +8,10 @@ import 'package:document_management_system/app/modules/intro/intro_binding.dart'
 import 'package:document_management_system/app/modules/intro/intro_screen.dart';
 import 'package:document_management_system/app/modules/login/login_binding.dart';
 import 'package:document_management_system/app/modules/login/login_screen.dart';
+import 'package:document_management_system/app/modules/my_favorite/my_favorite_binding.dart';
+import 'package:document_management_system/app/modules/my_favorite/my_favorite_screen.dart';
+import 'package:document_management_system/app/modules/notification/notification_binding.dart';
+import 'package:document_management_system/app/modules/notification/notification_screen.dart';
 import 'package:document_management_system/app/modules/profile/profile_binding.dart';
 import 'package:document_management_system/app/modules/profile/profile_screen.dart';
 import 'package:document_management_system/app/modules/project/project_screen.dart';
@@ -78,6 +82,16 @@ class AppPages {
       name: RouterName.profile,
       page: () => ProfileScreen(),
       binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: RouterName.myFavorite,
+      page: () => MyFavoriteScreen(),
+      binding: MyFavoriteBinding(),
+    ),
+    GetPage(
+      name: RouterName.notification,
+      page: () => NotificationScreen(),
+      binding: NotificationBinding(),
     ),
   ];
 }

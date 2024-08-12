@@ -4,6 +4,7 @@ import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/modules/profile/profile_binding.dart';
+import 'package:document_management_system/app/routes/router_name.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -165,11 +166,16 @@ class ProfileScreen extends BaseView<ProfileController> {
                           Row(
                             children: [
                               Expanded(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(20.r),
-                                  child: SvgPicture.asset(
-                                    "assets/images/fav.svg",
-                                    fit: BoxFit.cover,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    Get.toNamed(RouterName.myFavorite);
+                                  },
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20.r),
+                                    child: SvgPicture.asset(
+                                      "assets/images/fav.svg",
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
                               ),

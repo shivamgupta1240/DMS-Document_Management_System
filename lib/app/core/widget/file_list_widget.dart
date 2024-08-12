@@ -1,6 +1,8 @@
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -74,12 +76,21 @@ class _FileListWidgetState extends State<FileListWidget> {
                           ),
                         ),
                       ),
-                      SvgPicture.asset(
-                        "assets/images/hmore.svg",
-                        height: 4.r,
-                        width: 18.r,
-                        fit: BoxFit.cover,
-                      )
+                      GestureDetector(
+                        onTap: () {
+                          // showDialogBox();
+                        },
+                        child: Container(
+                          color: Colors.transparent,
+                          padding: EdgeInsets.all(10.r),
+                          child: SvgPicture.asset(
+                            "assets/images/hmore.svg",
+                            height: 4.r,
+                            width: 18.r,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                   SizedBox(

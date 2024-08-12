@@ -1,14 +1,18 @@
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
+import 'package:document_management_system/app/routes/router_name.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 
 class CustomAppBar extends StatefulWidget {
   final String title;
   final bool? isBaseScreen;
+  final bool? hideNotification;
 
-  const CustomAppBar({super.key, required this.title, this.isBaseScreen = false});
+  const CustomAppBar({super.key, required this.title, this.isBaseScreen = false, this.hideNotification = false});
 
   @override
   State<CustomAppBar> createState() => _CustomAppBarState();
@@ -19,18 +23,18 @@ class _CustomAppBarState extends State<CustomAppBar> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SizedBox(
-          height: 20.r,
-        ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             widget.isBaseScreen == false
-                ? SvgPicture.asset(
-                    "assets/images/back.svg",
-                    height: 49.78.r,
-                    width: 49.78.r,
-                    fit: BoxFit.cover,
+                ? GestureDetector(
+                    onTap: () => Get.back(),
+                    child: SvgPicture.asset(
+                      "assets/images/back.svg",
+                      height: 49.78.r,
+                      width: 49.78.r,
+                      fit: BoxFit.cover,
+                    ),
                   )
                 : SizedBox(
                     height: 49.78.r,
@@ -43,12 +47,22 @@ class _CustomAppBarState extends State<CustomAppBar> {
                 color: AppColors.newColor1,
               ),
             ),
-            SvgPicture.asset(
-              "assets/images/notification.svg",
-              height: 49.78.r,
-              width: 49.78.r,
-              fit: BoxFit.cover,
-            ),
+            widget.hideNotification == false
+                ? GestureDetector(
+                    onTap: () {
+                      Get.toNamed(RouterName.notification);
+                    },
+                    child: SvgPicture.asset(
+                      "assets/images/notification.svg",
+                      height: 49.78.r,
+                      width: 49.78.r,
+                      fit: BoxFit.cover,
+                    ),
+                  )
+                : SizedBox(
+                    height: 49.78.r,
+                    width: 49.78.r,
+                  ),
           ],
         ),
       ],

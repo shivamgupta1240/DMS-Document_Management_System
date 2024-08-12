@@ -127,6 +127,15 @@ abstract class AppColors {
   static const Color newColor40 = Color(0xff645959);
   static const Color newColor41 = Color(0xffEAEAEA);
   static const Color newColor42 = Color(0xff252525);
+  static const Color newColor43 = Color(0xffECEDFF);
+  static const Color newColor44 = Color(0xff747474);
+  static const Color newColor45 = Color(0xff333333);
+  static const Color newColor46 = Color(0xff666666);
+  static const Color newColor47 = Color(0xff888888);
+  static const Color newColor48 = Color(0xffE3FBE4);
+  static const Color newColor49 = Color(0xffFCF4E9);
+  static const Color newColor50 = Color(0xffEAEAFF);
+  static const Color newColor51 = Color(0xffF3F2F8);
 
   static const appGradient = LinearGradient(
     begin: Alignment(1.00, 0.00),
@@ -159,5 +168,12 @@ abstract class AppColors {
     AppColors.newColor28,
     AppColors.newColor29,
     AppColors.newColor30,
+  ];
+
+  static List<Color> notificationColors = [
+    AppColors.newColor48,
+    AppColors.newColor49,
+    AppColors.newColor50,
+    AppColors.newColor51,
   ];
 }

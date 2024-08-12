@@ -32,8 +32,8 @@ class _SplashScreenState extends State<SplashScreen> {
         if (isLoggedIn == '1') {
           Get.offNamed(RouterName.main);
         } else {
-          Get.offNamed(RouterName.intro);
-          // Get.offNamed(RouterName.main);
+          // Get.offNamed(RouterName.intro);
+          Get.offNamed(RouterName.main);
         }
       },
     );

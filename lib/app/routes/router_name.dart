@@ -10,4 +10,6 @@ class RouterName {
   static const String files = '/files';
   static const String project = '/project';
   static const String profile = '/profile';
+  static const String myFavorite = '/myFavorite';
+  static const String notification = '/notification';
 }
