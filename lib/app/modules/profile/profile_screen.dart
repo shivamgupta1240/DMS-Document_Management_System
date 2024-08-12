@@ -254,11 +254,16 @@ class ProfileScreen extends BaseView<ProfileController> {
                                 width: 27.r,
                               ),
                               Expanded(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(20.r),
-                                  child: SvgPicture.asset(
-                                    "assets/images/logout.svg",
-                                    fit: BoxFit.cover,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    logoutDialog(context);
+                                  },
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20.r),
+                                    child: SvgPicture.asset(
+                                      "assets/images/logout.svg",
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -278,6 +283,123 @@ class ProfileScreen extends BaseView<ProfileController> {
           Obx(() => controller.isLoading.value ? const LoaderWidget() : const SizedBox.shrink())
         ],
       ),
+    );
+  }
+
+  Future<void> logoutDialog(context) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: AppColors.newColor0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10.r),
+          ),
+          contentPadding: EdgeInsets.zero,
+          content: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10.r),
+              color: AppColors.newColor0,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: 20.r,
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 27.r),
+                  child: Text(
+                    "Log Out",
+                    style: nexaTBold.copyWith(
+                      fontSize: 20.sp,
+                      color: AppColors.newColor2,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 11.r,
+                ),
+                Container(
+                  height: 1.r,
+                  color: AppColors.newColor52,
+                ),
+                SizedBox(
+                  height: 15.r,
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 27.r),
+                  child: Text(
+                    "Are you sure you want to logout?",
+                    style: nexaTRegular.copyWith(
+                      fontSize: 12.sp,
+                      color: AppColors.newColor45,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 20.r,
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 27.r),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          Get.back();
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(horizontal: 25.r, vertical: 7.r),
+                          decoration: BoxDecoration(
+                            color: AppColors.newColor0,
+                            borderRadius: BorderRadius.circular(5.r),
+                            border: Border.all(
+                              width: 1.r,
+                              color: AppColors.newColor1,
+                            ),
+                          ),
+                          child: Text(
+                            "Cancel",
+                            style: nexaTBold.copyWith(
+                              fontSize: 12.sp,
+                              color: AppColors.newColor45,
+                            ),
+                          ),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          Get.offAllNamed(RouterName.login);
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(horizontal: 25.r, vertical: 7.r),
+                          decoration: BoxDecoration(
+                            color: AppColors.newColor2,
+                            borderRadius: BorderRadius.circular(5.r),
+                          ),
+                          child: Text(
+                            "Logout",
+                            style: nexaTBold.copyWith(
+                              fontSize: 12.sp,
+                              color: AppColors.newColor0,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 36.r,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

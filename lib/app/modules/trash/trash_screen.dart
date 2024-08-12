@@ -152,7 +152,7 @@ class TrashScreen extends BaseView<TrashController> {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 27.r),
                   child: Text(
-                    "Delete",
+                    "Trash",
                     style: nexaTBold.copyWith(
                       fontSize: 20.sp,
                       color: AppColors.newColor2,

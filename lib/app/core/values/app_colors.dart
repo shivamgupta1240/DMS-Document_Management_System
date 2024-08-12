@@ -137,11 +137,18 @@ abstract class AppColors {
   static const Color newColor50 = Color(0xffEAEAFF);
   static const Color newColor51 = Color(0xffF3F2F8);
   static const Color newColor52 = Color(0xffDDDDDD);
+  static const Color newColor53 = Color(0xffF8F9FF);
+  static const Color newColor54 = Color(0xff242220);
+  static const Color newColor55 = Color(0xff848382);
 
   static const appGradient = LinearGradient(
     begin: Alignment(1.00, 0.00),
     end: Alignment(-1, 0),
     colors: [Color(0xFF7A1914), Color(0xFFAA1914)],
+  );
+
+  static const radialGradient = RadialGradient(
+    colors: [Color(0xFF432C2C), Color(0xFF501C1C00)],
   );
 
   static List<Color> primaryColors = [

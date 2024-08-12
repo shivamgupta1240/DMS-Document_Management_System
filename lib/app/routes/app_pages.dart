@@ -14,6 +14,8 @@ import 'package:document_management_system/app/modules/my_uploads/my_uploads_bin
 import 'package:document_management_system/app/modules/my_uploads/my_uploads_screen.dart';
 import 'package:document_management_system/app/modules/notification/notification_binding.dart';
 import 'package:document_management_system/app/modules/notification/notification_screen.dart';
+import 'package:document_management_system/app/modules/privacy_policy/privacy_policy_binding.dart';
+import 'package:document_management_system/app/modules/privacy_policy/privacy_policy_screen.dart';
 import 'package:document_management_system/app/modules/profile/profile_binding.dart';
 import 'package:document_management_system/app/modules/profile/profile_screen.dart';
 import 'package:document_management_system/app/modules/project/project_screen.dart';
@@ -113,6 +115,11 @@ class AppPages {
       name: RouterName.trash,
       page: () => TrashScreen(),
       binding: TrashBinding(),
+    ),
+    GetPage(
+      name: RouterName.privacyPolicy,
+      page: () => PrivacyPolicyScreen(),
+      binding: PrivacyPolicyBinding(),
     ),
   ];
 }

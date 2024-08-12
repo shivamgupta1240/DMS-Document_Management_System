@@ -21,7 +21,7 @@ class IntroScreen extends BaseView<IntroController> {
               Get.offNamed(RouterName.login);
             },
             child: Image.asset(
-              "assets/images/splash.png",
+              "assets/images/new.png",
               fit: BoxFit.cover,
               height: Get.height,
               width: Get.width,

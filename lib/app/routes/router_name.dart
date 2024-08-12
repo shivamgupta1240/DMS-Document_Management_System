@@ -15,4 +15,5 @@ class RouterName {
   static const String myUploads = '/myUploads';
   static const String sharedWithMe = '/sharedWithMe';
   static const String trash = '/trash';
+  static const String privacyPolicy = '/privacyPolicy';
 }

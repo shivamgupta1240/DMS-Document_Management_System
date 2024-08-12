@@ -3,13 +3,14 @@ import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
 
 class CustomSearchWidget extends StatefulWidget {
   final TextEditingController? controller;
   final void Function(String)? onChanged;
   final void Function(String)? onFieldSubmitted;
   final void Function()? onEditingComplete;
+  final bool? hideFilter;
+  final String? hintText;
 
   const CustomSearchWidget({
     super.key,
@@ -17,6 +18,8 @@ class CustomSearchWidget extends StatefulWidget {
     this.onChanged,
     this.onFieldSubmitted,
     this.onEditingComplete,
+    this.hideFilter = false,
+    this.hintText,
   });
 
   @override
@@ -61,7 +64,7 @@ class _CustomSearchWidgetState extends State<CustomSearchWidget> {
                       color: AppColors.newColor15,
                     ),
                     decoration: InputDecoration.collapsed(
-                      hintText: "Search File.......",
+                      hintText: widget.hintText ?? "Search File.......",
                       hintStyle: nexaTRegular.copyWith(
                         fontSize: 14.sp,
                         color: AppColors.newColor15,
@@ -73,27 +76,29 @@ class _CustomSearchWidgetState extends State<CustomSearchWidget> {
             ),
           ),
         ),
-        SizedBox(
-          width: 5.r,
-        ),
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 15.r),
-          height: 57.r,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(11.r),
-            border: Border.all(
-              width: 1.5.r,
-              color: AppColors.newColor14,
+        if (widget.hideFilter == false) ...[
+          SizedBox(
+            width: 5.r,
+          ),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 15.r),
+            height: 57.r,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(11.r),
+              border: Border.all(
+                width: 1.5.r,
+                color: AppColors.newColor14,
+              ),
+            ),
+            alignment: Alignment.center,
+            child: SvgPicture.asset(
+              "assets/images/filter.svg",
+              height: 22.r,
+              width: 26.r,
+              fit: BoxFit.cover,
             ),
           ),
-          alignment: Alignment.center,
-          child: SvgPicture.asset(
-            "assets/images/filter.svg",
-            height: 22.r,
-            width: 26.r,
-            fit: BoxFit.cover,
-          ),
-        ),
+        ]
       ],
     );
   }
