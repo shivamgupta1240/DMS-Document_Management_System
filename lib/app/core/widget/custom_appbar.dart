@@ -28,7 +28,10 @@ class _CustomAppBarState extends State<CustomAppBar> {
           children: [
             widget.isBaseScreen == false
                 ? GestureDetector(
-                    onTap: () => Get.back(),
+                    onTap: () {
+                      FocusManager.instance.primaryFocus?.unfocus();
+                      Get.back();
+                    },
                     child: SvgPicture.asset(
                       "assets/images/back.svg",
                       height: 49.78.r,
@@ -50,6 +53,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
             widget.hideNotification == false
                 ? GestureDetector(
                     onTap: () {
+                      FocusManager.instance.primaryFocus?.unfocus();
                       Get.toNamed(RouterName.notification);
                     },
                     child: SvgPicture.asset(

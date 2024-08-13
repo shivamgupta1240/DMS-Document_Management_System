@@ -17,7 +17,7 @@ class SharedWithMeScreen extends BaseView<SharedWithMeController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.newColor0,
       body: Stack(
         children: [
           SafeArea(

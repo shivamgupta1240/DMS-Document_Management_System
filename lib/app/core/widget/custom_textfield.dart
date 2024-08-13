@@ -1,3 +1,5 @@
+import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -10,6 +12,8 @@ class CustomTextField extends StatefulWidget {
   final bool? obscureText;
   final int? maxLines;
   final int? minLines;
+  final FocusNode? focusNode;
+  final void Function(String)? onChanged;
 
   const CustomTextField({
     super.key,
@@ -21,6 +25,8 @@ class CustomTextField extends StatefulWidget {
     this.obscureText,
     this.maxLines,
     this.minLines,
+    this.focusNode,
+    this.onChanged,
   });
 
   @override
@@ -31,6 +37,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onChanged: widget.onChanged,
       maxLines: widget.maxLines,
       minLines: widget.minLines,
       obscureText: widget.obscureText ?? false,
@@ -38,19 +45,21 @@ class _CustomTextFieldState extends State<CustomTextField> {
       keyboardType: widget.keyboardType,
       cursorColor: Colors.black,
       scrollPadding: EdgeInsets.zero,
+      focusNode: widget.focusNode,
+      style: nexaTRegular.copyWith(
+        fontSize: 14.sp,
+        color: AppColors.newColor1,
+      ),
       decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(horizontal: 25.r, vertical: 18.r),
           label: widget.labelWidget,
           floatingLabelBehavior: FloatingLabelBehavior.always,
-          floatingLabelStyle: const TextStyle(
-            color: Colors.grey,
-          ),
           enabledBorder: OutlineInputBorder(
-            borderSide: const BorderSide(width: 1, color: Colors.grey),
+            borderSide: BorderSide(width: 1.r, color: AppColors.newColor47),
             borderRadius: BorderRadius.circular(5),
           ),
           focusedBorder: OutlineInputBorder(
-            borderSide: const BorderSide(width: 1, color: Colors.grey),
+            borderSide: BorderSide(width: 1.r, color: AppColors.newColor59),
             borderRadius: BorderRadius.circular(5),
           ),
           prefixIcon: widget.prefixIcon,

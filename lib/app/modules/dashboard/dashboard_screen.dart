@@ -1,7 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
-import 'package:document_management_system/app/core/widget/custom_submit_button.dart';
 import 'package:document_management_system/app/core/widget/file_list_widget.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/core/widget/project_grid_widget.dart';
@@ -105,7 +104,7 @@ class DashboardScreen extends BaseView<DashboardController> {
                                   children: [
                                     RichText(
                                       text: TextSpan(
-                                        text: 'Hello ',
+                                        text: 'Hello, ',
                                         style: nexaTBold.copyWith(
                                           fontSize: 30.sp,
                                           fontWeight: FontWeight.w400,
@@ -360,212 +359,239 @@ class DashboardScreen extends BaseView<DashboardController> {
 
   Drawer drawerWidget(BuildContext context) {
     return Drawer(
-      width: 195.w,
+      width: 204.w,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topRight: Radius.circular(21.31.r),
           bottomRight: Radius.circular(21.31.r),
         ),
       ),
-      backgroundColor: AppColors.newColor0,
-      child: Container(
-        color: AppColors.newColor0,
-        child: Padding(
-          padding: EdgeInsets.only(left: 21.r, top: 54.r, right: 21.r),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(100.r),
-                    child: Image.network(
-                      "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
-                      fit: BoxFit.cover,
-                      height: 36.53.r,
-                      width: 36.53.r,
+      backgroundColor: Colors.transparent,
+      child: Stack(
+        // alignment: Alignment.topRight,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(right: 9.w),
+            child: Container(
+              width: 195.w,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(21.31.r),
+                  bottomRight: Radius.circular(21.31.r),
+                ),
+                color: AppColors.newColor0,
+              ),
+              child: Padding(
+                padding: EdgeInsets.only(left: 21.r, top: 54.r, right: 21.r),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(100.r),
+                          child: Image.network(
+                            "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
+                            fit: BoxFit.cover,
+                            height: 36.53.w,
+                            width: 36.53.w,
+                          ),
+                        ),
+                        SizedBox(
+                          width: 9.w,
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Super Admin",
+                              style: nexaTRegular.copyWith(
+                                fontSize: 8.37.sp,
+                                color: AppColors.newColor54.withOpacity(0.4),
+                              ),
+                            ),
+                            Text(
+                              "Andrew Smith",
+                              style: nexaTBold.copyWith(
+                                fontSize: 10.65.sp,
+                                color: AppColors.newColor54,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                  ),
-                  SizedBox(
-                    width: 9.w,
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Super Admin",
-                        style: nexaTRegular.copyWith(
-                          fontSize: 8.37.sp,
-                          color: AppColors.newColor54.withOpacity(0.4),
+                    SizedBox(
+                      height: 13.r,
+                    ),
+                    Container(
+                      height: 0.5.r,
+                      decoration: const BoxDecoration(
+                        gradient: AppColors.radialGradient,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 13.r,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: 15.r,
+                        ),
+                        Text(
+                          "MENU",
+                          style: nexaTBold.copyWith(
+                            fontSize: 8.37.sp,
+                            color: AppColors.newColor54.withOpacity(0.4),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 4.r,
+                    ),
+                    drawerTextWidget(
+                      prefixIcon: SvgPicture.asset(
+                        "assets/images/pro.svg",
+                        height: 13.w,
+                        width: 15.84.w,
+                        fit: BoxFit.cover,
+                        color: AppColors.newColor54.withOpacity(0.56),
+                      ),
+                      text: "Profile",
+                      onTap: () {
+                        controller.selectedPage = "Profile";
+                        Get.back();
+                        controller.bottomNavController.changeIndex(3);
+                        controller.update();
+                      },
+                    ),
+                    drawerTextWidget(
+                      prefixIcon: SvgPicture.asset(
+                        "assets/images/noti.svg",
+                        height: 15.w,
+                        width: 15.w,
+                        fit: BoxFit.cover,
+                        color: AppColors.newColor54.withOpacity(0.56),
+                      ),
+                      text: "Notification",
+                      suffixIcon: Container(
+                        height: 17.w,
+                        width: 17.w,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: controller.selectedPage == "Notification" ? AppColors.newColor0 : AppColors.newColor43,
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          "11",
+                          textAlign: TextAlign.center,
+                          style: nexaTBold.copyWith(
+                            fontSize: 8.sp,
+                            color: AppColors.newColor1,
+                          ),
                         ),
                       ),
-                      Text(
-                        "Andrew Smith",
-                        style: nexaTBold.copyWith(
-                          fontSize: 10.65.sp,
-                          color: AppColors.newColor54,
+                      onTap: () {
+                        controller.selectedPage = "Notification";
+                        controller.update();
+                        Get.back();
+                        Get.toNamed(RouterName.notification);
+                      },
+                    ),
+                    drawerTextWidget(
+                      prefixIcon: SvgPicture.asset(
+                        "assets/images/file.svg",
+                        height: 15.w,
+                        width: 15.w,
+                        fit: BoxFit.cover,
+                        color: AppColors.newColor54.withOpacity(0.56),
+                      ),
+                      text: "Files",
+                      onTap: () {
+                        controller.selectedPage = "Files";
+                        Get.back();
+                        controller.bottomNavController.changeIndex(2);
+                        controller.update();
+                      },
+                    ),
+                    drawerTextWidget(
+                      prefixIcon: SvgPicture.asset(
+                        "assets/images/folder.svg",
+                        height: 14.w,
+                        width: 14.84.w,
+                        fit: BoxFit.cover,
+                        color: AppColors.newColor54.withOpacity(0.56),
+                      ),
+                      text: "Folders",
+                      onTap: () {
+                        controller.selectedPage = "Folders";
+                        Get.back();
+                        controller.bottomNavController.changeIndex(1);
+                        controller.update();
+                      },
+                    ),
+                    drawerTextWidget(
+                      prefixIcon: SvgPicture.asset(
+                        "assets/images/privacy.svg",
+                        height: 15.w,
+                        width: 15.w,
+                        fit: BoxFit.cover,
+                        color: AppColors.newColor54.withOpacity(0.56),
+                      ),
+                      text: "Privacy Policy",
+                      onTap: () {
+                        Get.back();
+                        Get.toNamed(RouterName.privacyPolicy);
+                      },
+                    ),
+                    Container(
+                      height: 0.5.r,
+                      decoration: const BoxDecoration(
+                        gradient: AppColors.radialGradient,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 25.r,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        logoutDialog(context);
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(vertical: 10.w),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10.r),
+                          color: AppColors.newColor2,
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          "Log Out",
+                          style: nexaTBold.copyWith(
+                            color: AppColors.newColor0,
+                            fontSize: 10.r,
+                          ),
                         ),
                       ),
-                    ],
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 13.r,
-              ),
-              Container(
-                height: 0.5.r,
-                decoration: const BoxDecoration(
-                  gradient: AppColors.radialGradient,
-                ),
-              ),
-              SizedBox(
-                height: 13.r,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: 15.r,
-                  ),
-                  Text(
-                    "MENU",
-                    style: nexaTBold.copyWith(
-                      fontSize: 8.37.sp,
-                      color: AppColors.newColor54.withOpacity(0.4),
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 4.r,
-              ),
-              drawerTextWidget(
-                prefixIcon: SvgPicture.asset(
-                  "assets/images/pro.svg",
-                  height: 13.w,
-                  width: 15.84.w,
-                  fit: BoxFit.cover,
-                  color: AppColors.newColor54.withOpacity(0.56),
-                ),
-                text: "Profile",
-                onTap: () {
-                  controller.selectedPage = "Profile";
-                  Get.back();
-                  controller.bottomNavController.changeIndex(3);
-                  controller.update();
-                },
-              ),
-              drawerTextWidget(
-                prefixIcon: SvgPicture.asset(
-                  "assets/images/noti.svg",
-                  height: 15.w,
-                  width: 15.w,
-                  fit: BoxFit.cover,
-                  color: AppColors.newColor54.withOpacity(0.56),
-                ),
-                text: "Notification",
-                suffixIcon: Container(
-                  height: 17.w,
-                  width: 17.w,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: controller.selectedPage == "Notification" ? AppColors.newColor0 : AppColors.newColor43,
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    "11",
-                    textAlign: TextAlign.center,
-                    style: nexaTBold.copyWith(
-                      fontSize: 8.sp,
-                      color: AppColors.newColor1,
-                    ),
-                  ),
-                ),
-                onTap: () {
-                  controller.selectedPage = "Notification";
-                  controller.update();
-                  Get.back();
-                  Get.toNamed(RouterName.notification);
-                },
-              ),
-              drawerTextWidget(
-                prefixIcon: SvgPicture.asset(
-                  "assets/images/file.svg",
-                  height: 15.w,
-                  width: 15.w,
-                  fit: BoxFit.cover,
-                  color: AppColors.newColor54.withOpacity(0.56),
-                ),
-                text: "Files",
-                onTap: () {
-                  controller.selectedPage = "Files";
-                  Get.back();
-                  controller.bottomNavController.changeIndex(2);
-                  controller.update();
-                },
-              ),
-              drawerTextWidget(
-                prefixIcon: SvgPicture.asset(
-                  "assets/images/folder.svg",
-                  height: 14.w,
-                  width: 14.84.w,
-                  fit: BoxFit.cover,
-                  color: AppColors.newColor54.withOpacity(0.56),
-                ),
-                text: "Folders",
-                onTap: () {
-                  controller.selectedPage = "Folders";
-                  Get.back();
-                  controller.bottomNavController.changeIndex(1);
-                  controller.update();
-                },
-              ),
-              drawerTextWidget(
-                prefixIcon: SvgPicture.asset(
-                  "assets/images/privacy.svg",
-                  height: 15.w,
-                  width: 15.w,
-                  fit: BoxFit.cover,
-                  color: AppColors.newColor54.withOpacity(0.56),
-                ),
-                text: "Privacy Policy",
-                onTap: () {
-                  Get.back();
-                  Get.toNamed(RouterName.privacyPolicy);
-                },
-              ),
-              Container(
-                height: 0.5.r,
-                decoration: const BoxDecoration(
-                  gradient: AppColors.radialGradient,
+                  ],
                 ),
               ),
-              SizedBox(
-                height: 25.r,
-              ),
-              GestureDetector(
-                onTap: () {
-                  logoutDialog(context);
-                },
-                child: Container(
-                  padding: EdgeInsets.symmetric(vertical: 10.w),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10.r),
-                    color: AppColors.newColor2,
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    "Log Out",
-                    style: nexaTBold.copyWith(
-                      color: AppColors.newColor0,
-                      fontSize: 10.r,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
+          Align(
+            alignment: Alignment.topRight,
+            child: Padding(
+              padding: EdgeInsets.only(top: 65.h),
+              child: SvgPicture.asset(
+                "assets/images/pops.svg",
+                height: 18.26.w,
+                width: 18.26.w,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

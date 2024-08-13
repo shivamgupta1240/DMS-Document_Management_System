@@ -1,0 +1,15 @@
+<svg width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_b_91_290)">
+<rect y="33" width="33" height="33" rx="16.5" transform="rotate(-90 0 33)" fill="white" fill-opacity="0.7"/>
+<rect x="0.19025" y="32.8097" width="32.6195" height="32.6195" rx="16.3097" transform="rotate(-90 0.19025 32.8097)" stroke="#F5EFEB" stroke-opacity="0.32" stroke-width="0.3805" style="mix-blend-mode:luminosity"/>
+<path opacity="0.8" fill-rule="evenodd" clip-rule="evenodd" d="M13.822 16.5012L20.0065 10.2647C20.4643 9.80257 20.4643 9.05715 20.0065 8.59497C19.7884 8.37419 19.4909 8.25 19.1806 8.25C18.8703 8.25 18.5728 8.37419 18.3547 8.59497L11.3443 15.6651C10.8851 16.1268 10.8851 16.8732 11.3443 17.3349L18.3544 24.405C18.5728 24.6258 18.8703 24.75 19.1806 24.75C19.4909 24.75 19.7884 24.6258 20.0068 24.405C20.4643 23.9428 20.4643 23.1974 20.0062 22.7353L13.822 16.5012Z" fill="#242220"/>
+</g>
+<defs>
+<filter id="filter0_b_91_290" x="-136.98" y="-136.98" width="306.96" height="306.96" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImageFix" stdDeviation="68.49"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_91_290"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_91_290" result="shape"/>
+</filter>
+</defs>
+</svg>

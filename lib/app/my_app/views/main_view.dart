@@ -2,6 +2,7 @@ import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/widget/custom_nav_bar.dart';
 import 'package:document_management_system/app/modules/main/controller/main_controller.dart';
+import 'package:document_management_system/app/routes/router_name.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -108,7 +109,9 @@ class MainView extends BaseView<MainController> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              Get.toNamed(RouterName.upload);
+                            },
                             child: SvgPicture.asset(
                               "assets/images/imgf.svg",
                               height: 56.r,
@@ -124,7 +127,9 @@ class MainView extends BaseView<MainController> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              Get.toNamed(RouterName.upload);
+                            },
                             child: SvgPicture.asset(
                               "assets/images/wordf.svg",
                               height: 56.r,
@@ -144,7 +149,9 @@ class MainView extends BaseView<MainController> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              Get.toNamed(RouterName.upload);
+                            },
                             child: SvgPicture.asset(
                               "assets/images/excelf.svg",
                               height: 56.r,
@@ -160,7 +167,9 @@ class MainView extends BaseView<MainController> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              Get.toNamed(RouterName.upload);
+                            },
                             child: SvgPicture.asset(
                               "assets/images/pdff.svg",
                               height: 56.r,
@@ -180,7 +189,9 @@ class MainView extends BaseView<MainController> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              Get.toNamed(RouterName.upload);
+                            },
                             child: SvgPicture.asset(
                               "assets/images/vidf.svg",
                               height: 56.r,
@@ -196,7 +207,9 @@ class MainView extends BaseView<MainController> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              Get.toNamed(RouterName.upload);
+                            },
                             child: SvgPicture.asset(
                               "assets/images/audf.svg",
                               height: 56.r,

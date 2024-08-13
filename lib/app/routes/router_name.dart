@@ -16,4 +16,7 @@ class RouterName {
   static const String sharedWithMe = '/sharedWithMe';
   static const String trash = '/trash';
   static const String privacyPolicy = '/privacyPolicy';
+  static const String upload = '/upload';
+  static const String changePassword = '/changePassword';
+  static const String editProfile = '/editProfile';
 }

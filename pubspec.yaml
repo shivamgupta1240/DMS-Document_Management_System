@@ -24,6 +24,7 @@ dependencies:
   logger: ^2.0.2
   flutter_secure_storage: ^9.2.2
   otp_pin_field: ^1.2.9+1
+  dotted_border: ^2.1.0
 
 dev_dependencies:
   flutter_test:

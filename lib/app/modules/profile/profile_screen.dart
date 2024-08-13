@@ -16,7 +16,7 @@ class ProfileScreen extends BaseView<ProfileController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.newColor0,
       body: Stack(
         children: [
           SafeArea(
@@ -61,11 +61,16 @@ class ProfileScreen extends BaseView<ProfileController> {
                                         ),
                                         Padding(
                                           padding: EdgeInsets.only(top: 5.r, right: 5.r),
-                                          child: SvgPicture.asset(
-                                            "assets/images/cam.svg",
-                                            height: 24.r,
-                                            width: 24.r,
-                                            fit: BoxFit.cover,
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              Get.toNamed(RouterName.editProfile);
+                                            },
+                                            child: SvgPicture.asset(
+                                              "assets/images/cam.svg",
+                                              height: 24.r,
+                                              width: 24.r,
+                                              fit: BoxFit.cover,
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -141,11 +146,16 @@ class ProfileScreen extends BaseView<ProfileController> {
                               ),
                               Padding(
                                 padding: EdgeInsets.all(11.r),
-                                child: SvgPicture.asset(
-                                  "assets/images/edit.svg",
-                                  height: 33.r,
-                                  width: 33.r,
-                                  fit: BoxFit.cover,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    Get.toNamed(RouterName.editProfile);
+                                  },
+                                  child: SvgPicture.asset(
+                                    "assets/images/edit.svg",
+                                    height: 33.r,
+                                    width: 33.r,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               )
                             ],
@@ -242,11 +252,16 @@ class ProfileScreen extends BaseView<ProfileController> {
                           Row(
                             children: [
                               Expanded(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(20.r),
-                                  child: SvgPicture.asset(
-                                    "assets/images/forPas.svg",
-                                    fit: BoxFit.cover,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    Get.toNamed(RouterName.changePassword);
+                                  },
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20.r),
+                                    child: SvgPicture.asset(
+                                      "assets/images/forPas.svg",
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
                               ),

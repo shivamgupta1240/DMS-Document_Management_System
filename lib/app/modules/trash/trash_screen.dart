@@ -16,7 +16,7 @@ class TrashScreen extends BaseView<TrashController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.newColor0,
       body: Stack(
         children: [
           SafeArea(

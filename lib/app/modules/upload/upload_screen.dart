@@ -1,0 +1,301 @@
+import 'package:document_management_system/app/core/base/base_view.dart';
+import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/text_styles.dart';
+import 'package:document_management_system/app/core/widget/custom_appbar.dart';
+import 'package:document_management_system/app/core/widget/custom_textfield.dart';
+import 'package:document_management_system/app/core/widget/file_list_widget.dart';
+import 'package:document_management_system/app/core/widget/loader.dart';
+import 'package:document_management_system/app/modules/upload/upload_binding.dart';
+import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+
+class UploadScreen extends BaseView<UploadController> {
+  @override
+  Widget vBuilder(BuildContext context, controller) {
+    return Scaffold(
+      backgroundColor: AppColors.newColor0,
+      body: Stack(
+        children: [
+          SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 34.r),
+              child: Column(
+                children: [
+                  const CustomAppBar(title: "Upload Image", isBaseScreen: false),
+                  SizedBox(
+                    height: 15.r,
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: 25.r,
+                          ),
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: 14.r, vertical: 17.r),
+                            decoration: BoxDecoration(
+                              color: AppColors.newColor53,
+                              borderRadius: BorderRadius.circular(11.r),
+                            ),
+                            child: Row(
+                              children: [
+                                SvgPicture.asset(
+                                  "assets/images/cloud.svg",
+                                  width: 45.r,
+                                  height: 45.r,
+                                  fit: BoxFit.cover,
+                                ),
+                                SizedBox(
+                                  width: 13.r,
+                                ),
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Upload files",
+                                      style: nexaTXBold.copyWith(
+                                        fontSize: 16.sp,
+                                        color: AppColors.newColor56,
+                                      ),
+                                    ),
+                                    Text(
+                                      "Select and upload the files oof your choice",
+                                      style: nexaTXBold.copyWith(
+                                        fontSize: 12.sp,
+                                        color: AppColors.newColor57,
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            height: 27.r,
+                          ),
+                          DottedBorder(
+                            color: AppColors.newColor58,
+                            radius: Radius.circular(15.r),
+                            borderType: BorderType.RRect,
+                            dashPattern: [5, 5],
+                            strokeWidth: 1.5.r,
+                            child: Container(
+                              width: Get.width,
+                              padding: EdgeInsets.symmetric(vertical: 60.r),
+                              decoration: BoxDecoration(
+                                color: AppColors.newColor0,
+                                borderRadius: BorderRadius.circular(15.r),
+                              ),
+                              child: Column(
+                                children: [
+                                  SvgPicture.asset(
+                                    "assets/images/cloud.svg",
+                                    width: 45.r,
+                                    height: 45.r,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  SizedBox(
+                                    height: 10.r,
+                                  ),
+                                  Text(
+                                    "Choose a file or drag & drop it here",
+                                    style: nexaTXBold.copyWith(
+                                      fontSize: 14.sp,
+                                      color: AppColors.newColor56,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 25.r,
+                          ),
+                          Focus(
+                            focusNode: controller.fileNameFocusNode,
+                            onFocusChange: (value) {
+                              controller.isFileNameSelected = value;
+                              controller.update();
+                            },
+                            child: CustomTextField(
+                              onChanged: (p0) {
+                                controller.update();
+                              },
+                              controller: controller.fileNameController,
+                              keyboardType: TextInputType.text,
+                              labelWidget: Text(
+                                "File Name",
+                                style: nexaTRegular.copyWith(
+                                  fontSize: 14.sp,
+                                  color: controller.isFileNameSelected ? AppColors.newColor59 : AppColors.newColor1,
+                                ),
+                              ),
+                              suffixIcon: controller.fileNameController.text.trim().isNotEmpty
+                                  ? GestureDetector(
+                                      onTap: () {
+                                        controller.fileNameController.clear();
+                                        controller.update();
+                                      },
+                                      child: Padding(
+                                        padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                        child: SvgPicture.asset(
+                                          "assets/images/cross.svg",
+                                          width: 18.w,
+                                          height: 18.w,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    )
+                                  : Padding(
+                                      padding: EdgeInsets.only(right: 15.r),
+                                      child: const SizedBox.shrink(),
+                                    ),
+                              maxLines: 1,
+                              minLines: 1,
+                              obscureText: false,
+                              prefixIcon: Padding(
+                                padding: EdgeInsets.only(left: 15.r),
+                                child: const SizedBox.shrink(),
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 25.r,
+                          ),
+                          Focus(
+                            focusNode: controller.projectNameFocusNode,
+                            onFocusChange: (value) {
+                              controller.isProjectNameSelected = value;
+                              controller.update();
+                            },
+                            child: CustomTextField(
+                              onChanged: (p0) {
+                                controller.update();
+                              },
+                              controller: controller.projectNameController,
+                              keyboardType: TextInputType.text,
+                              labelWidget: Text(
+                                "Project Name",
+                                style: nexaTRegular.copyWith(
+                                  fontSize: 14.sp,
+                                  color: controller.isProjectNameSelected ? AppColors.newColor59 : AppColors.newColor1,
+                                ),
+                              ),
+                              suffixIcon: controller.projectNameController.text.trim().isNotEmpty
+                                  ? GestureDetector(
+                                      onTap: () {
+                                        controller.projectNameController.clear();
+                                        controller.update();
+                                      },
+                                      child: Padding(
+                                        padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                        child: SvgPicture.asset(
+                                          "assets/images/cross.svg",
+                                          width: 18.w,
+                                          height: 18.w,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    )
+                                  : Padding(
+                                      padding: EdgeInsets.only(right: 15.r),
+                                      child: const SizedBox.shrink(),
+                                    ),
+                              maxLines: 1,
+                              minLines: 1,
+                              obscureText: false,
+                              prefixIcon: Padding(
+                                padding: EdgeInsets.only(left: 15.r),
+                                child: const SizedBox.shrink(),
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 25.r,
+                          ),
+                          SizedBox(
+                            height: 70.r,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Obx(() => controller.isLoading.value ? const LoaderWidget() : const SizedBox.shrink())
+        ],
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: Wrap(
+        children: [
+          Container(
+            width: Get.width,
+            color: AppColors.newColor43,
+            padding: EdgeInsets.symmetric(horizontal: 34.r, vertical: 15.r),
+            child: Row(
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      Get.back();
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(vertical: 12.r),
+                      decoration: BoxDecoration(
+                        color: AppColors.newColor0,
+                        borderRadius: BorderRadius.circular(15.r),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        "Cancel",
+                        style: nexaTXBold.copyWith(
+                          fontSize: 18.sp,
+                          color: AppColors.newColor1,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: 38.r,
+                ),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      controller.checkValidation();
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(vertical: 12.r),
+                      decoration: BoxDecoration(
+                        color: AppColors.newColor2,
+                        borderRadius: BorderRadius.circular(15.r),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        "Upload",
+                        style: nexaTXBold.copyWith(
+                          fontSize: 18.sp,
+                          color: AppColors.newColor0,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

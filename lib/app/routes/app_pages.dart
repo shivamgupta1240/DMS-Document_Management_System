@@ -1,5 +1,9 @@
+import 'package:document_management_system/app/modules/change_password/change_password_binding.dart';
+import 'package:document_management_system/app/modules/change_password/change_password_screen.dart';
 import 'package:document_management_system/app/modules/dashboard/dashboard_binding.dart';
 import 'package:document_management_system/app/modules/dashboard/dashboard_screen.dart';
+import 'package:document_management_system/app/modules/edit_profile/edit_profile_binding.dart';
+import 'package:document_management_system/app/modules/edit_profile/edit_profile_screen.dart';
 import 'package:document_management_system/app/modules/file/file_binding.dart';
 import 'package:document_management_system/app/modules/file/file_screen.dart';
 import 'package:document_management_system/app/modules/forget_password/forget_password_binding.dart';
@@ -26,6 +30,8 @@ import 'package:document_management_system/app/modules/shared_with_me/shared_wit
 import 'package:document_management_system/app/modules/splash/splash_screen.dart';
 import 'package:document_management_system/app/modules/trash/trash_binding.dart';
 import 'package:document_management_system/app/modules/trash/trash_screen.dart';
+import 'package:document_management_system/app/modules/upload/upload_binding.dart';
+import 'package:document_management_system/app/modules/upload/upload_screen.dart';
 import 'package:document_management_system/app/modules/verify_otp/verify_otp_binding.dart';
 import 'package:document_management_system/app/modules/verify_otp/verify_otp_screen.dart';
 import 'package:document_management_system/app/my_app/views/main_view.dart';
@@ -120,6 +126,21 @@ class AppPages {
       name: RouterName.privacyPolicy,
       page: () => PrivacyPolicyScreen(),
       binding: PrivacyPolicyBinding(),
+    ),
+    GetPage(
+      name: RouterName.upload,
+      page: () => UploadScreen(),
+      binding: UploadBinding(),
+    ),
+    GetPage(
+      name: RouterName.changePassword,
+      page: () => ChangePasswordScreen(),
+      binding: ChangePasswordBinding(),
+    ),
+    GetPage(
+      name: RouterName.editProfile,
+      page: () => EditProfileScreen(),
+      binding: EditProfileBinding(),
     ),
   ];
 }
