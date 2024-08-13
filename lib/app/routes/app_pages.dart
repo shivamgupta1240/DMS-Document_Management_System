@@ -23,6 +23,8 @@ import 'package:document_management_system/app/modules/privacy_policy/privacy_po
 import 'package:document_management_system/app/modules/profile/profile_binding.dart';
 import 'package:document_management_system/app/modules/profile/profile_screen.dart';
 import 'package:document_management_system/app/modules/project/project_screen.dart';
+import 'package:document_management_system/app/modules/project_detail/project_detail_binding.dart';
+import 'package:document_management_system/app/modules/project_detail/project_detail_screen.dart';
 import 'package:document_management_system/app/modules/register/register_binding.dart';
 import 'package:document_management_system/app/modules/register/register_screen.dart';
 import 'package:document_management_system/app/modules/shared_with_me/shared_with_me_binding.dart';
@@ -141,6 +143,11 @@ class AppPages {
       name: RouterName.editProfile,
       page: () => EditProfileScreen(),
       binding: EditProfileBinding(),
+    ),
+    GetPage(
+      name: RouterName.projectDetail,
+      page: () => ProjectDetailScreen(),
+      binding: ProjectDetailBinding(),
     ),
   ];
 }

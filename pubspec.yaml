@@ -25,6 +25,7 @@ dependencies:
   flutter_secure_storage: ^9.2.2
   otp_pin_field: ^1.2.9+1
   dotted_border: ^2.1.0
+  flutter_launcher_icons: ^0.13.1
 
 dev_dependencies:
   flutter_test:
@@ -37,6 +38,10 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^3.0.0
 
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/app_logo.jpg"
 
 flutter:
 

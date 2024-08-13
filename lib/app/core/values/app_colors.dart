@@ -145,6 +145,25 @@ abstract class AppColors {
   static const Color newColor58 = Color(0xff9B9696);
   static const Color newColor59 = Color(0xff4975E9);
   static const Color newColor60 = Color(0xffD9D5D5);
+  static const Color newColor61 = Color(0xffE9EAF9);
+  static const Color newColor62 = Color(0xffF9E8EA);
+  static const Color newColor63 = Color(0xffE6F9F0);
+  static const Color newColor64 = Color(0xffF9E3FF);
+  static const Color newColor65 = Color(0xffC0E3FF);
+  static const Color newColor66 = Color(0xffDCE4CC);
+  static const Color newColor67 = Color(0xff9A8573);
+  static const Color newColor68 = Color(0xff84B8A0);
+  static const Color newColor69 = Color(0xffB27FC0);
+  static const Color newColor70 = Color(0xff4F8FC2);
+  static const Color newColor71 = Color(0xff8F9F6E);
+  static const Color newColor72 = Color(0xff9E9898);
+  static const Color newColor73 = Color(0xffEAF4FF);
+  static const Color newColor74 = Color(0xff5E87F5);
+  static const Color newColor75 = Color(0xff7B7878);
+  static const Color newColor76 = Color(0xff4F4F4F);
+  static const Color newColor77 = Color(0xff828282);
+  static const Color newColor78 = Color(0xffBDBDBD);
+  static const Color newColor79 = Color(0xffF2F2F2);
 
   static const appGradient = LinearGradient(
     begin: Alignment(1.00, 0.00),
@@ -188,5 +207,21 @@ abstract class AppColors {
     AppColors.newColor49,
     AppColors.newColor50,
     AppColors.newColor51,
+  ];
+
+  static List<Color> shareColors = [
+    AppColors.newColor62,
+    AppColors.newColor63,
+    AppColors.newColor64,
+    AppColors.newColor65,
+    AppColors.newColor66,
+  ];
+
+  static List<Color> shareTextColors = [
+    AppColors.newColor67,
+    AppColors.newColor68,
+    AppColors.newColor69,
+    AppColors.newColor70,
+    AppColors.newColor71,
   ];
 }

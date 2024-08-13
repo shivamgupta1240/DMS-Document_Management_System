@@ -81,10 +81,14 @@ class FileScreen extends BaseView<FileController> {
                             itemBuilder: (context, index) {
                               final primaryColor = AppColors.primaryColors[index % AppColors.primaryColors.length];
                               final secondaryColor = AppColors.secondaryColors[index % AppColors.secondaryColors.length];
+                              final shareColor = AppColors.shareColors[index % AppColors.shareColors.length];
+                              final shareTextColor = AppColors.shareTextColors[index % AppColors.shareTextColors.length];
                               return FileListWidget(
                                 primaryColor: primaryColor,
                                 secondaryColor: secondaryColor,
                                 index: index,
+                                shareColor: shareColor,
+                                shareTextColor: shareTextColor,
                               );
                             },
                           ),

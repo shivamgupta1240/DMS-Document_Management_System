@@ -117,11 +117,17 @@ class LoginScreen extends BaseView<LoginController> {
                                 borderRadius: BorderRadius.circular(5.r),
                               ),
                             ),
-                            Text(
-                              "Remember me",
-                              style: nexaTRegular.copyWith(
-                                fontSize: 14.3.sp,
-                                color: AppColors.newColor32,
+                            GestureDetector(
+                              onTap: () {
+                                controller.rememberMe = !controller.rememberMe;
+                                controller.update();
+                              },
+                              child: Text(
+                                "Remember me",
+                                style: nexaTRegular.copyWith(
+                                  fontSize: 14.3.sp,
+                                  color: AppColors.newColor32,
+                                ),
                               ),
                             ),
                           ],

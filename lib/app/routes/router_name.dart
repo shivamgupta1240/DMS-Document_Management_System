@@ -19,4 +19,5 @@ class RouterName {
   static const String upload = '/upload';
   static const String changePassword = '/changePassword';
   static const String editProfile = '/editProfile';
+  static const String projectDetail = '/projectDetail';
 }
