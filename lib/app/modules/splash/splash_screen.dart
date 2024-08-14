@@ -47,20 +47,22 @@ class _SplashScreenState extends State<SplashScreen> {
         body: SizedBox(
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
-          child: Stack(
-            children: [
-              Align(
-                alignment: Alignment.center,
-                child: Text(
-                  "SHAReDOCS",
-                  style: nexaTXBold.copyWith(
-                    fontSize: 44.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.newColor2,
+          child: Scrollbar(
+            child: Stack(
+              children: [
+                Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    "SHAReDOCS",
+                    style: nexaTXBold.copyWith(
+                      fontSize: 44.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.newColor2,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

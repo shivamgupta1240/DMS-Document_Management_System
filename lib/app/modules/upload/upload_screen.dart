@@ -1,4 +1,5 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
+import 'package:document_management_system/app/core/utils/permissions.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
@@ -81,38 +82,48 @@ class UploadScreen extends BaseView<UploadController> {
                           SizedBox(
                             height: 27.r,
                           ),
-                          DottedBorder(
-                            color: AppColors.newColor58,
-                            radius: Radius.circular(15.r),
-                            borderType: BorderType.RRect,
-                            dashPattern: [5, 5],
-                            strokeWidth: 1.5.r,
-                            child: Container(
-                              width: Get.width,
-                              padding: EdgeInsets.symmetric(vertical: 60.r),
-                              decoration: BoxDecoration(
-                                color: AppColors.newColor0,
-                                borderRadius: BorderRadius.circular(15.r),
-                              ),
-                              child: Column(
-                                children: [
-                                  SvgPicture.asset(
-                                    "assets/images/cloud.svg",
-                                    width: 45.r,
-                                    height: 45.r,
-                                    fit: BoxFit.cover,
-                                  ),
-                                  SizedBox(
-                                    height: 10.r,
-                                  ),
-                                  Text(
-                                    "Choose a file or drag & drop it here",
-                                    style: nexaTXBold.copyWith(
-                                      fontSize: 14.sp,
-                                      color: AppColors.newColor56,
+                          GestureDetector(
+                            onTap: () async {
+                              // controller.uploadMultipleImages();
+                              // controller.uploadMultipleVideos();
+                              // controller.uploadMultipleAudios();
+                              // controller.uploadMultipleExcels();
+                              controller.uploadMultipleWords();
+                              // controller.uploadMultiplePdfs();
+                            },
+                            child: DottedBorder(
+                              color: AppColors.newColor58,
+                              radius: Radius.circular(15.r),
+                              borderType: BorderType.RRect,
+                              dashPattern: [5, 5],
+                              strokeWidth: 1.5.r,
+                              child: Container(
+                                width: Get.width,
+                                padding: EdgeInsets.symmetric(vertical: 60.r),
+                                decoration: BoxDecoration(
+                                  color: AppColors.newColor0,
+                                  borderRadius: BorderRadius.circular(15.r),
+                                ),
+                                child: Column(
+                                  children: [
+                                    SvgPicture.asset(
+                                      "assets/images/cloud.svg",
+                                      width: 45.r,
+                                      height: 45.r,
+                                      fit: BoxFit.cover,
                                     ),
-                                  ),
-                                ],
+                                    SizedBox(
+                                      height: 10.r,
+                                    ),
+                                    Text(
+                                      "Choose a file or drag & drop it here",
+                                      style: nexaTXBold.copyWith(
+                                        fontSize: 14.sp,
+                                        color: AppColors.newColor56,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
