@@ -6,9 +6,7 @@ import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/core/widget/project_grid_widget.dart';
 import 'package:document_management_system/app/modules/dashboard/dashboard_binding.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -156,7 +154,7 @@ class DashboardScreen extends BaseView<DashboardController> {
                                 height: 54.r,
                                 width: 42.r,
                                 fit: BoxFit.cover,
-                              )
+                              ),
                             ],
                           ),
                         ),

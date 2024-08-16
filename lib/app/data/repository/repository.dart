@@ -8,10 +8,39 @@ import 'package:document_management_system/app/data/local/secure_storage/secure_
 import 'package:document_management_system/app/network/dio_provider.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 
 class Repository extends BaseRemoteSource {
-  Future<GenericReponseWrapper> loginApi(Map data) {
+  Future<GenericReponseWrapper> loginAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> registerAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> verifyOtpAPI(Map data) {
     var endpoint = "${DioProvider.baseUrl}api/login";
     var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
 
@@ -98,6 +127,261 @@ class Repository extends BaseRemoteSource {
         print(e);
         print(s);
       }
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> changePasswordAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> editProfileAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> forgotPasswordAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> getFavoriteAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> getMyUploadsAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> getNotificationAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> getPrivacyPolicyAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> getUserByIdAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> getAllProjectsAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> getProjectByIdAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> getSharedWithMeAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> getTrashListAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> addToFavoriteAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> removeFromFavoriteAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> callUploadFileAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> editFileAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
+      rethrow;
+    }
+  }
+
+  Future<GenericReponseWrapper> deleteFileAPI(Map data) {
+    var endpoint = "${DioProvider.baseUrl}api/login";
+    var dioCall = dioClient.post(endpoint, data: Map<String, dynamic>.from(data));
+
+    try {
+      return callApiWithErrorParser(dioCall).then((response) {
+        debugPrint("*********************");
+        return GenericReponseWrapper.fromJson(response.data);
+      });
+    } catch (e) {
+      debugPrint("<<<<<<<<<<<<<<<<<<<<<<<<<");
       rethrow;
     }
   }

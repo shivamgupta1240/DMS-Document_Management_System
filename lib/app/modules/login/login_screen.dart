@@ -6,10 +6,8 @@ import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/core/widget/new_custom_textfield.dart';
 import 'package:document_management_system/app/modules/login/login_binding.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -72,6 +70,7 @@ class LoginScreen extends BaseView<LoginController> {
                       height: 20.h,
                     ),
                     NewCustomTextField(
+                      textInputAction: TextInputAction.done,
                       controller: controller.passwordController,
                       keyboardType: TextInputType.visiblePassword,
                       obscureText: controller.isPasswordVisible,

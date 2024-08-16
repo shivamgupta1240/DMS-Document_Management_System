@@ -4,12 +4,9 @@ import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_submit_button.dart';
 import 'package:document_management_system/app/core/widget/custom_textfield.dart';
-import 'package:document_management_system/app/core/widget/file_list_widget.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/modules/change_password/change_password_binding.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -150,6 +147,7 @@ class ChangePasswordScreen extends BaseView<ChangePasswordController> {
                               onChanged: (p0) {
                                 controller.update();
                               },
+                              textInputAction: TextInputAction.done,
                               controller: controller.confirmPasswordController,
                               keyboardType: TextInputType.text,
                               labelWidget: Text(

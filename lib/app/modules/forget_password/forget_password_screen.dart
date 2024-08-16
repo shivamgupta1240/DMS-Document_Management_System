@@ -5,7 +5,6 @@ import 'package:document_management_system/app/core/widget/custom_submit_button.
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/core/widget/new_custom_textfield.dart';
 import 'package:document_management_system/app/modules/forget_password/forget_password_binding.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -56,6 +55,7 @@ class ForgetPasswordScreen extends BaseView<ForgetPasswordController> {
                     ),
                     NewCustomTextField(
                       controller: controller.emailController,
+                      textInputAction: TextInputAction.done,
                       keyboardType: TextInputType.emailAddress,
                       hintText: "Email ID",
                       prefixIcon: SvgPicture.asset(

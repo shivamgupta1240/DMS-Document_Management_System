@@ -1,9 +1,10 @@
 import 'package:document_management_system/app/core/base/base_controller.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/data/repository/repository.dart';
+import 'package:document_management_system/app/network/exceptions/base_exception.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:otp_pin_field/otp_pin_field.dart';
 
 class ChangePasswordBinding extends Bindings {
   @override
@@ -17,8 +18,6 @@ class ChangePasswordBinding extends Bindings {
 class ChangePasswordController extends BaseController {
   final Repository repository = Get.find(tag: (Repository).toString());
   var isLoading = false.obs;
-  List<String> fileList = ["All", "Images", "Word", "Excel", "PDF", "Video", "Audio"];
-  String selectedFile = "All";
   TextEditingController oldPasswordController = TextEditingController();
   TextEditingController newPasswordController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
@@ -29,25 +28,29 @@ class ChangePasswordController extends BaseController {
   bool isNewPasswordSelected = false;
   bool isConfirmPasswordSelected = false;
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
+  Future<void> changePasswordApi() async {
+    isLoading.value = true;
+    var data = {};
+    data['oldPassword'] = oldPasswordController.text.trim();
+    data['newPassword'] = newPasswordController.text.trim();
+    data['confirmPassword'] = confirmPasswordController.text.trim();
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-    oldPasswordController.dispose();
-    oldPasswordFocusNode.dispose();
-    newPasswordController.dispose();
-    newPasswordFocusNode.dispose();
-    confirmPasswordController.dispose();
-    confirmPasswordFocusNode.dispose();
+    try {
+      var response = await repository.changePasswordAPI(data);
+      isLoading.value = false;
+      if (response.success == true) {
+        update();
+      } else {
+        showErrorSnackBar(response.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
+      }
+    } catch (e, s) {
+      isLoading.value = false;
+      if (e is BaseException) {
+        showErrorSnackBar(e.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
+      } else {
+        showErrorSnackBar(AppValues.DEFAULT_ERROR_MESSAGE);
+      }
+    }
   }
 
   checkValidation() {
@@ -61,6 +64,19 @@ class ChangePasswordController extends BaseController {
       showErrorSnackBar("New password and confirm password does not match");
     } else {
       // Change Password API
+      FocusManager.instance.primaryFocus?.unfocus();
+      changePasswordApi();
     }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    oldPasswordController.dispose();
+    oldPasswordFocusNode.dispose();
+    newPasswordController.dispose();
+    newPasswordFocusNode.dispose();
+    confirmPasswordController.dispose();
+    confirmPasswordFocusNode.dispose();
   }
 }

@@ -5,10 +5,7 @@ import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_textfield.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/modules/edit_profile/edit_profile_binding.dart';
-import 'package:dotted_border/dotted_border.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -101,6 +98,7 @@ class EditProfileScreen extends BaseView<EditProfileController> {
                                         controller.update();
                                       },
                                       child: CustomTextField(
+                                        textCapitalization: TextCapitalization.words,
                                         onChanged: (p0) {
                                           controller.update();
                                         },
@@ -156,7 +154,7 @@ class EditProfileScreen extends BaseView<EditProfileController> {
                                           controller.update();
                                         },
                                         controller: controller.emailController,
-                                        keyboardType: TextInputType.text,
+                                        keyboardType: TextInputType.emailAddress,
                                         labelWidget: Text(
                                           "E-Mail",
                                           style: nexaTRegular.copyWith(
@@ -254,11 +252,12 @@ class EditProfileScreen extends BaseView<EditProfileController> {
                                         controller.update();
                                       },
                                       child: CustomTextField(
+                                        textInputAction: TextInputAction.done,
                                         onChanged: (p0) {
                                           controller.update();
                                         },
                                         controller: controller.mobileController,
-                                        keyboardType: TextInputType.text,
+                                        keyboardType: TextInputType.phone,
                                         labelWidget: Text(
                                           "Mobile No.",
                                           style: nexaTRegular.copyWith(

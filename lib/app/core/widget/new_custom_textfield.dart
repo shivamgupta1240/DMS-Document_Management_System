@@ -12,6 +12,8 @@ class NewCustomTextField extends StatefulWidget {
   final int? maxLines;
   final int? minLines;
   final String hintText;
+  final TextCapitalization? textCapitalization;
+  final TextInputAction? textInputAction;
 
   const NewCustomTextField({
     super.key,
@@ -23,6 +25,8 @@ class NewCustomTextField extends StatefulWidget {
     this.maxLines,
     this.minLines,
     required this.hintText,
+    this.textCapitalization,
+    this.textInputAction,
   });
 
   @override
@@ -51,6 +55,8 @@ class _NewCustomTextFieldState extends State<NewCustomTextField> {
           ],
           Expanded(
             child: TextFormField(
+              textCapitalization: widget.textCapitalization ?? TextCapitalization.none,
+              textInputAction: widget.textInputAction ?? TextInputAction.next,
               maxLines: widget.maxLines ?? 1,
               minLines: widget.minLines ?? 1,
               obscureText: widget.obscureText ?? false,

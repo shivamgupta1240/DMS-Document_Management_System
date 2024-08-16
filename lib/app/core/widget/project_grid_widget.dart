@@ -2,7 +2,6 @@ import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_search_widget.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -80,25 +79,10 @@ class _ProjectGridWidgetState extends State<ProjectGridWidget> {
                             ),
                           ),
                         ),
-                        GestureDetector(
-                          onTap: () {
-                            showMoreOptions(context);
-                          },
-                          child: RotatedBox(
-                            quarterTurns: 1,
-                            child: Container(
-                              color: Colors.transparent,
-                              padding: EdgeInsets.all(10.r),
-                              child: SvgPicture.asset(
-                                "assets/images/hmore.svg",
-                                height: 4.r,
-                                width: 18.r,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-                        ),
                       ],
+                    ),
+                    SizedBox(
+                      height: 7.r,
                     ),
                     SizedBox(
                       width: Get.width,
@@ -199,6 +183,27 @@ class _ProjectGridWidgetState extends State<ProjectGridWidget> {
                   ],
                 ),
               ],
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomRight,
+            child: Padding(
+              padding: EdgeInsets.only(bottom: 7.r),
+              child: GestureDetector(
+                onTap: () {
+                  showMoreOptions(context);
+                },
+                child: Container(
+                  color: Colors.transparent,
+                  padding: EdgeInsets.all(20.r),
+                  child: SvgPicture.asset(
+                    "assets/images/more.svg",
+                    height: 18.r,
+                    width: 4.r,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
             ),
           ),
           Positioned(

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:document_management_system/app/core/base/base_controller.dart';
 import 'package:document_management_system/app/core/utils/permissions.dart';
 import 'package:document_management_system/app/core/values/app_values.dart';
@@ -9,9 +7,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:otp_pin_field/otp_pin_field.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 class UploadBinding extends Bindings {
   @override
@@ -25,30 +20,39 @@ class UploadBinding extends Bindings {
 class UploadController extends BaseController {
   final Repository repository = Get.find(tag: (Repository).toString());
   var isLoading = false.obs;
-  List<String> fileList = ["All", "Images", "Word", "Excel", "PDF", "Video", "Audio"];
-  String selectedFile = "All";
   TextEditingController fileNameController = TextEditingController();
   TextEditingController projectNameController = TextEditingController();
   FocusNode fileNameFocusNode = FocusNode();
   FocusNode projectNameFocusNode = FocusNode();
   bool isFileNameSelected = false;
   bool isProjectNameSelected = false;
-  final ImagePicker imagePicker = ImagePicker();
-  List<XFile> _mediaFileList = [];
-  dynamic _pickImageError;
 
   @override
   void onInit() {
     super.onInit();
   }
 
-  @override
-  void dispose() {
-    super.dispose();
-    fileNameController.dispose();
-    fileNameFocusNode.dispose();
-    projectNameController.dispose();
-    projectNameFocusNode.dispose();
+  Future<void> uploadApi() async {
+    isLoading.value = true;
+    var data = {};
+    data['user_id'] = "";
+
+    try {
+      var response = await repository.callUploadFileAPI(data);
+      isLoading.value = false;
+      if (response.success == true) {
+        update();
+      } else {
+        showErrorSnackBar(response.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
+      }
+    } catch (e, s) {
+      isLoading.value = false;
+      if (e is BaseException) {
+        showErrorSnackBar(e.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
+      } else {
+        showErrorSnackBar(AppValues.DEFAULT_ERROR_MESSAGE);
+      }
+    }
   }
 
   Future<FilePickerResult?> pickMultipleImageFiles() async {
@@ -196,7 +200,6 @@ class UploadController extends BaseController {
       var response = await repository.uploadMultipleWordFiles(files);
       isLoading.value = false;
       if (response.success == true) {
-
         update();
       } else {
         showErrorSnackBar(response.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
@@ -219,6 +222,15 @@ class UploadController extends BaseController {
     } else {
       // upload API
     }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    fileNameController.dispose();
+    fileNameFocusNode.dispose();
+    projectNameController.dispose();
+    projectNameFocusNode.dispose();
   }
 
   // void _setFileListFromFile(XFile? value) {

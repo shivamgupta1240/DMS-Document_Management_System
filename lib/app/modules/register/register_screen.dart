@@ -2,7 +2,6 @@ import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_submit_button.dart';
-import 'package:document_management_system/app/core/widget/custom_textfield.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/core/widget/new_custom_textfield.dart';
 import 'package:document_management_system/app/modules/register/register_binding.dart';

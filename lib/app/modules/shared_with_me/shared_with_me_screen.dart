@@ -7,9 +7,7 @@ import 'package:document_management_system/app/core/widget/file_list_widget.dart
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/core/widget/project_grid_widget.dart';
 import 'package:document_management_system/app/modules/shared_with_me/shared_with_me_binding.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 

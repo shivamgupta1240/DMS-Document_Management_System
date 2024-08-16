@@ -82,6 +82,7 @@ class VerifyOtpScreen extends BaseView<VerifyOtpController> {
                   OtpPinField(
                     key: controller.otpPinFieldController,
                     autoFillEnable: false,
+                    keyboardType: TextInputType.number,
                     textInputAction: TextInputAction.done,
                     onSubmit: (text) {
                       debugPrint('Entered pin is $text');

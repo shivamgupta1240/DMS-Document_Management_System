@@ -1,16 +1,12 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
-import 'package:document_management_system/app/core/utils/permissions.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_textfield.dart';
-import 'package:document_management_system/app/core/widget/file_list_widget.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/modules/upload/upload_binding.dart';
 import 'package:dotted_border/dotted_border.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -191,6 +187,7 @@ class UploadScreen extends BaseView<UploadController> {
                               onChanged: (p0) {
                                 controller.update();
                               },
+                              textInputAction: TextInputAction.done,
                               controller: controller.projectNameController,
                               keyboardType: TextInputType.text,
                               labelWidget: Text(

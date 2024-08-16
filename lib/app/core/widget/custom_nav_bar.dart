@@ -40,7 +40,7 @@ class CustomBottomNavBar extends StatelessWidget {
                     onTap: () => bottomNavController.changeIndex(0),
                     child: Container(
                       height: 50.r,
-                      width: 50.r,
+                      width: 70.r,
                       color: Colors.transparent,
                       child: Center(
                         child: SvgPicture.asset(
@@ -57,7 +57,7 @@ class CustomBottomNavBar extends StatelessWidget {
                     onTap: () => bottomNavController.changeIndex(1),
                     child: Container(
                       height: 50.r,
-                      width: 50.r,
+                      width: 70.r,
                       color: Colors.transparent,
                       child: Center(
                         child: SvgPicture.asset(
@@ -83,7 +83,7 @@ class CustomBottomNavBar extends StatelessWidget {
                     onTap: () => bottomNavController.changeIndex(2),
                     child: Container(
                       height: 50.r,
-                      width: 50.r,
+                      width: 70.r,
                       color: Colors.transparent,
                       child: Center(
                         child: SvgPicture.asset(
@@ -100,7 +100,7 @@ class CustomBottomNavBar extends StatelessWidget {
                     onTap: () => bottomNavController.changeIndex(3),
                     child: Container(
                       height: 50.r,
-                      width: 50.r,
+                      width: 70.r,
                       color: Colors.transparent,
                       child: Center(
                         child: SvgPicture.asset(

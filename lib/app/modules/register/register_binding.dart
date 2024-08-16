@@ -1,5 +1,10 @@
+import 'dart:convert';
+
 import 'package:document_management_system/app/core/base/base_controller.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
+import 'package:document_management_system/app/data/local/secure_storage/secure_storage.dart';
 import 'package:document_management_system/app/data/repository/repository.dart';
+import 'package:document_management_system/app/network/exceptions/base_exception.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -33,6 +38,36 @@ class RegisterController extends BaseController {
     return emailValid;
   }
 
+  Future<void> registerApi() async {
+    isLoading.value = true;
+    var data = {};
+    data["email"] = emailController.text.trim();
+    data["phone"] = phoneController.text.trim();
+    data["password"] = passwordController.text.trim();
+    data["confirm_password"] = confirmPasswordController.text.trim();
+
+    try {
+      var response = await repository.registerAPI(data);
+      isLoading.value = false;
+      if (response.success == true) {
+        await SecureStorage.writeSecureData(key: AppValues.API_TOKEN, value: response.data?.bearerToken ?? "");
+        await SecureStorage.writeSecureData(key: AppValues.USER_DATA, value: jsonEncode(response.data));
+        await SecureStorage.writeSecureData(key: AppValues.USER_ID, value: jsonEncode(response.data?.id.toString()));
+        await Get.toNamed(RouterName.verifyOtp);
+        update();
+      } else {
+        showErrorSnackBar(response.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
+      }
+    } catch (e, s) {
+      isLoading.value = false;
+      if (e is BaseException) {
+        showErrorSnackBar(e.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
+      } else {
+        showErrorSnackBar(AppValues.DEFAULT_ERROR_MESSAGE);
+      }
+    }
+  }
+
   checkValidation() {
     if (emailController.text.trim().isEmpty) {
       showErrorSnackBar("Please enter Email ID");
@@ -49,7 +84,17 @@ class RegisterController extends BaseController {
     } else {
       //success register api
       FocusManager.instance.primaryFocus?.unfocus();
+      // registerApi();
       Get.toNamed(RouterName.verifyOtp);
     }
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    phoneController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
   }
 }

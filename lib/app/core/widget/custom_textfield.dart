@@ -14,6 +14,8 @@ class CustomTextField extends StatefulWidget {
   final int? minLines;
   final FocusNode? focusNode;
   final void Function(String)? onChanged;
+  final TextCapitalization? textCapitalization;
+  final TextInputAction? textInputAction;
 
   const CustomTextField({
     super.key,
@@ -27,6 +29,8 @@ class CustomTextField extends StatefulWidget {
     this.minLines,
     this.focusNode,
     this.onChanged,
+    this.textCapitalization,
+    this.textInputAction,
   });
 
   @override
@@ -37,6 +41,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      textCapitalization: widget.textCapitalization ?? TextCapitalization.none,
+      textInputAction: widget.textInputAction ?? TextInputAction.next,
       onChanged: widget.onChanged,
       maxLines: widget.maxLines,
       minLines: widget.minLines,
