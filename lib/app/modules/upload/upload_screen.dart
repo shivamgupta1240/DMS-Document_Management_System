@@ -187,7 +187,6 @@ class UploadScreen extends BaseView<UploadController> {
                               onChanged: (p0) {
                                 controller.update();
                               },
-                              textInputAction: TextInputAction.done,
                               controller: controller.projectNameController,
                               keyboardType: TextInputType.text,
                               labelWidget: Text(
@@ -229,8 +228,101 @@ class UploadScreen extends BaseView<UploadController> {
                           SizedBox(
                             height: 25.r,
                           ),
+                          Focus(
+                            focusNode: controller.searchTagsFocusNode,
+                            onFocusChange: (value) {
+                              controller.isSearchTagsSelected = value;
+                              controller.update();
+                            },
+                            child: CustomTextField(
+                              onChanged: (value) {
+                                controller.suggestions = controller.allTags.where((tag) => tag.toLowerCase().contains(value.toLowerCase())).toList();
+                                controller.update();
+                              },
+                              textInputAction: TextInputAction.done,
+                              controller: controller.searchTagsController,
+                              keyboardType: TextInputType.text,
+                              labelWidget: Text(
+                                "Type a tag or keywords",
+                                style: nexaTRegular.copyWith(
+                                  fontSize: 14.sp,
+                                  color: controller.isSearchTagsSelected ? AppColors.newColor59 : AppColors.newColor1,
+                                ),
+                              ),
+                              suffixIcon: controller.searchTagsController.text.trim().isNotEmpty
+                                  ? GestureDetector(
+                                      onTap: () {
+                                        controller.searchTagsController.clear();
+                                        controller.suggestions.clear();
+                                        FocusManager.instance.primaryFocus?.unfocus();
+                                        controller.update();
+                                      },
+                                      child: Padding(
+                                        padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                        child: SvgPicture.asset(
+                                          "assets/images/cross.svg",
+                                          width: 18.w,
+                                          height: 18.w,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    )
+                                  : Padding(
+                                      padding: EdgeInsets.only(right: 15.r),
+                                      child: const SizedBox.shrink(),
+                                    ),
+                              maxLines: 1,
+                              minLines: 1,
+                              obscureText: false,
+                              prefixIcon: Padding(
+                                padding: EdgeInsets.only(left: 15.r),
+                                child: const SizedBox.shrink(),
+                              ),
+                            ),
+                          ),
+                          if (controller.suggestions.isNotEmpty) ...[
+                            SizedBox(
+                              height: 10.r,
+                            ),
+                            Container(
+                              height: Get.height * 0.25,
+                              decoration: BoxDecoration(
+                                color: AppColors.newColor43,
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(10.r),
+                                ),
+                              ),
+                              child: ListView.builder(
+                                itemCount: controller.suggestions.length,
+                                itemBuilder: (context, index) {
+                                  return ListTile(
+                                    title: Text(
+                                      controller.suggestions[index],
+                                      style: nexaTXBold.copyWith(
+                                        fontSize: 14.sp,
+                                        color: AppColors.newColor56,
+                                      ),
+                                    ),
+                                    onTap: () {
+                                      if (!controller.selectedTags.contains(controller.suggestions[index])) {
+                                        controller.selectedTags.add(controller.suggestions[index]);
+                                      }
+                                      controller.searchTagsController.clear();
+                                      controller.suggestions.clear();
+                                      FocusManager.instance.primaryFocus?.unfocus();
+                                      controller.update();
+                                    },
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
                           SizedBox(
-                            height: 70.r,
+                            height: 10.r,
+                          ),
+                          tagsViewer(),
+                          SizedBox(
+                            height: 150.r,
                           ),
                         ],
                       ),
@@ -304,6 +396,58 @@ class UploadScreen extends BaseView<UploadController> {
           ),
         ],
       ),
+    );
+  }
+
+  tagsViewer() {
+    return Wrap(
+      spacing: 12.r,
+      children: controller.selectedTags.asMap().entries.map((entry) {
+        int index = entry.key;
+        var tag = entry.value;
+        final tagColor = AppColors.tagColors[index % AppColors.tagColors.length];
+        return FilterChip(
+          label: Padding(
+            padding: EdgeInsets.only(left: 15.r, right: 9.r),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  "${tag}", // Assuming each tag has a 'name' property
+                  style: nexaTBold.copyWith(
+                    fontSize: 12.sp,
+                    color: AppColors.newColor1,
+                  ),
+                ),
+                SizedBox(
+                  width: 15.r,
+                ),
+                SvgPicture.asset(
+                  "assets/images/cross.svg",
+                  width: 12.w,
+                  height: 12.w,
+                  fit: BoxFit.cover,
+                ),
+              ],
+            ),
+          ),
+          selected: controller.selectedTags.contains(tag),
+          onSelected: (bool selected) {
+            controller.selectedTags.remove(tag);
+            controller.update();
+          },
+          padding: EdgeInsets.zero,
+          labelPadding: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(7.r),
+            side: BorderSide.none,
+          ),
+          side: BorderSide.none,
+          color: WidgetStateProperty.all(tagColor),
+          avatar: const SizedBox.shrink(),
+          avatarBoxConstraints: const BoxConstraints(),
+        );
+      }).toList(),
     );
   }
 }

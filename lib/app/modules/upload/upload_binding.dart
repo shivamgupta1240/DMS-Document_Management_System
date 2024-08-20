@@ -22,10 +22,16 @@ class UploadController extends BaseController {
   var isLoading = false.obs;
   TextEditingController fileNameController = TextEditingController();
   TextEditingController projectNameController = TextEditingController();
+  TextEditingController searchTagsController = TextEditingController();
   FocusNode fileNameFocusNode = FocusNode();
   FocusNode projectNameFocusNode = FocusNode();
+  FocusNode searchTagsFocusNode = FocusNode();
   bool isFileNameSelected = false;
   bool isProjectNameSelected = false;
+  bool isSearchTagsSelected = false;
+  List<String> allTags = ["Tag 1", "Tag 2", "Tag 3", "Tag 4", "Tag 5", "Tag 6", "Tag 7", "Tag 8", "Tag 9", "Tag 10"]; // Fetch this from your API
+  List<String> suggestions = [];
+  List<String> selectedTags = [];
 
   @override
   void onInit() {
