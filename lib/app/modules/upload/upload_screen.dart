@@ -14,6 +14,7 @@ import 'package:get/get.dart';
 class UploadScreen extends BaseView<UploadController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
+    bool keyboardIsOpened = MediaQuery.of(context).viewInsets.bottom != 0.0;
     return Scaffold(
       backgroundColor: AppColors.newColor0,
       body: Stack(
@@ -337,67 +338,69 @@ class UploadScreen extends BaseView<UploadController> {
           Obx(() => controller.isLoading.value ? const LoaderWidget() : const SizedBox.shrink())
         ],
       ),
-      // floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      // floatingActionButton: Wrap(
-      //   children: [
-      //     Container(
-      //       width: Get.width,
-      //       color: AppColors.newColor43,
-      //       padding: EdgeInsets.symmetric(horizontal: 34.r, vertical: 15.r),
-      //       child: Row(
-      //         children: [
-      //           Expanded(
-      //             child: GestureDetector(
-      //               onTap: () {
-      //                 Get.back();
-      //               },
-      //               child: Container(
-      //                 padding: EdgeInsets.symmetric(vertical: 12.r),
-      //                 decoration: BoxDecoration(
-      //                   color: AppColors.newColor0,
-      //                   borderRadius: BorderRadius.circular(15.r),
-      //                 ),
-      //                 alignment: Alignment.center,
-      //                 child: Text(
-      //                   "Cancel",
-      //                   style: nexaTXBold.copyWith(
-      //                     fontSize: 18.sp,
-      //                     color: AppColors.newColor1,
-      //                   ),
-      //                 ),
-      //               ),
-      //             ),
-      //           ),
-      //           SizedBox(
-      //             width: 38.r,
-      //           ),
-      //           Expanded(
-      //             child: GestureDetector(
-      //               onTap: () {
-      //                 controller.checkValidation();
-      //               },
-      //               child: Container(
-      //                 padding: EdgeInsets.symmetric(vertical: 12.r),
-      //                 decoration: BoxDecoration(
-      //                   color: AppColors.newColor2,
-      //                   borderRadius: BorderRadius.circular(15.r),
-      //                 ),
-      //                 alignment: Alignment.center,
-      //                 child: Text(
-      //                   "Upload",
-      //                   style: nexaTXBold.copyWith(
-      //                     fontSize: 18.sp,
-      //                     color: AppColors.newColor0,
-      //                   ),
-      //                 ),
-      //               ),
-      //             ),
-      //           ),
-      //         ],
-      //       ),
-      //     ),
-      //   ],
-      // ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: keyboardIsOpened
+          ? const SizedBox.shrink()
+          : Wrap(
+              children: [
+                Container(
+                  width: Get.width,
+                  color: AppColors.newColor43,
+                  padding: EdgeInsets.symmetric(horizontal: 34.r, vertical: 15.r),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.back();
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(vertical: 12.r),
+                            decoration: BoxDecoration(
+                              color: AppColors.newColor0,
+                              borderRadius: BorderRadius.circular(15.r),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              "Cancel",
+                              style: nexaTXBold.copyWith(
+                                fontSize: 18.sp,
+                                color: AppColors.newColor1,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 38.r,
+                      ),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            controller.checkValidation();
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(vertical: 12.r),
+                            decoration: BoxDecoration(
+                              color: AppColors.newColor2,
+                              borderRadius: BorderRadius.circular(15.r),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              "Upload",
+                              style: nexaTXBold.copyWith(
+                                fontSize: 18.sp,
+                                color: AppColors.newColor0,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
     );
   }
 

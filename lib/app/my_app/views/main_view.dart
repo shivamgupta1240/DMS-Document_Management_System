@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 class MainView extends BaseView<MainController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
+    bool keyboardIsOpened = MediaQuery.of(context).viewInsets.bottom != 0.0;
     return Scaffold(
       body: Obx(() {
         return IndexedStack(
@@ -20,28 +21,30 @@ class MainView extends BaseView<MainController> {
           children: controller.pages,
         );
       }),
-      bottomNavigationBar: CustomBottomNavBar(),
-      floatingActionButton: GestureDetector(
-        onTap: () {
-          FocusManager.instance.primaryFocus?.unfocus();
-          showUploadOptions(context);
-        },
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            SvgPicture.asset(
-              "assets/images/cir.svg",
-              height: 82.r,
-              width: 82.r,
+      bottomNavigationBar: keyboardIsOpened ? const SizedBox.shrink() : CustomBottomNavBar(),
+      floatingActionButton: keyboardIsOpened
+          ? const SizedBox.shrink()
+          : GestureDetector(
+              onTap: () {
+                FocusManager.instance.primaryFocus?.unfocus();
+                showUploadOptions(context);
+              },
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  SvgPicture.asset(
+                    "assets/images/cir.svg",
+                    height: 82.r,
+                    width: 82.r,
+                  ),
+                  SvgPicture.asset(
+                    "assets/images/add.svg",
+                    height: 29.02.r,
+                    width: 29.02.r,
+                  ),
+                ],
+              ),
             ),
-            SvgPicture.asset(
-              "assets/images/add.svg",
-              height: 29.02.r,
-              width: 29.02.r,
-            ),
-          ],
-        ),
-      ),
       // floatingActionButton: Stack(
       //   alignment: Alignment.topCenter,
       //   children: [
