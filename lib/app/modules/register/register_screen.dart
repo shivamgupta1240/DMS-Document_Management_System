@@ -112,6 +112,7 @@ class RegisterScreen extends BaseView<RegisterController> {
                       height: 20.h,
                     ),
                     NewCustomTextField(
+                      textInputAction: TextInputAction.done,
                       controller: controller.confirmPasswordController,
                       keyboardType: TextInputType.visiblePassword,
                       obscureText: controller.isConfirmPasswordVisible,

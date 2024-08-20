@@ -16,6 +16,9 @@ class CustomTextField extends StatefulWidget {
   final void Function(String)? onChanged;
   final TextCapitalization? textCapitalization;
   final TextInputAction? textInputAction;
+  final void Function()? onEditingComplete;
+  final void Function(String)? onFieldSubmitted;
+  final void Function()? onTap;
 
   const CustomTextField({
     super.key,
@@ -31,6 +34,9 @@ class CustomTextField extends StatefulWidget {
     this.onChanged,
     this.textCapitalization,
     this.textInputAction,
+    this.onEditingComplete,
+    this.onFieldSubmitted,
+    this.onTap,
   });
 
   @override
@@ -41,6 +47,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onTap: widget.onTap,
+      onEditingComplete: widget.onEditingComplete,
+      onFieldSubmitted: widget.onFieldSubmitted,
       textCapitalization: widget.textCapitalization ?? TextCapitalization.none,
       textInputAction: widget.textInputAction ?? TextInputAction.next,
       onChanged: widget.onChanged,

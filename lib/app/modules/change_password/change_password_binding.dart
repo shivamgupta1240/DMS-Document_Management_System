@@ -24,9 +24,9 @@ class ChangePasswordController extends BaseController {
   FocusNode oldPasswordFocusNode = FocusNode();
   FocusNode newPasswordFocusNode = FocusNode();
   FocusNode confirmPasswordFocusNode = FocusNode();
-  bool isOldPasswordSelected = false;
-  bool isNewPasswordSelected = false;
-  bool isConfirmPasswordSelected = false;
+  // bool isOldPasswordSelected = false;
+  // bool isNewPasswordSelected = false;
+  // bool isConfirmPasswordSelected = false;
 
   Future<void> changePasswordApi() async {
     isLoading.value = true;

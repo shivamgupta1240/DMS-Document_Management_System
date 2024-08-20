@@ -35,155 +35,151 @@ class ChangePasswordScreen extends BaseView<ChangePasswordController> {
                           SizedBox(
                             height: 30.r,
                           ),
-                          Focus(
+                          CustomTextField(
+                            onTap: () {
+                              controller.update();
+                            },
+                            onEditingComplete: () {
+                              controller.newPasswordFocusNode.requestFocus();
+                              controller.update();
+                            },
+                            textInputAction: TextInputAction.none,
                             focusNode: controller.oldPasswordFocusNode,
-                            onFocusChange: (value) {
-                              controller.isOldPasswordSelected = value;
-                              controller.update();
-                            },
-                            child: CustomTextField(
-                              onChanged: (p0) {
-                                controller.update();
-                              },
-                              controller: controller.oldPasswordController,
-                              keyboardType: TextInputType.text,
-                              labelWidget: Text(
-                                "Old Password",
-                                style: nexaTRegular.copyWith(
-                                  fontSize: 14.sp,
-                                  color: controller.isOldPasswordSelected ? AppColors.newColor59 : AppColors.newColor1,
-                                ),
+                            controller: controller.oldPasswordController,
+                            keyboardType: TextInputType.text,
+                            labelWidget: Text(
+                              "Old Password",
+                              style: nexaTRegular.copyWith(
+                                fontSize: 14.sp,
+                                color: controller.oldPasswordFocusNode.hasFocus ? AppColors.newColor59 : AppColors.newColor1,
                               ),
-                              suffixIcon: controller.oldPasswordController.text.trim().isNotEmpty
-                                  ? GestureDetector(
-                                      onTap: () {
-                                        controller.oldPasswordController.clear();
-                                        controller.update();
-                                      },
-                                      child: Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 13.r),
-                                        child: SvgPicture.asset(
-                                          "assets/images/cross.svg",
-                                          width: 18.w,
-                                          height: 18.w,
-                                          fit: BoxFit.cover,
-                                        ),
+                            ),
+                            suffixIcon: controller.oldPasswordController.text.trim().isNotEmpty
+                                ? GestureDetector(
+                                    onTap: () {
+                                      controller.oldPasswordController.clear();
+                                      controller.update();
+                                    },
+                                    child: Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                      child: SvgPicture.asset(
+                                        "assets/images/cross.svg",
+                                        width: 18.w,
+                                        height: 18.w,
+                                        fit: BoxFit.cover,
                                       ),
-                                    )
-                                  : Padding(
-                                      padding: EdgeInsets.only(right: 15.r),
-                                      child: const SizedBox.shrink(),
                                     ),
-                              maxLines: 1,
-                              minLines: 1,
-                              obscureText: false,
-                              prefixIcon: Padding(
-                                padding: EdgeInsets.only(left: 15.r),
-                                child: const SizedBox.shrink(),
-                              ),
+                                  )
+                                : Padding(
+                                    padding: EdgeInsets.only(right: 15.r),
+                                    child: const SizedBox.shrink(),
+                                  ),
+                            maxLines: 1,
+                            minLines: 1,
+                            obscureText: false,
+                            prefixIcon: Padding(
+                              padding: EdgeInsets.only(left: 15.r),
+                              child: const SizedBox.shrink(),
                             ),
                           ),
                           SizedBox(
                             height: 25.r,
                           ),
-                          Focus(
+                          CustomTextField(
+                            onTap: () {
+                              controller.update();
+                            },
+                            onEditingComplete: () {
+                              controller.confirmPasswordFocusNode.requestFocus();
+                              controller.update();
+                            },
+                            textInputAction: TextInputAction.none,
                             focusNode: controller.newPasswordFocusNode,
-                            onFocusChange: (value) {
-                              controller.isNewPasswordSelected = value;
-                              controller.update();
-                            },
-                            child: CustomTextField(
-                              onChanged: (p0) {
-                                controller.update();
-                              },
-                              controller: controller.newPasswordController,
-                              keyboardType: TextInputType.text,
-                              labelWidget: Text(
-                                "New Password",
-                                style: nexaTRegular.copyWith(
-                                  fontSize: 14.sp,
-                                  color: controller.isNewPasswordSelected ? AppColors.newColor59 : AppColors.newColor1,
-                                ),
+                            controller: controller.newPasswordController,
+                            keyboardType: TextInputType.text,
+                            labelWidget: Text(
+                              "New Password",
+                              style: nexaTRegular.copyWith(
+                                fontSize: 14.sp,
+                                color: controller.newPasswordFocusNode.hasFocus ? AppColors.newColor59 : AppColors.newColor1,
                               ),
-                              suffixIcon: controller.newPasswordController.text.trim().isNotEmpty
-                                  ? GestureDetector(
-                                      onTap: () {
-                                        controller.newPasswordController.clear();
-                                        controller.update();
-                                      },
-                                      child: Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 13.r),
-                                        child: SvgPicture.asset(
-                                          "assets/images/cross.svg",
-                                          width: 18.w,
-                                          height: 18.w,
-                                          fit: BoxFit.cover,
-                                        ),
+                            ),
+                            suffixIcon: controller.newPasswordController.text.trim().isNotEmpty
+                                ? GestureDetector(
+                                    onTap: () {
+                                      controller.newPasswordController.clear();
+                                      controller.update();
+                                    },
+                                    child: Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                      child: SvgPicture.asset(
+                                        "assets/images/cross.svg",
+                                        width: 18.w,
+                                        height: 18.w,
+                                        fit: BoxFit.cover,
                                       ),
-                                    )
-                                  : Padding(
-                                      padding: EdgeInsets.only(right: 15.r),
-                                      child: const SizedBox.shrink(),
                                     ),
-                              maxLines: 1,
-                              minLines: 1,
-                              obscureText: false,
-                              prefixIcon: Padding(
-                                padding: EdgeInsets.only(left: 15.r),
-                                child: const SizedBox.shrink(),
-                              ),
+                                  )
+                                : Padding(
+                                    padding: EdgeInsets.only(right: 15.r),
+                                    child: const SizedBox.shrink(),
+                                  ),
+                            maxLines: 1,
+                            minLines: 1,
+                            obscureText: false,
+                            prefixIcon: Padding(
+                              padding: EdgeInsets.only(left: 15.r),
+                              child: const SizedBox.shrink(),
                             ),
                           ),
                           SizedBox(
                             height: 25.r,
                           ),
-                          Focus(
-                            focusNode: controller.confirmPasswordFocusNode,
-                            onFocusChange: (value) {
-                              controller.isConfirmPasswordSelected = value;
+                          CustomTextField(
+                            onTap: () {
                               controller.update();
                             },
-                            child: CustomTextField(
-                              onChanged: (p0) {
-                                controller.update();
-                              },
-                              textInputAction: TextInputAction.done,
-                              controller: controller.confirmPasswordController,
-                              keyboardType: TextInputType.text,
-                              labelWidget: Text(
-                                "Confirm Password",
-                                style: nexaTRegular.copyWith(
-                                  fontSize: 14.sp,
-                                  color: controller.isConfirmPasswordSelected ? AppColors.newColor59 : AppColors.newColor1,
-                                ),
+                            onEditingComplete: () {
+                              controller.confirmPasswordFocusNode.unfocus();
+                              controller.update();
+                            },
+                            focusNode: controller.confirmPasswordFocusNode,
+                            textInputAction: TextInputAction.done,
+                            controller: controller.confirmPasswordController,
+                            keyboardType: TextInputType.text,
+                            labelWidget: Text(
+                              "Confirm Password",
+                              style: nexaTRegular.copyWith(
+                                fontSize: 14.sp,
+                                color: controller.confirmPasswordFocusNode.hasFocus ? AppColors.newColor59 : AppColors.newColor1,
                               ),
-                              suffixIcon: controller.confirmPasswordController.text.trim().isNotEmpty
-                                  ? GestureDetector(
-                                      onTap: () {
-                                        controller.confirmPasswordController.clear();
-                                        controller.update();
-                                      },
-                                      child: Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 13.r),
-                                        child: SvgPicture.asset(
-                                          "assets/images/cross.svg",
-                                          width: 18.w,
-                                          height: 18.w,
-                                          fit: BoxFit.cover,
-                                        ),
+                            ),
+                            suffixIcon: controller.confirmPasswordController.text.trim().isNotEmpty
+                                ? GestureDetector(
+                                    onTap: () {
+                                      controller.confirmPasswordController.clear();
+                                      controller.update();
+                                    },
+                                    child: Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                      child: SvgPicture.asset(
+                                        "assets/images/cross.svg",
+                                        width: 18.w,
+                                        height: 18.w,
+                                        fit: BoxFit.cover,
                                       ),
-                                    )
-                                  : Padding(
-                                      padding: EdgeInsets.only(right: 15.r),
-                                      child: const SizedBox.shrink(),
                                     ),
-                              maxLines: 1,
-                              minLines: 1,
-                              obscureText: false,
-                              prefixIcon: Padding(
-                                padding: EdgeInsets.only(left: 15.r),
-                                child: const SizedBox.shrink(),
-                              ),
+                                  )
+                                : Padding(
+                                    padding: EdgeInsets.only(right: 15.r),
+                                    child: const SizedBox.shrink(),
+                                  ),
+                            maxLines: 1,
+                            minLines: 1,
+                            obscureText: false,
+                            prefixIcon: Padding(
+                              padding: EdgeInsets.only(left: 15.r),
+                              child: const SizedBox.shrink(),
                             ),
                           ),
                           SizedBox(

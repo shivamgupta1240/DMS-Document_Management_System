@@ -26,16 +26,23 @@ class UploadController extends BaseController {
   FocusNode fileNameFocusNode = FocusNode();
   FocusNode projectNameFocusNode = FocusNode();
   FocusNode searchTagsFocusNode = FocusNode();
-  bool isFileNameSelected = false;
-  bool isProjectNameSelected = false;
-  bool isSearchTagsSelected = false;
-  List<String> allTags = ["Tag 1", "Tag 2", "Tag 3", "Tag 4", "Tag 5", "Tag 6", "Tag 7", "Tag 8", "Tag 9", "Tag 10"]; // Fetch this from your API
+  // bool isFileNameSelected = false;
+  // bool isProjectNameSelected = false;
+  // bool isSearchTagsSelected = false;
+  List<String> allTags = ["Tag 1", "Tag 2", "Tag 3", "Tag 4", "Tag 5", "Tag 6", "Tag 7", "Tag 8", "Tag 9", "Tag 10"]; // Fetch this from API
   List<String> suggestions = [];
   List<String> selectedTags = [];
+  var fileTypeName;
 
   @override
   void onInit() {
     super.onInit();
+    getData();
+  }
+
+  getData() {
+    fileTypeName = Get.arguments[0];
+    update();
   }
 
   Future<void> uploadApi() async {
@@ -58,6 +65,22 @@ class UploadController extends BaseController {
       } else {
         showErrorSnackBar(AppValues.DEFAULT_ERROR_MESSAGE);
       }
+    }
+  }
+
+  selectFileFromDevice() {
+    if (fileTypeName == "Image") {
+      uploadMultipleImages();
+    } else if (fileTypeName == "Video") {
+      uploadMultipleVideos();
+    } else if (fileTypeName == "Pdf") {
+      uploadMultiplePdfs();
+    } else if (fileTypeName == "Audio") {
+      uploadMultipleAudios();
+    } else if (fileTypeName == "Word") {
+      uploadMultipleWords();
+    } else if (fileTypeName == "Excel") {
+      uploadMultipleExcels();
     }
   }
 
@@ -232,100 +255,102 @@ class UploadController extends BaseController {
 
   @override
   void dispose() {
-    super.dispose();
     fileNameController.dispose();
     fileNameFocusNode.dispose();
     projectNameController.dispose();
     projectNameFocusNode.dispose();
+    searchTagsController.dispose();
+    searchTagsFocusNode.dispose();
+    super.dispose();
   }
 
-  // void _setFileListFromFile(XFile? value) {
-  //   _mediaFileList = (value == null ? null : <XFile>[value])!;
-  //   update();
-  // }
-  //
-  // Future<void> onImageButtonPressed({
-  //   required BuildContext context,
-  //   bool isMultiImage = false,
-  // }) async {
-  //   _mediaFileList = [];
-  //   update();
-  //   if (context.mounted) {
-  //     if (isMultiImage) {
-  //       try {
-  //         final List<XFile> pickedFileList = await imagePicker.pickMultiImage();
-  //         _mediaFileList = pickedFileList;
-  //         update();
-  //       } catch (e) {
-  //         _pickImageError = e;
-  //         update();
-  //       }
-  //     } else {
-  //       try {
-  //         final XFile? pickedFile = await imagePicker.pickImage(source: ImageSource.gallery);
-  //         _setFileListFromFile(pickedFile);
-  //         // if (pickedFile != null) {
-  //         //   File imageFile = File(pickedFile.path);
-  //         // }
-  //         update();
-  //       } catch (e) {
-  //         _pickImageError = e;
-  //         update();
-  //       }
-  //     }
-  //   }
-  //   debugPrint("_mediaFileList${_mediaFileList}");
-  // }
-  //
-  // void uploadImage(context) async {
-  //   bool isGranted = await AppPermission.checkPhotoPermissionStatus();
-  //   if (isGranted) {
-  //     await onImageButtonPressed(context: context, isMultiImage: true);
-  //
-  //     if (_mediaFileList.isNotEmpty) {
-  //       // API method
-  //     } else {
-  //       debugPrint('No file selected.');
-  //     }
-  //   } else {
-  //     debugPrint('Permission denied.');
-  //   }
-  // }
-  //
-  // Future<void> onVideoButtonPressed({
-  //   required BuildContext context,
-  // }) async {
-  //   _mediaFileList = [];
-  //   update();
-  //   if (context.mounted) {
-  //     try {
-  //       final XFile? pickedFile = await imagePicker.pickVideo(source: ImageSource.gallery);
-  //       _setFileListFromFile(pickedFile);
-  //       update();
-  //     } catch (e) {
-  //       _pickImageError = e;
-  //       update();
-  //     }
-  //   }
-  //   debugPrint("_mediaFileList${_mediaFileList}");
-  // }
-  //
-  // void uploadVideo(context) async {
-  //   bool isGranted = await AppPermission.checkVideoPermissionStatus();
-  //   if (isGranted) {
-  //     await onVideoButtonPressed(context: context);
-  //     if (_mediaFileList.isNotEmpty) {
-  //       // API method
-  //     } else {
-  //       debugPrint('No file selected.');
-  //     }
-  //   } else {
-  //     debugPrint('Permission denied.');
-  //   }
-  // }
-  //
-  // Future<void> onAudioButtonPressed({
-  //   required BuildContext context,
-  //   bool isMultiImage = false,
-  // }) async {}
+// void _setFileListFromFile(XFile? value) {
+//   _mediaFileList = (value == null ? null : <XFile>[value])!;
+//   update();
+// }
+//
+// Future<void> onImageButtonPressed({
+//   required BuildContext context,
+//   bool isMultiImage = false,
+// }) async {
+//   _mediaFileList = [];
+//   update();
+//   if (context.mounted) {
+//     if (isMultiImage) {
+//       try {
+//         final List<XFile> pickedFileList = await imagePicker.pickMultiImage();
+//         _mediaFileList = pickedFileList;
+//         update();
+//       } catch (e) {
+//         _pickImageError = e;
+//         update();
+//       }
+//     } else {
+//       try {
+//         final XFile? pickedFile = await imagePicker.pickImage(source: ImageSource.gallery);
+//         _setFileListFromFile(pickedFile);
+//         // if (pickedFile != null) {
+//         //   File imageFile = File(pickedFile.path);
+//         // }
+//         update();
+//       } catch (e) {
+//         _pickImageError = e;
+//         update();
+//       }
+//     }
+//   }
+//   debugPrint("_mediaFileList${_mediaFileList}");
+// }
+//
+// void uploadImage(context) async {
+//   bool isGranted = await AppPermission.checkPhotoPermissionStatus();
+//   if (isGranted) {
+//     await onImageButtonPressed(context: context, isMultiImage: true);
+//
+//     if (_mediaFileList.isNotEmpty) {
+//       // API method
+//     } else {
+//       debugPrint('No file selected.');
+//     }
+//   } else {
+//     debugPrint('Permission denied.');
+//   }
+// }
+//
+// Future<void> onVideoButtonPressed({
+//   required BuildContext context,
+// }) async {
+//   _mediaFileList = [];
+//   update();
+//   if (context.mounted) {
+//     try {
+//       final XFile? pickedFile = await imagePicker.pickVideo(source: ImageSource.gallery);
+//       _setFileListFromFile(pickedFile);
+//       update();
+//     } catch (e) {
+//       _pickImageError = e;
+//       update();
+//     }
+//   }
+//   debugPrint("_mediaFileList${_mediaFileList}");
+// }
+//
+// void uploadVideo(context) async {
+//   bool isGranted = await AppPermission.checkVideoPermissionStatus();
+//   if (isGranted) {
+//     await onVideoButtonPressed(context: context);
+//     if (_mediaFileList.isNotEmpty) {
+//       // API method
+//     } else {
+//       debugPrint('No file selected.');
+//     }
+//   } else {
+//     debugPrint('Permission denied.');
+//   }
+// }
+//
+// Future<void> onAudioButtonPressed({
+//   required BuildContext context,
+//   bool isMultiImage = false,
+// }) async {}
 }

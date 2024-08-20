@@ -110,7 +110,8 @@ class MainView extends BaseView<MainController> {
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
                             onTap: () {
-                              Get.toNamed(RouterName.upload);
+                              Get.back();
+                              Get.toNamed(RouterName.upload, arguments: ['Image']);
                             },
                             child: SvgPicture.asset(
                               "assets/images/imgf.svg",
@@ -128,7 +129,8 @@ class MainView extends BaseView<MainController> {
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
                             onTap: () {
-                              Get.toNamed(RouterName.upload);
+                              Get.back();
+                              Get.toNamed(RouterName.upload, arguments: ['Word']);
                             },
                             child: SvgPicture.asset(
                               "assets/images/wordf.svg",
@@ -150,7 +152,8 @@ class MainView extends BaseView<MainController> {
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
                             onTap: () {
-                              Get.toNamed(RouterName.upload);
+                              Get.back();
+                              Get.toNamed(RouterName.upload, arguments: ['Excel']);
                             },
                             child: SvgPicture.asset(
                               "assets/images/excelf.svg",
@@ -168,7 +171,8 @@ class MainView extends BaseView<MainController> {
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
                             onTap: () {
-                              Get.toNamed(RouterName.upload);
+                              Get.back();
+                              Get.toNamed(RouterName.upload, arguments: ['Pdf']);
                             },
                             child: SvgPicture.asset(
                               "assets/images/pdff.svg",
@@ -190,7 +194,8 @@ class MainView extends BaseView<MainController> {
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
                             onTap: () {
-                              Get.toNamed(RouterName.upload);
+                              Get.back();
+                              Get.toNamed(RouterName.upload, arguments: ['Video']);
                             },
                             child: SvgPicture.asset(
                               "assets/images/vidf.svg",
@@ -208,7 +213,8 @@ class MainView extends BaseView<MainController> {
                           borderRadius: BorderRadius.circular(8.r),
                           child: GestureDetector(
                             onTap: () {
-                              Get.toNamed(RouterName.upload);
+                              Get.back();
+                              Get.toNamed(RouterName.upload, arguments: ['Audio']);
                             },
                             child: SvgPicture.asset(
                               "assets/images/audf.svg",

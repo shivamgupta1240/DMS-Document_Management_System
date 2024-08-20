@@ -23,7 +23,7 @@ class UploadScreen extends BaseView<UploadController> {
               padding: EdgeInsets.symmetric(horizontal: 34.r),
               child: Column(
                 children: [
-                  const CustomAppBar(title: "Upload Image", isBaseScreen: false),
+                  CustomAppBar(title: "Upload ${controller.fileTypeName}", isBaseScreen: false),
                   SizedBox(
                     height: 15.r,
                   ),
@@ -35,44 +35,52 @@ class UploadScreen extends BaseView<UploadController> {
                           SizedBox(
                             height: 25.r,
                           ),
-                          Container(
-                            padding: EdgeInsets.symmetric(horizontal: 14.r, vertical: 17.r),
-                            decoration: BoxDecoration(
-                              color: AppColors.newColor53,
-                              borderRadius: BorderRadius.circular(11.r),
-                            ),
-                            child: Row(
-                              children: [
-                                SvgPicture.asset(
-                                  "assets/images/cloud.svg",
-                                  width: 45.r,
-                                  height: 45.r,
-                                  fit: BoxFit.cover,
-                                ),
-                                SizedBox(
-                                  width: 13.r,
-                                ),
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "Upload files",
-                                      style: nexaTXBold.copyWith(
-                                        fontSize: 16.sp,
-                                        color: AppColors.newColor56,
+                          InkWell(
+                            onTap: () {
+                              print(controller.fileNameFocusNode.hasFocus);
+                              print(controller.projectNameFocusNode.hasFocus);
+                              print(controller.searchTagsFocusNode.hasFocus);
+                              print("<<<<<<<<<<<<<<<<<");
+                            },
+                            child: Container(
+                              padding: EdgeInsets.symmetric(horizontal: 14.r, vertical: 17.r),
+                              decoration: BoxDecoration(
+                                color: AppColors.newColor53,
+                                borderRadius: BorderRadius.circular(11.r),
+                              ),
+                              child: Row(
+                                children: [
+                                  SvgPicture.asset(
+                                    "assets/images/cloud.svg",
+                                    width: 45.r,
+                                    height: 45.r,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  SizedBox(
+                                    width: 13.r,
+                                  ),
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "Upload files",
+                                        style: nexaTXBold.copyWith(
+                                          fontSize: 16.sp,
+                                          color: AppColors.newColor56,
+                                        ),
                                       ),
-                                    ),
-                                    Text(
-                                      "Select and upload the files oof your choice",
-                                      style: nexaTXBold.copyWith(
-                                        fontSize: 12.sp,
-                                        color: AppColors.newColor57,
+                                      Text(
+                                        "Select and upload the files of your choice",
+                                        style: nexaTXBold.copyWith(
+                                          fontSize: 12.sp,
+                                          color: AppColors.newColor57,
+                                        ),
                                       ),
-                                    ),
-                                  ],
-                                )
-                              ],
+                                    ],
+                                  )
+                                ],
+                              ),
                             ),
                           ),
                           SizedBox(
@@ -80,18 +88,13 @@ class UploadScreen extends BaseView<UploadController> {
                           ),
                           GestureDetector(
                             onTap: () async {
-                              // controller.uploadMultipleImages();
-                              // controller.uploadMultipleVideos();
-                              // controller.uploadMultipleAudios();
-                              // controller.uploadMultipleExcels();
-                              controller.uploadMultipleWords();
-                              // controller.uploadMultiplePdfs();
+                              controller.selectFileFromDevice();
                             },
                             child: DottedBorder(
                               color: AppColors.newColor58,
                               radius: Radius.circular(15.r),
                               borderType: BorderType.RRect,
-                              dashPattern: [5, 5],
+                              dashPattern: const [5, 5],
                               strokeWidth: 1.5.r,
                               child: Container(
                                 width: Get.width,
@@ -126,158 +129,157 @@ class UploadScreen extends BaseView<UploadController> {
                           SizedBox(
                             height: 25.r,
                           ),
-                          Focus(
+                          CustomTextField(
+                            onTap: () {
+                              controller.update();
+                            },
+                            onEditingComplete: () {
+                              controller.projectNameFocusNode.requestFocus();
+                              controller.update();
+                            },
+                            textInputAction: TextInputAction.none,
                             focusNode: controller.fileNameFocusNode,
-                            onFocusChange: (value) {
-                              controller.isFileNameSelected = value;
-                              controller.update();
-                            },
-                            child: CustomTextField(
-                              onChanged: (p0) {
-                                controller.update();
-                              },
-                              controller: controller.fileNameController,
-                              keyboardType: TextInputType.text,
-                              labelWidget: Text(
-                                "File Name",
-                                style: nexaTRegular.copyWith(
-                                  fontSize: 14.sp,
-                                  color: controller.isFileNameSelected ? AppColors.newColor59 : AppColors.newColor1,
-                                ),
+                            controller: controller.fileNameController,
+                            keyboardType: TextInputType.text,
+                            labelWidget: Text(
+                              "File Name",
+                              style: nexaTRegular.copyWith(
+                                fontSize: 14.sp,
+                                color: controller.fileNameFocusNode.hasFocus ? AppColors.newColor59 : AppColors.newColor1,
                               ),
-                              suffixIcon: controller.fileNameController.text.trim().isNotEmpty
-                                  ? GestureDetector(
-                                      onTap: () {
-                                        controller.fileNameController.clear();
-                                        controller.update();
-                                      },
-                                      child: Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 13.r),
-                                        child: SvgPicture.asset(
-                                          "assets/images/cross.svg",
-                                          width: 18.w,
-                                          height: 18.w,
-                                          fit: BoxFit.cover,
-                                        ),
+                            ),
+                            suffixIcon: controller.fileNameController.text.trim().isNotEmpty
+                                ? GestureDetector(
+                                    onTap: () {
+                                      controller.fileNameController.clear();
+                                      controller.update();
+                                    },
+                                    child: Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                      child: SvgPicture.asset(
+                                        "assets/images/cross.svg",
+                                        width: 18.w,
+                                        height: 18.w,
+                                        fit: BoxFit.cover,
                                       ),
-                                    )
-                                  : Padding(
-                                      padding: EdgeInsets.only(right: 15.r),
-                                      child: const SizedBox.shrink(),
                                     ),
-                              maxLines: 1,
-                              minLines: 1,
-                              obscureText: false,
-                              prefixIcon: Padding(
-                                padding: EdgeInsets.only(left: 15.r),
-                                child: const SizedBox.shrink(),
-                              ),
+                                  )
+                                : Padding(
+                                    padding: EdgeInsets.only(right: 15.r),
+                                    child: const SizedBox.shrink(),
+                                  ),
+                            maxLines: 1,
+                            minLines: 1,
+                            obscureText: false,
+                            prefixIcon: Padding(
+                              padding: EdgeInsets.only(left: 15.r),
+                              child: const SizedBox.shrink(),
                             ),
                           ),
                           SizedBox(
                             height: 25.r,
                           ),
-                          Focus(
+                          CustomTextField(
+                            onTap: () {
+                              controller.update();
+                            },
+                            onEditingComplete: () {
+                              controller.searchTagsFocusNode.requestFocus();
+                              controller.update();
+                            },
+                            textInputAction: TextInputAction.none,
                             focusNode: controller.projectNameFocusNode,
-                            onFocusChange: (value) {
-                              controller.isProjectNameSelected = value;
-                              controller.update();
-                            },
-                            child: CustomTextField(
-                              onChanged: (p0) {
-                                controller.update();
-                              },
-                              controller: controller.projectNameController,
-                              keyboardType: TextInputType.text,
-                              labelWidget: Text(
-                                "Project Name",
-                                style: nexaTRegular.copyWith(
-                                  fontSize: 14.sp,
-                                  color: controller.isProjectNameSelected ? AppColors.newColor59 : AppColors.newColor1,
-                                ),
+                            controller: controller.projectNameController,
+                            keyboardType: TextInputType.text,
+                            labelWidget: Text(
+                              "Project Name",
+                              style: nexaTRegular.copyWith(
+                                fontSize: 14.sp,
+                                color: controller.projectNameFocusNode.hasFocus ? AppColors.newColor59 : AppColors.newColor1,
                               ),
-                              suffixIcon: controller.projectNameController.text.trim().isNotEmpty
-                                  ? GestureDetector(
-                                      onTap: () {
-                                        controller.projectNameController.clear();
-                                        controller.update();
-                                      },
-                                      child: Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 13.r),
-                                        child: SvgPicture.asset(
-                                          "assets/images/cross.svg",
-                                          width: 18.w,
-                                          height: 18.w,
-                                          fit: BoxFit.cover,
-                                        ),
+                            ),
+                            suffixIcon: controller.projectNameController.text.trim().isNotEmpty
+                                ? GestureDetector(
+                                    onTap: () {
+                                      controller.projectNameController.clear();
+                                      controller.update();
+                                    },
+                                    child: Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                      child: SvgPicture.asset(
+                                        "assets/images/cross.svg",
+                                        width: 18.w,
+                                        height: 18.w,
+                                        fit: BoxFit.cover,
                                       ),
-                                    )
-                                  : Padding(
-                                      padding: EdgeInsets.only(right: 15.r),
-                                      child: const SizedBox.shrink(),
                                     ),
-                              maxLines: 1,
-                              minLines: 1,
-                              obscureText: false,
-                              prefixIcon: Padding(
-                                padding: EdgeInsets.only(left: 15.r),
-                                child: const SizedBox.shrink(),
-                              ),
+                                  )
+                                : Padding(
+                                    padding: EdgeInsets.only(right: 15.r),
+                                    child: const SizedBox.shrink(),
+                                  ),
+                            maxLines: 1,
+                            minLines: 1,
+                            obscureText: false,
+                            prefixIcon: Padding(
+                              padding: EdgeInsets.only(left: 15.r),
+                              child: const SizedBox.shrink(),
                             ),
                           ),
                           SizedBox(
                             height: 25.r,
                           ),
-                          Focus(
-                            focusNode: controller.searchTagsFocusNode,
-                            onFocusChange: (value) {
-                              controller.isSearchTagsSelected = value;
+                          CustomTextField(
+                            onTap: () {
                               controller.update();
                             },
-                            child: CustomTextField(
-                              onChanged: (value) {
-                                controller.suggestions = controller.allTags.where((tag) => tag.toLowerCase().contains(value.toLowerCase())).toList();
-                                controller.update();
-                              },
-                              textInputAction: TextInputAction.done,
-                              controller: controller.searchTagsController,
-                              keyboardType: TextInputType.text,
-                              labelWidget: Text(
-                                "Type a tag or keywords",
-                                style: nexaTRegular.copyWith(
-                                  fontSize: 14.sp,
-                                  color: controller.isSearchTagsSelected ? AppColors.newColor59 : AppColors.newColor1,
-                                ),
+                            onEditingComplete: () {
+                              controller.searchTagsFocusNode.unfocus();
+                              controller.update();
+                            },
+                            focusNode: controller.searchTagsFocusNode,
+                            onChanged: (value) {
+                              controller.suggestions = controller.allTags.where((tag) => tag.toLowerCase().contains(value.toLowerCase())).toList();
+                              controller.update();
+                            },
+                            textInputAction: TextInputAction.done,
+                            controller: controller.searchTagsController,
+                            keyboardType: TextInputType.text,
+                            labelWidget: Text(
+                              "Type a tag or keywords",
+                              style: nexaTRegular.copyWith(
+                                fontSize: 14.sp,
+                                color: controller.searchTagsFocusNode.hasFocus ? AppColors.newColor59 : AppColors.newColor1,
                               ),
-                              suffixIcon: controller.searchTagsController.text.trim().isNotEmpty
-                                  ? GestureDetector(
-                                      onTap: () {
-                                        controller.searchTagsController.clear();
-                                        controller.suggestions.clear();
-                                        FocusManager.instance.primaryFocus?.unfocus();
-                                        controller.update();
-                                      },
-                                      child: Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 13.r),
-                                        child: SvgPicture.asset(
-                                          "assets/images/cross.svg",
-                                          width: 18.w,
-                                          height: 18.w,
-                                          fit: BoxFit.cover,
-                                        ),
+                            ),
+                            suffixIcon: controller.searchTagsController.text.trim().isNotEmpty
+                                ? GestureDetector(
+                                    onTap: () {
+                                      controller.searchTagsController.clear();
+                                      controller.suggestions.clear();
+                                      FocusManager.instance.primaryFocus?.unfocus();
+                                      controller.update();
+                                    },
+                                    child: Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                      child: SvgPicture.asset(
+                                        "assets/images/cross.svg",
+                                        width: 18.w,
+                                        height: 18.w,
+                                        fit: BoxFit.cover,
                                       ),
-                                    )
-                                  : Padding(
-                                      padding: EdgeInsets.only(right: 15.r),
-                                      child: const SizedBox.shrink(),
                                     ),
-                              maxLines: 1,
-                              minLines: 1,
-                              obscureText: false,
-                              prefixIcon: Padding(
-                                padding: EdgeInsets.only(left: 15.r),
-                                child: const SizedBox.shrink(),
-                              ),
+                                  )
+                                : Padding(
+                                    padding: EdgeInsets.only(right: 15.r),
+                                    child: const SizedBox.shrink(),
+                                  ),
+                            maxLines: 1,
+                            minLines: 1,
+                            obscureText: false,
+                            prefixIcon: Padding(
+                              padding: EdgeInsets.only(left: 15.r),
+                              child: const SizedBox.shrink(),
                             ),
                           ),
                           if (controller.suggestions.isNotEmpty) ...[
@@ -335,67 +337,67 @@ class UploadScreen extends BaseView<UploadController> {
           Obx(() => controller.isLoading.value ? const LoaderWidget() : const SizedBox.shrink())
         ],
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: Wrap(
-        children: [
-          Container(
-            width: Get.width,
-            color: AppColors.newColor43,
-            padding: EdgeInsets.symmetric(horizontal: 34.r, vertical: 15.r),
-            child: Row(
-              children: [
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {
-                      Get.back();
-                    },
-                    child: Container(
-                      padding: EdgeInsets.symmetric(vertical: 12.r),
-                      decoration: BoxDecoration(
-                        color: AppColors.newColor0,
-                        borderRadius: BorderRadius.circular(15.r),
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        "Cancel",
-                        style: nexaTXBold.copyWith(
-                          fontSize: 18.sp,
-                          color: AppColors.newColor1,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: 38.r,
-                ),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {
-                      controller.checkValidation();
-                    },
-                    child: Container(
-                      padding: EdgeInsets.symmetric(vertical: 12.r),
-                      decoration: BoxDecoration(
-                        color: AppColors.newColor2,
-                        borderRadius: BorderRadius.circular(15.r),
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        "Upload",
-                        style: nexaTXBold.copyWith(
-                          fontSize: 18.sp,
-                          color: AppColors.newColor0,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+      // floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      // floatingActionButton: Wrap(
+      //   children: [
+      //     Container(
+      //       width: Get.width,
+      //       color: AppColors.newColor43,
+      //       padding: EdgeInsets.symmetric(horizontal: 34.r, vertical: 15.r),
+      //       child: Row(
+      //         children: [
+      //           Expanded(
+      //             child: GestureDetector(
+      //               onTap: () {
+      //                 Get.back();
+      //               },
+      //               child: Container(
+      //                 padding: EdgeInsets.symmetric(vertical: 12.r),
+      //                 decoration: BoxDecoration(
+      //                   color: AppColors.newColor0,
+      //                   borderRadius: BorderRadius.circular(15.r),
+      //                 ),
+      //                 alignment: Alignment.center,
+      //                 child: Text(
+      //                   "Cancel",
+      //                   style: nexaTXBold.copyWith(
+      //                     fontSize: 18.sp,
+      //                     color: AppColors.newColor1,
+      //                   ),
+      //                 ),
+      //               ),
+      //             ),
+      //           ),
+      //           SizedBox(
+      //             width: 38.r,
+      //           ),
+      //           Expanded(
+      //             child: GestureDetector(
+      //               onTap: () {
+      //                 controller.checkValidation();
+      //               },
+      //               child: Container(
+      //                 padding: EdgeInsets.symmetric(vertical: 12.r),
+      //                 decoration: BoxDecoration(
+      //                   color: AppColors.newColor2,
+      //                   borderRadius: BorderRadius.circular(15.r),
+      //                 ),
+      //                 alignment: Alignment.center,
+      //                 child: Text(
+      //                   "Upload",
+      //                   style: nexaTXBold.copyWith(
+      //                     fontSize: 18.sp,
+      //                     color: AppColors.newColor0,
+      //                   ),
+      //                 ),
+      //               ),
+      //             ),
+      //           ),
+      //         ],
+      //       ),
+      //     ),
+      //   ],
+      // ),
     );
   }
 
@@ -413,7 +415,7 @@ class UploadScreen extends BaseView<UploadController> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  "${tag}", // Assuming each tag has a 'name' property
+                  tag,
                   style: nexaTBold.copyWith(
                     fontSize: 12.sp,
                     color: AppColors.newColor1,

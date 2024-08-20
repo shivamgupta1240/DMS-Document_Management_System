@@ -91,207 +91,205 @@ class EditProfileScreen extends BaseView<EditProfileController> {
                                     SizedBox(
                                       height: 60.r,
                                     ),
-                                    Focus(
+                                    CustomTextField(
+                                      onTap: () {
+                                        controller.update();
+                                      },
+                                      onEditingComplete: () {
+                                        controller.emailFocusNode.requestFocus();
+                                        controller.update();
+                                      },
+                                      textInputAction: TextInputAction.none,
                                       focusNode: controller.nameFocusNode,
-                                      onFocusChange: (value) {
-                                        controller.isNameSelected = value;
+                                      textCapitalization: TextCapitalization.words,
+                                      onChanged: (p0) {
                                         controller.update();
                                       },
-                                      child: CustomTextField(
-                                        textCapitalization: TextCapitalization.words,
-                                        onChanged: (p0) {
-                                          controller.update();
-                                        },
-                                        controller: controller.nameController,
-                                        keyboardType: TextInputType.text,
-                                        labelWidget: Text(
-                                          "Name",
-                                          style: nexaTRegular.copyWith(
-                                            fontSize: 14.sp,
-                                            color: controller.isNameSelected ? AppColors.newColor59 : AppColors.newColor1,
-                                          ),
+                                      controller: controller.nameController,
+                                      keyboardType: TextInputType.text,
+                                      labelWidget: Text(
+                                        "Name",
+                                        style: nexaTRegular.copyWith(
+                                          fontSize: 14.sp,
+                                          color: controller.nameFocusNode.hasFocus ? AppColors.newColor59 : AppColors.newColor1,
                                         ),
-                                        suffixIcon: controller.nameController.text.trim().isNotEmpty
-                                            ? GestureDetector(
-                                                onTap: () {
-                                                  controller.nameController.clear();
-                                                  controller.update();
-                                                },
-                                                child: Padding(
-                                                  padding: EdgeInsets.symmetric(horizontal: 13.r),
-                                                  child: SvgPicture.asset(
-                                                    "assets/images/cross.svg",
-                                                    width: 18.w,
-                                                    height: 18.w,
-                                                    fit: BoxFit.cover,
-                                                  ),
+                                      ),
+                                      suffixIcon: controller.nameController.text.trim().isNotEmpty
+                                          ? GestureDetector(
+                                              onTap: () {
+                                                controller.nameController.clear();
+                                                controller.update();
+                                              },
+                                              child: Padding(
+                                                padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                                child: SvgPicture.asset(
+                                                  "assets/images/cross.svg",
+                                                  width: 18.w,
+                                                  height: 18.w,
+                                                  fit: BoxFit.cover,
                                                 ),
-                                              )
-                                            : Padding(
-                                                padding: EdgeInsets.only(right: 15.r),
-                                                child: const SizedBox.shrink(),
                                               ),
-                                        maxLines: 1,
-                                        minLines: 1,
-                                        obscureText: false,
-                                        prefixIcon: Padding(
-                                          padding: EdgeInsets.only(left: 15.r),
-                                          child: const SizedBox.shrink(),
-                                        ),
+                                            )
+                                          : Padding(
+                                              padding: EdgeInsets.only(right: 15.r),
+                                              child: const SizedBox.shrink(),
+                                            ),
+                                      maxLines: 1,
+                                      minLines: 1,
+                                      obscureText: false,
+                                      prefixIcon: Padding(
+                                        padding: EdgeInsets.only(left: 15.r),
+                                        child: const SizedBox.shrink(),
                                       ),
                                     ),
                                     SizedBox(
                                       height: 30.r,
                                     ),
-                                    Focus(
+                                    CustomTextField(
+                                      onTap: () {
+                                        controller.update();
+                                      },
+                                      onEditingComplete: () {
+                                        controller.passwordFocusNode.requestFocus();
+                                        controller.update();
+                                      },
+                                      textInputAction: TextInputAction.none,
                                       focusNode: controller.emailFocusNode,
-                                      onFocusChange: (value) {
-                                        controller.isEmailSelected = value;
-                                        controller.update();
-                                      },
-                                      child: CustomTextField(
-                                        onChanged: (p0) {
-                                          controller.update();
-                                        },
-                                        controller: controller.emailController,
-                                        keyboardType: TextInputType.emailAddress,
-                                        labelWidget: Text(
-                                          "E-Mail",
-                                          style: nexaTRegular.copyWith(
-                                            fontSize: 14.sp,
-                                            color: controller.isEmailSelected ? AppColors.newColor59 : AppColors.newColor1,
-                                          ),
+                                      controller: controller.emailController,
+                                      keyboardType: TextInputType.emailAddress,
+                                      labelWidget: Text(
+                                        "E-Mail",
+                                        style: nexaTRegular.copyWith(
+                                          fontSize: 14.sp,
+                                          color: controller.emailFocusNode.hasFocus ? AppColors.newColor59 : AppColors.newColor1,
                                         ),
-                                        suffixIcon: controller.emailController.text.trim().isNotEmpty
-                                            ? GestureDetector(
-                                                onTap: () {
-                                                  controller.emailController.clear();
-                                                  controller.update();
-                                                },
-                                                child: Padding(
-                                                  padding: EdgeInsets.symmetric(horizontal: 13.r),
-                                                  child: SvgPicture.asset(
-                                                    "assets/images/cross.svg",
-                                                    width: 18.w,
-                                                    height: 18.w,
-                                                    fit: BoxFit.cover,
-                                                  ),
+                                      ),
+                                      suffixIcon: controller.emailController.text.trim().isNotEmpty
+                                          ? GestureDetector(
+                                              onTap: () {
+                                                controller.emailController.clear();
+                                                controller.update();
+                                              },
+                                              child: Padding(
+                                                padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                                child: SvgPicture.asset(
+                                                  "assets/images/cross.svg",
+                                                  width: 18.w,
+                                                  height: 18.w,
+                                                  fit: BoxFit.cover,
                                                 ),
-                                              )
-                                            : Padding(
-                                                padding: EdgeInsets.only(right: 15.r),
-                                                child: const SizedBox.shrink(),
                                               ),
-                                        maxLines: 1,
-                                        minLines: 1,
-                                        obscureText: false,
-                                        prefixIcon: Padding(
-                                          padding: EdgeInsets.only(left: 15.r),
-                                          child: const SizedBox.shrink(),
-                                        ),
+                                            )
+                                          : Padding(
+                                              padding: EdgeInsets.only(right: 15.r),
+                                              child: const SizedBox.shrink(),
+                                            ),
+                                      maxLines: 1,
+                                      minLines: 1,
+                                      obscureText: false,
+                                      prefixIcon: Padding(
+                                        padding: EdgeInsets.only(left: 15.r),
+                                        child: const SizedBox.shrink(),
                                       ),
                                     ),
                                     SizedBox(
                                       height: 30.r,
                                     ),
-                                    Focus(
+                                    CustomTextField(
+                                      onTap: () {
+                                        controller.update();
+                                      },
+                                      onEditingComplete: () {
+                                        controller.mobileFocusNode.requestFocus();
+                                        controller.update();
+                                      },
+                                      textInputAction: TextInputAction.none,
                                       focusNode: controller.passwordFocusNode,
-                                      onFocusChange: (value) {
-                                        controller.isPasswordSelected = value;
-                                        controller.update();
-                                      },
-                                      child: CustomTextField(
-                                        onChanged: (p0) {
-                                          controller.update();
-                                        },
-                                        controller: controller.passwordController,
-                                        keyboardType: TextInputType.text,
-                                        labelWidget: Text(
-                                          "Password",
-                                          style: nexaTRegular.copyWith(
-                                            fontSize: 14.sp,
-                                            color: controller.isPasswordSelected ? AppColors.newColor59 : AppColors.newColor1,
-                                          ),
+                                      controller: controller.passwordController,
+                                      keyboardType: TextInputType.text,
+                                      labelWidget: Text(
+                                        "Password",
+                                        style: nexaTRegular.copyWith(
+                                          fontSize: 14.sp,
+                                          color: controller.passwordFocusNode.hasFocus ? AppColors.newColor59 : AppColors.newColor1,
                                         ),
-                                        suffixIcon: controller.passwordController.text.trim().isNotEmpty
-                                            ? GestureDetector(
-                                                onTap: () {
-                                                  controller.passwordController.clear();
-                                                  controller.update();
-                                                },
-                                                child: Padding(
-                                                  padding: EdgeInsets.symmetric(horizontal: 13.r),
-                                                  child: SvgPicture.asset(
-                                                    "assets/images/cross.svg",
-                                                    width: 18.w,
-                                                    height: 18.w,
-                                                    fit: BoxFit.cover,
-                                                  ),
+                                      ),
+                                      suffixIcon: controller.passwordController.text.trim().isNotEmpty
+                                          ? GestureDetector(
+                                              onTap: () {
+                                                controller.passwordController.clear();
+                                                controller.update();
+                                              },
+                                              child: Padding(
+                                                padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                                child: SvgPicture.asset(
+                                                  "assets/images/cross.svg",
+                                                  width: 18.w,
+                                                  height: 18.w,
+                                                  fit: BoxFit.cover,
                                                 ),
-                                              )
-                                            : Padding(
-                                                padding: EdgeInsets.only(right: 15.r),
-                                                child: const SizedBox.shrink(),
                                               ),
-                                        maxLines: 1,
-                                        minLines: 1,
-                                        obscureText: false,
-                                        prefixIcon: Padding(
-                                          padding: EdgeInsets.only(left: 15.r),
-                                          child: const SizedBox.shrink(),
-                                        ),
+                                            )
+                                          : Padding(
+                                              padding: EdgeInsets.only(right: 15.r),
+                                              child: const SizedBox.shrink(),
+                                            ),
+                                      maxLines: 1,
+                                      minLines: 1,
+                                      obscureText: false,
+                                      prefixIcon: Padding(
+                                        padding: EdgeInsets.only(left: 15.r),
+                                        child: const SizedBox.shrink(),
                                       ),
                                     ),
                                     SizedBox(
                                       height: 30.r,
                                     ),
-                                    Focus(
-                                      focusNode: controller.mobileFocusNode,
-                                      onFocusChange: (value) {
-                                        controller.isMobileSelected = value;
+                                    CustomTextField(
+                                      onTap: () {
                                         controller.update();
                                       },
-                                      child: CustomTextField(
-                                        textInputAction: TextInputAction.done,
-                                        onChanged: (p0) {
-                                          controller.update();
-                                        },
-                                        controller: controller.mobileController,
-                                        keyboardType: TextInputType.phone,
-                                        labelWidget: Text(
-                                          "Mobile No.",
-                                          style: nexaTRegular.copyWith(
-                                            fontSize: 14.sp,
-                                            color: controller.isMobileSelected ? AppColors.newColor59 : AppColors.newColor1,
-                                          ),
+                                      onEditingComplete: () {
+                                        controller.mobileFocusNode.unfocus();
+                                        controller.update();
+                                      },
+                                      focusNode: controller.mobileFocusNode,
+                                      textInputAction: TextInputAction.done,
+                                      controller: controller.mobileController,
+                                      keyboardType: TextInputType.phone,
+                                      labelWidget: Text(
+                                        "Mobile No.",
+                                        style: nexaTRegular.copyWith(
+                                          fontSize: 14.sp,
+                                          color: controller.mobileFocusNode.hasFocus ? AppColors.newColor59 : AppColors.newColor1,
                                         ),
-                                        suffixIcon: controller.mobileController.text.trim().isNotEmpty
-                                            ? GestureDetector(
-                                                onTap: () {
-                                                  controller.mobileController.clear();
-                                                  controller.update();
-                                                },
-                                                child: Padding(
-                                                  padding: EdgeInsets.symmetric(horizontal: 13.r),
-                                                  child: SvgPicture.asset(
-                                                    "assets/images/cross.svg",
-                                                    width: 18.w,
-                                                    height: 18.w,
-                                                    fit: BoxFit.cover,
-                                                  ),
+                                      ),
+                                      suffixIcon: controller.mobileController.text.trim().isNotEmpty
+                                          ? GestureDetector(
+                                              onTap: () {
+                                                controller.mobileController.clear();
+                                                controller.update();
+                                              },
+                                              child: Padding(
+                                                padding: EdgeInsets.symmetric(horizontal: 13.r),
+                                                child: SvgPicture.asset(
+                                                  "assets/images/cross.svg",
+                                                  width: 18.w,
+                                                  height: 18.w,
+                                                  fit: BoxFit.cover,
                                                 ),
-                                              )
-                                            : Padding(
-                                                padding: EdgeInsets.only(right: 15.r),
-                                                child: const SizedBox.shrink(),
                                               ),
-                                        maxLines: 1,
-                                        minLines: 1,
-                                        obscureText: false,
-                                        prefixIcon: Padding(
-                                          padding: EdgeInsets.only(left: 15.r),
-                                          child: const SizedBox.shrink(),
-                                        ),
+                                            )
+                                          : Padding(
+                                              padding: EdgeInsets.only(right: 15.r),
+                                              child: const SizedBox.shrink(),
+                                            ),
+                                      maxLines: 1,
+                                      minLines: 1,
+                                      obscureText: false,
+                                      prefixIcon: Padding(
+                                        padding: EdgeInsets.only(left: 15.r),
+                                        child: const SizedBox.shrink(),
                                       ),
                                     ),
                                     SizedBox(
