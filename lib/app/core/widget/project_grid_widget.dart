@@ -190,9 +190,13 @@ class _ProjectGridWidgetState extends State<ProjectGridWidget> {
             child: Padding(
               padding: EdgeInsets.only(bottom: 7.r),
               child: GestureDetector(
-                onTap: () {
-                  showMoreOptions(context);
+                onTapDown: (TapDownDetails details) {
+                  _showMenu(context, widget.index, details.globalPosition);
                 },
+                // onTap: () {
+                //   _showMenu(context, widget.index);
+                //   // showMoreOptions(context);
+                // },
                 child: Container(
                   color: Colors.transparent,
                   padding: EdgeInsets.all(20.r),
@@ -230,6 +234,84 @@ class _ProjectGridWidgetState extends State<ProjectGridWidget> {
           ),
         ],
       ),
+    );
+  }
+
+  void _showMenu(BuildContext context, int index, Offset offset) {
+    final RenderBox overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
+    final RenderBox itemBox = context.findRenderObject() as RenderBox;
+    final Offset itemPosition = itemBox.localToGlobal(Offset.zero);
+    showMenu(
+      context: context,
+      position: RelativeRect.fromLTRB(
+        overlay.size.width - itemPosition.dx,
+        itemPosition.dy + 80.r,
+        overlay.size.width - offset.dx,
+        overlay.size.height - offset.dy,
+        // offset.dx,
+        // offset.dy,
+        // overlay.size.width - offset.dx,
+        // overlay.size.height - offset.dy,
+      ),
+      menuPadding: EdgeInsets.all(7.r),
+      items: [
+        PopupMenuItem(
+          padding: EdgeInsets.zero,
+          child: Column(
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(5.r),
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.back();
+                          showShareModalView(context);
+                        },
+                        child: SvgPicture.asset(
+                          "assets/images/new_share.svg",
+                          height: 34.w,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5.r,
+                  ),
+                  const Spacer(),
+                ],
+              ),
+              SizedBox(
+                height: 5.r,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(5.r),
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.back();
+                          // Get.toNamed(RouterName.myFavorite);
+                        },
+                        child: SvgPicture.asset(
+                          "assets/images/new_fav.svg",
+                          height: 34.w,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+      color: AppColors.newColor0,
     );
   }
 

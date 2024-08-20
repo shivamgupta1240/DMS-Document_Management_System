@@ -33,6 +33,7 @@ class DashboardScreen extends BaseView<DashboardController> {
                     children: [
                       GestureDetector(
                         onTap: () {
+                          FocusManager.instance.primaryFocus?.unfocus();
                           controller.scaffoldKey.currentState?.openDrawer();
                         },
                         child: Container(

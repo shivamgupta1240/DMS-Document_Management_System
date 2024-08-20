@@ -265,7 +265,8 @@ class _FileListWidgetState extends State<FileListWidget> {
             alignment: Alignment.topRight,
             child: GestureDetector(
               onTap: () {
-                showMoreOptions(context);
+                _showMenu(context, widget.index);
+                // showMoreOptions(context);
               },
               child: Container(
                 color: Colors.transparent,
@@ -281,6 +282,138 @@ class _FileListWidgetState extends State<FileListWidget> {
           ),
         ],
       ),
+    );
+  }
+
+  void _showMenu(BuildContext context, int index) {
+    final RenderBox overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
+    final RenderBox itemBox = context.findRenderObject() as RenderBox;
+    final Offset itemPosition = itemBox.localToGlobal(Offset.zero);
+
+    showMenu(
+      context: context,
+      position: RelativeRect.fromLTRB(
+        overlay.size.width - itemPosition.dx,
+        itemPosition.dy + 40.r, // Adjust this value to position above the item
+        itemPosition.dx,
+        overlay.size.height - itemPosition.dy,
+      ),
+      menuPadding: EdgeInsets.all(7.r),
+      items: [
+        PopupMenuItem(
+          padding: EdgeInsets.zero,
+          child: Column(
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(5.r),
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.back();
+                          Get.toNamed(RouterName.upload);
+                        },
+                        child: SvgPicture.asset(
+                          "assets/images/new_edit.svg",
+                          height: 34.w,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5.r,
+                  ),
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(5.r),
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.back();
+                          deleteDialog(context);
+                        },
+                        child: SvgPicture.asset(
+                          "assets/images/new_del.svg",
+                          height: 34.w,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 5.r,
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(5.r),
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.back();
+                          showShareModalView(context);
+                        },
+                        child: SvgPicture.asset(
+                          "assets/images/new_share.svg",
+                          height: 34.w,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 5.r,
+                  ),
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(5.r),
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.back();
+                        },
+                        child: SvgPicture.asset(
+                          "assets/images/new_move.svg",
+                          height: 34.w,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 5.r,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(5.r),
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.back();
+                          // Get.toNamed(RouterName.myFavorite);
+                        },
+                        child: SvgPicture.asset(
+                          "assets/images/new_fav.svg",
+                          height: 34.w,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+      color: AppColors.newColor0,
     );
   }
 
