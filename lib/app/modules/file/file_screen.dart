@@ -3,6 +3,7 @@ import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_search_widget.dart';
+import 'package:document_management_system/app/core/widget/drawer_widget.dart';
 import 'package:document_management_system/app/core/widget/file_list_widget.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/modules/file/file_binding.dart';
@@ -17,6 +18,8 @@ class FileScreen extends BaseView<FileController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
     return Scaffold(
+      drawer: drawerWidget(context),
+      key: controller.scaffoldKey,
       backgroundColor: AppColors.newColor0,
       body: Stack(
         children: [
@@ -27,7 +30,30 @@ class FileScreen extends BaseView<FileController> {
                 children: [
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 34.r),
-                    child: const CustomAppBar(title: "Files", isBaseScreen: true),
+                    child: CustomAppBar(
+                      title: "Files",
+                      prefixWidget: Container(
+                        height: 49.78.r,
+                        width: 49.78.r,
+                        alignment: Alignment.centerLeft,
+                        child: GestureDetector(
+                          onTap: () {
+                            FocusManager.instance.primaryFocus?.unfocus();
+                            controller.scaffoldKey.currentState?.openDrawer();
+                          },
+                          child: Container(
+                            color: Colors.transparent,
+                            padding: EdgeInsets.all(15.r),
+                            child: SvgPicture.asset(
+                              "assets/images/more.svg",
+                              height: 18.r,
+                              width: 4.r,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                   SizedBox(
                     height: 20.r,
@@ -107,5 +133,9 @@ class FileScreen extends BaseView<FileController> {
         ],
       ),
     );
+  }
+
+  drawerWidget(BuildContext context) {
+    return const DrawerWidget();
   }
 }

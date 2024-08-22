@@ -1,7 +1,9 @@
 import 'package:document_management_system/app/core/base/base_controller.dart';
 import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/data/repository/repository.dart';
+import 'package:document_management_system/app/modules/main/controller/main_controller.dart';
 import 'package:document_management_system/app/network/exceptions/base_exception.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProfileBinding extends Bindings {
@@ -16,6 +18,7 @@ class ProfileBinding extends Bindings {
 class ProfileController extends BaseController {
   final Repository repository = Get.find(tag: (Repository).toString());
   var isLoading = false.obs;
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void onInit() {

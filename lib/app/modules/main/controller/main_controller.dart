@@ -29,6 +29,7 @@ class MainController extends BaseController {
   var isLoading = false.obs;
   final BottomNavController bottomNavController =
       Get.put(BottomNavController());
+  String selectedPage = "Dashboard";
 
   final List<Widget> pages = [
     DashboardScreen(),

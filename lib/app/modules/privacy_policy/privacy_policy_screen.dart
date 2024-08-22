@@ -21,7 +21,7 @@ class PrivacyPolicyScreen extends BaseView<PrivacyPolicyController> {
               padding: EdgeInsets.symmetric(horizontal: 34.r),
               child: Column(
                 children: [
-                  const CustomAppBar(title: "Privacy Policy", isBaseScreen: false),
+                  const CustomAppBar(title: "Privacy Policy"),
                   SizedBox(
                     height: 15.r,
                   ),

@@ -21,7 +21,7 @@ class MyFavoriteScreen extends BaseView<MyFavoriteController> {
               children: [
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 34.r),
-                  child: const CustomAppBar(title: "My Favorite", isBaseScreen: false),
+                  child: const CustomAppBar(title: "My Favorite"),
                 ),
                 SizedBox(
                   height: 15.r,

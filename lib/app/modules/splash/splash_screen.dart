@@ -54,7 +54,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   alignment: Alignment.center,
                   child: Text(
                     "SHAReDOCS",
-                    style: nexaTXBold.copyWith(
+                    style: nexaTBold.copyWith(
                       fontSize: 44.sp,
                       fontWeight: FontWeight.bold,
                       color: AppColors.newColor2,

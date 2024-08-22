@@ -1,11 +1,13 @@
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/modules/main/controller/bottom_nav_controller.dart';
+import 'package:document_management_system/app/modules/main/controller/main_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
+  final MainController mainController = Get.find();
   final BottomNavController bottomNavController = Get.find();
 
   @override
@@ -37,7 +39,11 @@ class CustomBottomNavBar extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   GestureDetector(
-                    onTap: () => bottomNavController.changeIndex(0),
+                    onTap: () {
+                      mainController.selectedPage = "Dashboard";
+                      bottomNavController.changeIndex(0);
+                      mainController.update();
+                    },
                     child: Container(
                       height: 50.r,
                       width: 70.r,
@@ -54,7 +60,11 @@ class CustomBottomNavBar extends StatelessWidget {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () => bottomNavController.changeIndex(1),
+                    onTap: () {
+                      mainController.selectedPage = "Folders";
+                      bottomNavController.changeIndex(1);
+                      mainController.update();
+                    },
                     child: Container(
                       height: 50.r,
                       width: 70.r,
@@ -80,7 +90,11 @@ class CustomBottomNavBar extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   GestureDetector(
-                    onTap: () => bottomNavController.changeIndex(2),
+                    onTap: () {
+                      mainController.selectedPage = "Files";
+                      bottomNavController.changeIndex(2);
+                      mainController.update();
+                    },
                     child: Container(
                       height: 50.r,
                       width: 70.r,
@@ -97,7 +111,11 @@ class CustomBottomNavBar extends StatelessWidget {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () => bottomNavController.changeIndex(3),
+                    onTap: () {
+                      mainController.selectedPage = "Profile";
+                      bottomNavController.changeIndex(3);
+                      mainController.update();
+                    },
                     child: Container(
                       height: 50.r,
                       width: 70.r,

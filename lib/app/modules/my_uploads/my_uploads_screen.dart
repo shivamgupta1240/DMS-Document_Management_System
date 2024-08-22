@@ -21,7 +21,7 @@ class MyUploadsScreen extends BaseView<MyUploadsController> {
               children: [
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 34.r),
-                  child: const CustomAppBar(title: "My Uploads", isBaseScreen: false),
+                  child: const CustomAppBar(title: "My Uploads"),
                 ),
                 SizedBox(
                   height: 15.r,

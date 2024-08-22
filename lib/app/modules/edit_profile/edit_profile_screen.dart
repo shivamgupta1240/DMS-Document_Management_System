@@ -24,7 +24,7 @@ class EditProfileScreen extends BaseView<EditProfileController> {
                   color: AppColors.newColor43,
                   child: Padding(
                     padding: EdgeInsets.only(left: 34.r, right: 34.r, bottom: 15.r),
-                    child: const CustomAppBar(title: "Edit Profile", isBaseScreen: false),
+                    child: const CustomAppBar(title: "Edit Profile"),
                   ),
                 ),
                 Expanded(

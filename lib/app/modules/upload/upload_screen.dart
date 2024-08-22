@@ -24,7 +24,7 @@ class UploadScreen extends BaseView<UploadController> {
               padding: EdgeInsets.symmetric(horizontal: 34.r),
               child: Column(
                 children: [
-                  CustomAppBar(title: "Upload ${controller.fileTypeName}", isBaseScreen: false),
+                  CustomAppBar(title: "Upload ${controller.fileTypeName}"),
                   SizedBox(
                     height: 15.r,
                   ),

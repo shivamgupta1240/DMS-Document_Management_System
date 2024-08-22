@@ -26,147 +26,99 @@ class ProjectGridWidget extends StatefulWidget {
 }
 
 class _ProjectGridWidgetState extends State<ProjectGridWidget> {
+  List randomImages = [
+    'https://img.freepik.com/free-photo/portrait-white-man-isolated_53876-40306.jpg',
+    'https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8OHx8ZmFjZXxlbnwwfHwwfHw%3D&w=1000&q=80',
+    'https://i0.wp.com/post.medicalnewstoday.com/wp-content/uploads/sites/3/2020/03/GettyImages-1092658864_hero-1024x575.jpg?w=1155&h=1528',
+    'https://i0.wp.com/post.medicalnewstoday.com/wp-content/uploads/sites/3/2020/03/GettyImages-1092658864_hero-1024x575.jpg?w=1155&h=1528',
+    'https://i0.wp.com/post.medicalnewstoday.com/wp-content/uploads/sites/3/2020/03/GettyImages-1092658864_hero-1024x575.jpg?w=1155&h=1528'
+  ];
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
         Get.toNamed(RouterName.projectDetail);
       },
-      child: Stack(
-        children: [
-          Container(
-            padding: EdgeInsets.all(19.r),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(15.r),
-              color: widget.secondaryColor,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Text(
-                  "Gujarat\nProject",
-                  style: nexaTBold.copyWith(
-                    fontSize: 18.sp,
-                    color: AppColors.newColor24,
-                  ),
-                  maxLines: 2,
-                ),
-                SizedBox(
-                  height: 13.r,
-                ),
-                Text(
-                  "45 DOCS",
-                  style: nexaTBold.copyWith(
-                    fontSize: 15.sp,
-                    color: widget.primaryColor,
-                  ),
-                ),
-                SizedBox(
-                  height: 13.r,
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            'Collaboration : ',
-                            style: nexaTRegular.copyWith(
-                              color: AppColors.newColor1,
-                              fontSize: 12.sp,
-                            ),
-                          ),
-                        ),
-                      ],
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(15.r),
+        child: Stack(
+          children: [
+            Container(
+              padding: EdgeInsets.all(19.r),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(15.r),
+                color: widget.secondaryColor,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    "Gujarat\nProject",
+                    style: nexaTBold.copyWith(
+                      fontSize: 18.sp,
+                      color: AppColors.newColor24,
                     ),
-                    SizedBox(
-                      height: 7.r,
+                    maxLines: 2,
+                  ),
+                  SizedBox(
+                    height: 13.r,
+                  ),
+                  Text(
+                    "45 DOCS",
+                    style: nexaTBold.copyWith(
+                      fontSize: 15.sp,
+                      color: widget.primaryColor,
                     ),
-                    SizedBox(
-                      width: Get.width,
-                      child: Stack(
+                  ),
+                  SizedBox(
+                    height: 13.r,
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
                         children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              color: AppColors.newColor0,
-                              borderRadius: BorderRadius.circular(100.r),
-                            ),
-                            padding: EdgeInsets.all(3.r),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(100.r),
-                              child: Image.network(
-                                "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
-                                fit: BoxFit.cover,
-                                height: 29.r,
-                                width: 29.r,
+                          Expanded(
+                            child: Text(
+                              'Collaboration : ',
+                              style: nexaTRegular.copyWith(
+                                color: AppColors.newColor1,
+                                fontSize: 12.sp,
                               ),
                             ),
                           ),
-                          Positioned(
-                            left: 25.r,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: AppColors.newColor0,
-                                borderRadius: BorderRadius.circular(100.r),
-                              ),
-                              padding: EdgeInsets.all(3.r),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(100.r),
-                                child: Image.network(
-                                  "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
-                                  fit: BoxFit.cover,
-                                  height: 29.r,
-                                  width: 29.r,
+                        ],
+                      ),
+                      SizedBox(
+                        height: 7.r,
+                      ),
+                      Row(
+                        children: [
+                          for (int i = 0; i < randomImages.length; i++)
+                            Align(
+                              widthFactor: 0.7.r,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: AppColors.newColor0,
+                                  borderRadius: BorderRadius.circular(100.r),
+                                ),
+                                padding: EdgeInsets.all(3.r),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(100.r),
+                                  child: Image.network(
+                                    randomImages[i],
+                                    fit: BoxFit.cover,
+                                    height: 29.r,
+                                    width: 29.r,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          Positioned(
-                            left: 50.r,
+                          Align(
+                            widthFactor: 2.r,
                             child: Container(
-                              decoration: BoxDecoration(
-                                color: AppColors.newColor0,
-                                borderRadius: BorderRadius.circular(100.r),
-                              ),
-                              padding: EdgeInsets.all(3.r),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(100.r),
-                                child: Image.network(
-                                  "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
-                                  fit: BoxFit.cover,
-                                  height: 29.r,
-                                  width: 29.r,
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            left: 75.r,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: AppColors.newColor0,
-                                borderRadius: BorderRadius.circular(100.r),
-                              ),
-                              padding: EdgeInsets.all(3.r),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(100.r),
-                                child: Image.network(
-                                  "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
-                                  fit: BoxFit.cover,
-                                  height: 29.r,
-                                  width: 29.r,
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            left: 115.r,
-                            top: 0,
-                            bottom: 0,
-                            child: Container(
-                              // color: Colors.red,
                               alignment: Alignment.center,
                               child: Text(
                                 "6+",
@@ -179,60 +131,60 @@ class _ProjectGridWidgetState extends State<ProjectGridWidget> {
                           ),
                         ],
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-          Align(
-            alignment: Alignment.bottomRight,
-            child: Padding(
-              padding: EdgeInsets.only(bottom: 7.r),
-              child: GestureDetector(
-                onTapDown: (TapDownDetails details) {
-                  _showMenu(context, widget.index, details.globalPosition);
-                },
-                // onTap: () {
-                //   _showMenu(context, widget.index);
-                //   // showMoreOptions(context);
-                // },
-                child: Container(
-                  color: Colors.transparent,
-                  padding: EdgeInsets.all(20.r),
-                  child: SvgPicture.asset(
-                    "assets/images/more.svg",
-                    height: 18.r,
-                    width: 4.r,
-                    fit: BoxFit.cover,
+            Align(
+              alignment: Alignment.bottomRight,
+              child: Padding(
+                padding: EdgeInsets.only(bottom: 7.r),
+                child: GestureDetector(
+                  onTapDown: (TapDownDetails details) {
+                    _showMenu(context, widget.index, details.globalPosition);
+                  },
+                  // onTap: () {
+                  //   _showMenu(context, widget.index);
+                  //   // showMoreOptions(context);
+                  // },
+                  child: Container(
+                    color: Colors.transparent,
+                    padding: EdgeInsets.all(20.r),
+                    child: SvgPicture.asset(
+                      "assets/images/more.svg",
+                      height: 18.r,
+                      width: 4.r,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Positioned(
-            top: -45,
-            right: -10,
-            child: Text(
-              widget.index == 1
-                  ? "C"
-                  : widget.index == 2
-                      ? "J"
-                      : widget.index == 3
-                          ? "D"
-                          : widget.index == 4
-                              ? "H"
-                              : widget.index == 5
-                                  ? "K"
-                                  : "G",
-              style: nexaTXBold.copyWith(
-                fontSize: 130.sp,
-                color: widget.ternaryColor,
-                fontWeight: FontWeight.bold,
+            Positioned(
+              top: -45,
+              right: -10,
+              child: Text(
+                widget.index == 1
+                    ? "C"
+                    : widget.index == 2
+                        ? "J"
+                        : widget.index == 3
+                            ? "D"
+                            : widget.index == 4
+                                ? "H"
+                                : widget.index == 5
+                                    ? "K"
+                                    : "G",
+                style: nexaTXBold.copyWith(
+                  fontSize: 130.sp,
+                  color: widget.ternaryColor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

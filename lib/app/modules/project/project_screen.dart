@@ -3,6 +3,7 @@ import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_search_widget.dart';
+import 'package:document_management_system/app/core/widget/drawer_widget.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/core/widget/project_grid_widget.dart';
 import 'package:document_management_system/app/modules/project/project_binding.dart';
@@ -15,6 +16,8 @@ class ProjectScreen extends BaseView<ProjectController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
     return Scaffold(
+      drawer: drawerWidget(context),
+      key: controller.scaffoldKey,
       backgroundColor: AppColors.newColor0,
       body: Stack(
         children: [
@@ -23,7 +26,30 @@ class ProjectScreen extends BaseView<ProjectController> {
               padding: EdgeInsets.symmetric(horizontal: 34.r),
               child: Column(
                 children: [
-                  const CustomAppBar(title: "Projects", isBaseScreen: true),
+                  CustomAppBar(
+                    title: "Projects",
+                    prefixWidget: Container(
+                      height: 49.78.r,
+                      width: 49.78.r,
+                      alignment: Alignment.centerLeft,
+                      child: GestureDetector(
+                        onTap: () {
+                          FocusManager.instance.primaryFocus?.unfocus();
+                          controller.scaffoldKey.currentState?.openDrawer();
+                        },
+                        child: Container(
+                          color: Colors.transparent,
+                          padding: EdgeInsets.all(15.r),
+                          child: SvgPicture.asset(
+                            "assets/images/more.svg",
+                            height: 18.r,
+                            width: 4.r,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                   SizedBox(
                     height: 15.r,
                   ),
@@ -99,5 +125,9 @@ class ProjectScreen extends BaseView<ProjectController> {
         ],
       ),
     );
+  }
+
+  drawerWidget(BuildContext context) {
+    return const DrawerWidget();
   }
 }

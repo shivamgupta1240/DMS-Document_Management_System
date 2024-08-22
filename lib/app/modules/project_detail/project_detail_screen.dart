@@ -22,7 +22,7 @@ class ProjectDetailScreen extends BaseView<ProjectDetailController> {
               children: [
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 34.r),
-                  child: const CustomAppBar(title: "Gujarat Project", isBaseScreen: false),
+                  child: const CustomAppBar(title: "Gujarat Project"),
                 ),
                 SizedBox(
                   height: 15.r,
@@ -66,28 +66,11 @@ class ProjectDetailScreen extends BaseView<ProjectDetailController> {
                               SizedBox(
                                 height: 15.h,
                               ),
-                              SizedBox(
-                                width: Get.width,
-                                child: Stack(
-                                  children: [
-                                    Container(
-                                      decoration: BoxDecoration(
-                                        color: AppColors.newColor0,
-                                        borderRadius: BorderRadius.circular(100.r),
-                                      ),
-                                      padding: EdgeInsets.all(3.r),
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(100.r),
-                                        child: Image.network(
-                                          "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
-                                          fit: BoxFit.cover,
-                                          height: 39.r,
-                                          width: 39.r,
-                                        ),
-                                      ),
-                                    ),
-                                    Positioned(
-                                      left: 35.r,
+                              Row(
+                                children: [
+                                  for (int i = 0; i < controller.randomImages.length; i++)
+                                    Align(
+                                      widthFactor: 0.8.r,
                                       child: Container(
                                         decoration: BoxDecoration(
                                           color: AppColors.newColor0,
@@ -97,7 +80,7 @@ class ProjectDetailScreen extends BaseView<ProjectDetailController> {
                                         child: ClipRRect(
                                           borderRadius: BorderRadius.circular(100.r),
                                           child: Image.network(
-                                            "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
+                                            controller.randomImages[i],
                                             fit: BoxFit.cover,
                                             height: 39.r,
                                             width: 39.r,
@@ -105,67 +88,26 @@ class ProjectDetailScreen extends BaseView<ProjectDetailController> {
                                         ),
                                       ),
                                     ),
-                                    Positioned(
-                                      left: 70.r,
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          color: AppColors.newColor0,
-                                          borderRadius: BorderRadius.circular(100.r),
-                                        ),
-                                        padding: EdgeInsets.all(3.r),
-                                        child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(100.r),
-                                          child: Image.network(
-                                            "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
-                                            fit: BoxFit.cover,
-                                            height: 39.r,
-                                            width: 39.r,
-                                          ),
+                                  Align(
+                                    widthFactor: 0.7.r,
+                                    child: Container(
+                                      height: 39.r,
+                                      width: 39.r,
+                                      decoration: const BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: AppColors.newColor73,
+                                      ),
+                                      alignment: Alignment.center,
+                                      child: Text(
+                                        "6+",
+                                        style: nexaTXBold.copyWith(
+                                          color: AppColors.newColor74,
+                                          fontSize: 12.sp,
                                         ),
                                       ),
                                     ),
-                                    Positioned(
-                                      left: 105.r,
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          color: AppColors.newColor0,
-                                          borderRadius: BorderRadius.circular(100.r),
-                                        ),
-                                        padding: EdgeInsets.all(3.r),
-                                        child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(100.r),
-                                          child: Image.network(
-                                            "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
-                                            fit: BoxFit.cover,
-                                            height: 39.r,
-                                            width: 39.r,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    Positioned(
-                                      left: 135.r,
-                                      top: 0,
-                                      bottom: 0,
-                                      child: Container(
-                                        height: 39.r,
-                                        width: 39.r,
-                                        decoration: const BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: AppColors.newColor73,
-                                        ),
-                                        alignment: Alignment.center,
-                                        child: Text(
-                                          "6+",
-                                          style: nexaTXBold.copyWith(
-                                            color: AppColors.newColor74,
-                                            fontSize: 12.sp,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),

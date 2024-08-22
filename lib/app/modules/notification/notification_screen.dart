@@ -21,7 +21,7 @@ class NotificationScreen extends BaseView<NotificationController> {
               padding: EdgeInsets.symmetric(horizontal: 34.r),
               child: Column(
                 children: [
-                  const CustomAppBar(title: "Notification", isBaseScreen: false, hideNotification: true),
+                  const CustomAppBar(title: "Notification", hideNotification: true),
                   SizedBox(
                     height: 15.r,
                   ),

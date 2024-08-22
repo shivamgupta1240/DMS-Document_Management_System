@@ -23,7 +23,7 @@ class SharedWithMeScreen extends BaseView<SharedWithMeController> {
               children: [
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 34.r),
-                  child: const CustomAppBar(title: "Shared With Me", isBaseScreen: false),
+                  child: const CustomAppBar(title: "Shared With Me"),
                 ),
                 SizedBox(
                   height: 15.r,

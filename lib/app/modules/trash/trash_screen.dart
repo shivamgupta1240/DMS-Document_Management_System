@@ -22,7 +22,7 @@ class TrashScreen extends BaseView<TrashController> {
               children: [
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 34.r),
-                  child: const CustomAppBar(title: "Trash", isBaseScreen: false),
+                  child: const CustomAppBar(title: "Trash"),
                 ),
                 SizedBox(
                   height: 15.r,

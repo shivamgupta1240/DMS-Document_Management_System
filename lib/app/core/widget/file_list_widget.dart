@@ -28,6 +28,14 @@ class FileListWidget extends StatefulWidget {
 }
 
 class _FileListWidgetState extends State<FileListWidget> {
+  List randomImages = [
+    'https://img.freepik.com/free-photo/portrait-white-man-isolated_53876-40306.jpg',
+    'https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8OHx8ZmFjZXxlbnwwfHwwfHw%3D&w=1000&q=80',
+    'https://i0.wp.com/post.medicalnewstoday.com/wp-content/uploads/sites/3/2020/03/GettyImages-1092658864_hero-1024x575.jpg?w=1155&h=1528',
+    'https://i0.wp.com/post.medicalnewstoday.com/wp-content/uploads/sites/3/2020/03/GettyImages-1092658864_hero-1024x575.jpg?w=1155&h=1528',
+    'https://i0.wp.com/post.medicalnewstoday.com/wp-content/uploads/sites/3/2020/03/GettyImages-1092658864_hero-1024x575.jpg?w=1155&h=1528'
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -156,28 +164,11 @@ class _FileListWidgetState extends State<FileListWidget> {
                             ),
                           ),
                           Expanded(
-                            child: SizedBox(
-                              width: Get.width,
-                              child: Stack(
-                                children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      color: AppColors.newColor0,
-                                      borderRadius: BorderRadius.circular(100.r),
-                                    ),
-                                    padding: EdgeInsets.all(3.r),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(100.r),
-                                      child: Image.network(
-                                        "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
-                                        fit: BoxFit.cover,
-                                        height: 29.r,
-                                        width: 29.r,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    left: 25.r,
+                            child: Row(
+                              children: [
+                                for (int i = 0; i < randomImages.length; i++)
+                                  Align(
+                                    widthFactor: 0.7.r,
                                     child: Container(
                                       decoration: BoxDecoration(
                                         color: AppColors.newColor0,
@@ -187,7 +178,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                                       child: ClipRRect(
                                         borderRadius: BorderRadius.circular(100.r),
                                         child: Image.network(
-                                          "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
+                                          randomImages[i],
                                           fit: BoxFit.cover,
                                           height: 29.r,
                                           width: 29.r,
@@ -195,62 +186,20 @@ class _FileListWidgetState extends State<FileListWidget> {
                                       ),
                                     ),
                                   ),
-                                  Positioned(
-                                    left: 50.r,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: AppColors.newColor0,
-                                        borderRadius: BorderRadius.circular(100.r),
-                                      ),
-                                      padding: EdgeInsets.all(3.r),
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(100.r),
-                                        child: Image.network(
-                                          "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
-                                          fit: BoxFit.cover,
-                                          height: 29.r,
-                                          width: 29.r,
-                                        ),
+                                Align(
+                                  widthFactor: 2.r,
+                                  child: Container(
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      "6+",
+                                      style: nexaTBold.copyWith(
+                                        color: widget.primaryColor,
+                                        fontSize: 12.sp,
                                       ),
                                     ),
                                   ),
-                                  Positioned(
-                                    left: 75.r,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: AppColors.newColor0,
-                                        borderRadius: BorderRadius.circular(100.r),
-                                      ),
-                                      padding: EdgeInsets.all(3.r),
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(100.r),
-                                        child: Image.network(
-                                          "https://www.profilebakery.com/wp-content/uploads/2023/04/LINKEDIN-Profile-Picture-AI.jpg",
-                                          fit: BoxFit.cover,
-                                          height: 29.r,
-                                          width: 29.r,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    left: 115.r,
-                                    top: 0,
-                                    bottom: 0,
-                                    child: Container(
-                                      // color: Colors.red,
-                                      alignment: Alignment.center,
-                                      child: Text(
-                                        "6+",
-                                        style: nexaTBold.copyWith(
-                                          color: widget.primaryColor,
-                                          fontSize: 12.sp,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
                         ],

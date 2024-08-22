@@ -1,6 +1,7 @@
 import 'package:document_management_system/app/core/base/base_controller.dart';
 import 'package:document_management_system/app/data/repository/repository.dart';
 import 'package:document_management_system/app/modules/main/controller/bottom_nav_controller.dart';
+import 'package:document_management_system/app/modules/main/controller/main_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -20,7 +21,7 @@ class DashboardController extends BaseController {
   String selectedProject = "Gujarat";
   List<String> projectList = ["Gujarat", "Jharkand", "Chennai", "Uttar Pradesh", "Kolkata", "Delhi"];
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  String selectedPage = "Profile";
+
 
   @override
   void onInit() {

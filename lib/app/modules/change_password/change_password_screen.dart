@@ -23,7 +23,7 @@ class ChangePasswordScreen extends BaseView<ChangePasswordController> {
               padding: EdgeInsets.symmetric(horizontal: 34.r),
               child: Column(
                 children: [
-                  const CustomAppBar(title: "Change Password", isBaseScreen: false),
+                  const CustomAppBar(title: "Change Password"),
                   SizedBox(
                     height: 15.r,
                   ),

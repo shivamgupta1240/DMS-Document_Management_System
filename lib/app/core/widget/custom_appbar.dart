@@ -9,10 +9,15 @@ import 'package:get/get.dart';
 
 class CustomAppBar extends StatefulWidget {
   final String title;
-  final bool? isBaseScreen;
+  final Widget? prefixWidget;
   final bool? hideNotification;
 
-  const CustomAppBar({super.key, required this.title, this.isBaseScreen = false, this.hideNotification = false});
+  const CustomAppBar({
+    super.key,
+    required this.title,
+    this.prefixWidget,
+    this.hideNotification = false,
+  });
 
   @override
   State<CustomAppBar> createState() => _CustomAppBarState();
@@ -26,23 +31,22 @@ class _CustomAppBarState extends State<CustomAppBar> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            widget.isBaseScreen == false
-                ? GestureDetector(
-                    onTap: () {
-                      FocusManager.instance.primaryFocus?.unfocus();
-                      Get.back();
-                    },
-                    child: SvgPicture.asset(
-                      "assets/images/back.svg",
-                      height: 49.78.r,
-                      width: 49.78.r,
-                      fit: BoxFit.cover,
-                    ),
-                  )
-                : SizedBox(
-                    height: 49.78.r,
-                    width: 49.78.r,
-                  ),
+            if (widget.prefixWidget != null) ...[
+              widget.prefixWidget!
+            ] else ...[
+              GestureDetector(
+                onTap: () {
+                  FocusManager.instance.primaryFocus?.unfocus();
+                  Get.back();
+                },
+                child: SvgPicture.asset(
+                  "assets/images/back.svg",
+                  height: 49.78.r,
+                  width: 49.78.r,
+                  fit: BoxFit.cover,
+                ),
+              )
+            ],
             Text(
               widget.title,
               style: nexaTRegular.copyWith(
