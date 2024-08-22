@@ -209,12 +209,14 @@ class ProfileScreen extends BaseView<ProfileController> {
                                     child: SvgPicture.asset(
                                       "assets/images/fav.svg",
                                       fit: BoxFit.cover,
+                                      width: 165.w,
+                                      height: 157.w,
                                     ),
                                   ),
                                 ),
                               ),
                               SizedBox(
-                                width: 27.r,
+                                width: 20.r,
                               ),
                               Expanded(
                                 child: GestureDetector(
@@ -226,6 +228,8 @@ class ProfileScreen extends BaseView<ProfileController> {
                                     child: SvgPicture.asset(
                                       "assets/images/up.svg",
                                       fit: BoxFit.cover,
+                                      width: 165.w,
+                                      height: 157.w,
                                     ),
                                   ),
                                 ),
@@ -233,7 +237,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                             ],
                           ),
                           SizedBox(
-                            height: 25.r,
+                            height: 20.r,
                           ),
                           Row(
                             children: [
@@ -246,13 +250,15 @@ class ProfileScreen extends BaseView<ProfileController> {
                                     borderRadius: BorderRadius.circular(20.r),
                                     child: Image.asset(
                                       "assets/images/share.png",
+                                      width: 165.w,
+                                      height: 157.w,
                                       fit: BoxFit.cover,
                                     ),
                                   ),
                                 ),
                               ),
                               SizedBox(
-                                width: 27.r,
+                                width: 20.r,
                               ),
                               Expanded(
                                 child: GestureDetector(
@@ -264,6 +270,8 @@ class ProfileScreen extends BaseView<ProfileController> {
                                     child: SvgPicture.asset(
                                       "assets/images/trash.svg",
                                       fit: BoxFit.cover,
+                                      width: 165.w,
+                                      height: 157.w,
                                     ),
                                   ),
                                 ),
@@ -271,7 +279,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                             ],
                           ),
                           SizedBox(
-                            height: 25.r,
+                            height: 20.r,
                           ),
                           Row(
                             children: [
@@ -285,12 +293,14 @@ class ProfileScreen extends BaseView<ProfileController> {
                                     child: SvgPicture.asset(
                                       "assets/images/forPas.svg",
                                       fit: BoxFit.cover,
+                                      width: 165.w,
+                                      height: 157.w,
                                     ),
                                   ),
                                 ),
                               ),
                               SizedBox(
-                                width: 27.r,
+                                width: 20.r,
                               ),
                               Expanded(
                                 child: GestureDetector(
@@ -302,6 +312,8 @@ class ProfileScreen extends BaseView<ProfileController> {
                                     child: SvgPicture.asset(
                                       "assets/images/logout.svg",
                                       fit: BoxFit.cover,
+                                      width: 165.w,
+                                      height: 157.w,
                                     ),
                                   ),
                                 ),
