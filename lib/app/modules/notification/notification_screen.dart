@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
@@ -59,7 +60,7 @@ class NotificationScreen extends BaseView<NotificationController> {
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           SvgPicture.asset(
-                                            "assets/images/unread.svg",
+                                            "${AppValues.imagePath}unread.svg",
                                             height: 14.w,
                                             width: 18.w,
                                             color: controller.isUnreadSelected ? AppColors.newColor1 : AppColors.newColor44,
@@ -125,7 +126,7 @@ class NotificationScreen extends BaseView<NotificationController> {
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           SvgPicture.asset(
-                                            "assets/images/read.svg",
+                                            "${AppValues.imagePath}read.svg",
                                             height: 14.w,
                                             width: 18.w,
                                             fit: BoxFit.cover,
@@ -204,7 +205,7 @@ class NotificationScreen extends BaseView<NotificationController> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 SvgPicture.asset(
-                  "assets/images/clock.svg",
+                  "${AppValues.imagePath}clock.svg",
                   height: 12.w,
                   width: 12.w,
                   fit: BoxFit.cover,

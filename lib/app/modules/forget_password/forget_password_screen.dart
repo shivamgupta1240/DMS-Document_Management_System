@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_submit_button.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
@@ -20,8 +21,9 @@ class ForgetPasswordScreen extends BaseView<ForgetPasswordController> {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 34.r),
             child: SingleChildScrollView(
+              physics: const ClampingScrollPhysics(),
               child: SizedBox(
-                height: Get.height * 0.9,
+                height: Get.height * 0.87,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,7 +61,7 @@ class ForgetPasswordScreen extends BaseView<ForgetPasswordController> {
                       keyboardType: TextInputType.emailAddress,
                       hintText: "Email ID",
                       prefixIcon: SvgPicture.asset(
-                        "assets/images/email.svg",
+                        "${AppValues.imagePath}email.svg",
                         height: 24.r,
                         width: 27.r,
                         fit: BoxFit.cover,
@@ -124,7 +126,7 @@ class ForgetPasswordScreen extends BaseView<ForgetPasswordController> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             SvgPicture.asset(
-                              "assets/images/left.svg",
+                              "${AppValues.imagePath}left.svg",
                               fit: BoxFit.cover,
                             ),
                             SizedBox(

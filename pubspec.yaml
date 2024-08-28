@@ -26,7 +26,6 @@ dependencies:
   otp_pin_field: ^1.2.9+1
   dotted_border: ^2.1.0
   flutter_launcher_icons: ^0.13.1
-  image_picker: ^1.1.2
   permission_handler: ^11.3.1
   device_info_plus: ^10.1.2
   file_picker: ^8.1.1

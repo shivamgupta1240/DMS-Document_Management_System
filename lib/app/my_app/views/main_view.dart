@@ -1,11 +1,10 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/widget/custom_nav_bar.dart';
 import 'package:document_management_system/app/modules/main/controller/main_controller.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -33,12 +32,12 @@ class MainView extends BaseView<MainController> {
                 alignment: Alignment.center,
                 children: [
                   SvgPicture.asset(
-                    "assets/images/cir.svg",
+                    "${AppValues.imagePath}cir.svg",
                     height: 82.r,
                     width: 82.r,
                   ),
                   SvgPicture.asset(
-                    "assets/images/add.svg",
+                    "${AppValues.imagePath}add.svg",
                     height: 29.02.r,
                     width: 29.02.r,
                   ),
@@ -98,7 +97,7 @@ class MainView extends BaseView<MainController> {
                     height: 15.r,
                   ),
                   SvgPicture.asset(
-                    "assets/images/line.svg",
+                    "${AppValues.imagePath}line.svg",
                     height: 5.r,
                     width: 78.r,
                     fit: BoxFit.cover,
@@ -117,7 +116,7 @@ class MainView extends BaseView<MainController> {
                               Get.toNamed(RouterName.upload, arguments: ['Image']);
                             },
                             child: SvgPicture.asset(
-                              "assets/images/imgf.svg",
+                              "${AppValues.imagePath}imgf.svg",
                               height: 56.r,
                               fit: BoxFit.cover,
                             ),
@@ -136,7 +135,7 @@ class MainView extends BaseView<MainController> {
                               Get.toNamed(RouterName.upload, arguments: ['Word']);
                             },
                             child: SvgPicture.asset(
-                              "assets/images/wordf.svg",
+                              "${AppValues.imagePath}wordf.svg",
                               height: 56.r,
                               fit: BoxFit.cover,
                             ),
@@ -159,7 +158,7 @@ class MainView extends BaseView<MainController> {
                               Get.toNamed(RouterName.upload, arguments: ['Excel']);
                             },
                             child: SvgPicture.asset(
-                              "assets/images/excelf.svg",
+                              "${AppValues.imagePath}excelf.svg",
                               height: 56.r,
                               fit: BoxFit.cover,
                             ),
@@ -178,7 +177,7 @@ class MainView extends BaseView<MainController> {
                               Get.toNamed(RouterName.upload, arguments: ['Pdf']);
                             },
                             child: SvgPicture.asset(
-                              "assets/images/pdff.svg",
+                              "${AppValues.imagePath}pdff.svg",
                               height: 56.r,
                               fit: BoxFit.cover,
                             ),
@@ -201,7 +200,7 @@ class MainView extends BaseView<MainController> {
                               Get.toNamed(RouterName.upload, arguments: ['Video']);
                             },
                             child: SvgPicture.asset(
-                              "assets/images/vidf.svg",
+                              "${AppValues.imagePath}vidf.svg",
                               height: 56.r,
                               fit: BoxFit.cover,
                             ),
@@ -220,7 +219,7 @@ class MainView extends BaseView<MainController> {
                               Get.toNamed(RouterName.upload, arguments: ['Audio']);
                             },
                             child: SvgPicture.asset(
-                              "assets/images/audf.svg",
+                              "${AppValues.imagePath}audf.svg",
                               height: 56.r,
                               fit: BoxFit.cover,
                             ),

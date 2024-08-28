@@ -1,6 +1,6 @@
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
-import 'package:document_management_system/app/modules/main/controller/bottom_nav_controller.dart';
 import 'package:document_management_system/app/modules/main/controller/main_controller.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
 import 'package:flutter/material.dart';
@@ -85,11 +85,11 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                     SizedBox(
                       height: 13.r,
                     ),
-                    Container(
-                      height: 0.5.r,
-                      decoration: const BoxDecoration(
-                        gradient: AppColors.radialGradient,
-                      ),
+                    SvgPicture.asset(
+                      "${AppValues.imagePath}newline.svg",
+                      height: 1.r,
+                      width: Get.width,
+                      fit: BoxFit.cover,
                     ),
                     SizedBox(
                       height: 13.r,
@@ -114,7 +114,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                     ),
                     drawerTextWidget(
                       prefixIcon: SvgPicture.asset(
-                        "assets/images/home.svg",
+                        "${AppValues.imagePath}home.svg",
                         height: 13.w,
                         width: 15.w,
                         fit: BoxFit.cover,
@@ -131,7 +131,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                     ),
                     drawerTextWidget(
                       prefixIcon: SvgPicture.asset(
-                        "assets/images/pro.svg",
+                        "${AppValues.imagePath}pro.svg",
                         height: 13.w,
                         width: 15.84.w,
                         fit: BoxFit.cover,
@@ -148,7 +148,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                     ),
                     drawerTextWidget(
                       prefixIcon: SvgPicture.asset(
-                        "assets/images/noti.svg",
+                        "${AppValues.imagePath}noti.svg",
                         height: 15.w,
                         width: 15.w,
                         fit: BoxFit.cover,
@@ -182,7 +182,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                     ),
                     drawerTextWidget(
                       prefixIcon: SvgPicture.asset(
-                        "assets/images/file.svg",
+                        "${AppValues.imagePath}file.svg",
                         height: 15.w,
                         width: 15.w,
                         fit: BoxFit.cover,
@@ -199,7 +199,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                     ),
                     drawerTextWidget(
                       prefixIcon: SvgPicture.asset(
-                        "assets/images/folder.svg",
+                        "${AppValues.imagePath}folder.svg",
                         height: 14.w,
                         width: 14.84.w,
                         fit: BoxFit.cover,
@@ -216,7 +216,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                     ),
                     drawerTextWidget(
                       prefixIcon: SvgPicture.asset(
-                        "assets/images/privacy.svg",
+                        "${AppValues.imagePath}privacy.svg",
                         height: 15.w,
                         width: 15.w,
                         fit: BoxFit.cover,
@@ -228,11 +228,11 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                         Get.toNamed(RouterName.privacyPolicy);
                       },
                     ),
-                    Container(
-                      height: 0.5.r,
-                      decoration: const BoxDecoration(
-                        gradient: AppColors.radialGradient,
-                      ),
+                    SvgPicture.asset(
+                      "${AppValues.imagePath}newline.svg",
+                      height: 1.r,
+                      width: Get.width,
+                      fit: BoxFit.cover,
                     ),
                     SizedBox(
                       height: 25.r,
@@ -271,7 +271,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                   Get.back();
                 },
                 child: SvgPicture.asset(
-                  "assets/images/pops.svg",
+                  "${AppValues.imagePath}pops.svg",
                   height: 18.26.w,
                   width: 18.26.w,
                   fit: BoxFit.cover,

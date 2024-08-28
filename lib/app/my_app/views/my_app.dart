@@ -1,13 +1,14 @@
 import 'package:document_management_system/app/bindings/initial_binding.dart';
+import 'package:document_management_system/app/core/values/app_themes.dart';
+import 'package:document_management_system/app/modules/theme/theme_controller.dart';
+import 'package:document_management_system/app/my_app/bindings/my_app_bindings.dart';
 import 'package:document_management_system/app/routes/app_pages.dart';
+import 'package:document_management_system/flavors/build_config.dart';
+import 'package:document_management_system/flavors/env_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '/flavors/build_config.dart';
-import '/flavors/env_config.dart';
-import '../../core/values/app_themes.dart';
-import '../../modules/theme/theme_controller.dart';
-import '../bindings/my_app_bindings.dart';
+
 
 class MyApp extends StatefulWidget {
   const MyApp({Key? key}) : super(key: key);

@@ -1,9 +1,8 @@
+import 'package:document_management_system/app/my_app/views/my_app.dart';
+import 'package:document_management_system/flavors/build_config.dart';
+import 'package:document_management_system/flavors/env_config.dart';
+import 'package:document_management_system/flavors/environment.dart';
 import 'package:flutter/material.dart';
-
-import '/flavors/build_config.dart';
-import '/flavors/env_config.dart';
-import '/flavors/environment.dart';
-import 'app/my_app/views/my_app.dart';
 
 void main() {
   EnvConfig prodConfig = EnvConfig(

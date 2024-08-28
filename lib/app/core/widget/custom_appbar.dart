@@ -1,4 +1,5 @@
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
 import 'package:flutter/cupertino.dart';
@@ -40,7 +41,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
                   Get.back();
                 },
                 child: SvgPicture.asset(
-                  "assets/images/back.svg",
+                  "${AppValues.imagePath}back.svg",
                   height: 49.78.r,
                   width: 49.78.r,
                   fit: BoxFit.cover,
@@ -61,7 +62,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
                       Get.toNamed(RouterName.notification);
                     },
                     child: SvgPicture.asset(
-                      "assets/images/notification.svg",
+                      "${AppValues.imagePath}notification.svg",
                       height: 49.78.r,
                       width: 49.78.r,
                       fit: BoxFit.cover,

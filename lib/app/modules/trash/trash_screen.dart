@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/file_list_widget.dart';
@@ -54,7 +55,7 @@ class TrashScreen extends BaseView<TrashController> {
                                     width: 15.r,
                                   ),
                                   SvgPicture.asset(
-                                    "assets/images/arrow.svg",
+                                    "${AppValues.imagePath}arrow.svg",
                                     height: 18.r,
                                     width: 18.r,
                                     fit: BoxFit.cover,
@@ -69,7 +70,7 @@ class TrashScreen extends BaseView<TrashController> {
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
                                     SvgPicture.asset(
-                                      "assets/images/dust.svg",
+                                      "${AppValues.imagePath}dust.svg",
                                       height: 18.r,
                                       width: 14.82.r,
                                       fit: BoxFit.cover,

@@ -26,10 +26,6 @@ class EditProfileController extends BaseController {
   FocusNode emailFocusNode = FocusNode();
   FocusNode passwordFocusNode = FocusNode();
   FocusNode mobileFocusNode = FocusNode();
-  bool isEmail(String email) {
-    final bool emailValid = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+").hasMatch(email);
-    return emailValid;
-  }
 
   Future<void> editProfileApi() async {
     isLoading.value = true;

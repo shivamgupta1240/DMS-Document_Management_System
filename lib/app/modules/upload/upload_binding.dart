@@ -26,9 +26,6 @@ class UploadController extends BaseController {
   FocusNode fileNameFocusNode = FocusNode();
   FocusNode projectNameFocusNode = FocusNode();
   FocusNode searchTagsFocusNode = FocusNode();
-  // bool isFileNameSelected = false;
-  // bool isProjectNameSelected = false;
-  // bool isSearchTagsSelected = false;
   List<String> allTags = ["Tag 1", "Tag 2", "Tag 3", "Tag 4", "Tag 5", "Tag 6", "Tag 7", "Tag 8", "Tag 9", "Tag 10"]; // Fetch this from API
   List<String> suggestions = [];
   List<String> selectedTags = [];
@@ -255,13 +252,13 @@ class UploadController extends BaseController {
 
   @override
   void dispose() {
+    super.dispose();
     fileNameController.dispose();
     fileNameFocusNode.dispose();
     projectNameController.dispose();
     projectNameFocusNode.dispose();
     searchTagsController.dispose();
     searchTagsFocusNode.dispose();
-    super.dispose();
   }
 
 // void _setFileListFromFile(XFile? value) {

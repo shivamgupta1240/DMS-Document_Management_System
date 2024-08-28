@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:document_management_system/app/core/base/base_controller.dart';
 import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/data/local/secure_storage/secure_storage.dart';
@@ -31,11 +30,6 @@ class RegisterController extends BaseController {
   @override
   void onInit() {
     super.onInit();
-  }
-
-  bool isEmail(String email) {
-    final bool emailValid = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+").hasMatch(email);
-    return emailValid;
   }
 
   Future<void> registerApi() async {
@@ -91,10 +85,10 @@ class RegisterController extends BaseController {
 
   @override
   void dispose() {
+    super.dispose();
     emailController.dispose();
     phoneController.dispose();
     passwordController.dispose();
     confirmPasswordController.dispose();
-    super.dispose();
   }
 }

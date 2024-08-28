@@ -17,8 +17,9 @@ class VerifyOtpScreen extends BaseView<VerifyOtpController> {
       body: Stack(
         children: [
           SingleChildScrollView(
+            physics: const ClampingScrollPhysics(),
             child: SizedBox(
-              height: Get.height * 0.9,
+              height: Get.height * 0.87,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,

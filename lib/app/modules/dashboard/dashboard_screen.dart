@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/drawer_widget.dart';
 import 'package:document_management_system/app/core/widget/file_list_widget.dart';
@@ -41,7 +42,7 @@ class DashboardScreen extends BaseView<DashboardController> {
                           color: Colors.transparent,
                           padding: EdgeInsets.all(15.r),
                           child: SvgPicture.asset(
-                            "assets/images/more.svg",
+                            "${AppValues.imagePath}more.svg",
                             height: 18.r,
                             width: 4.r,
                             fit: BoxFit.cover,
@@ -72,7 +73,7 @@ class DashboardScreen extends BaseView<DashboardController> {
                               color: Colors.transparent,
                               padding: EdgeInsets.all(5.r),
                               child: SvgPicture.asset(
-                                "assets/images/noti.svg",
+                                "${AppValues.imagePath}noti.svg",
                                 height: 24.r,
                                 width: 24.r,
                                 fit: BoxFit.cover,
@@ -152,7 +153,7 @@ class DashboardScreen extends BaseView<DashboardController> {
                                 ),
                               ),
                               SvgPicture.asset(
-                                "assets/images/search.svg",
+                                "${AppValues.imagePath}search.svg",
                                 height: 54.r,
                                 width: 42.r,
                                 fit: BoxFit.cover,
@@ -251,6 +252,7 @@ class DashboardScreen extends BaseView<DashboardController> {
                               ),
                               GestureDetector(
                                 onTap: () {
+                                  controller.mainController.selectedPage = "Folders";
                                   controller.bottomNavController.changeIndex(1);
                                   controller.update();
                                 },
@@ -309,6 +311,7 @@ class DashboardScreen extends BaseView<DashboardController> {
                               ),
                               GestureDetector(
                                 onTap: () {
+                                  controller.mainController.selectedPage = "Files";
                                   controller.bottomNavController.changeIndex(2);
                                   controller.update();
                                 },

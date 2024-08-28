@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_submit_button.dart';
@@ -63,7 +64,7 @@ class ChangePasswordScreen extends BaseView<ChangePasswordController> {
                                     child: Padding(
                                       padding: EdgeInsets.symmetric(horizontal: 13.r),
                                       child: SvgPicture.asset(
-                                        "assets/images/cross.svg",
+                                        "${AppValues.imagePath}cross.svg",
                                         width: 18.w,
                                         height: 18.w,
                                         fit: BoxFit.cover,
@@ -113,7 +114,7 @@ class ChangePasswordScreen extends BaseView<ChangePasswordController> {
                                     child: Padding(
                                       padding: EdgeInsets.symmetric(horizontal: 13.r),
                                       child: SvgPicture.asset(
-                                        "assets/images/cross.svg",
+                                        "${AppValues.imagePath}cross.svg",
                                         width: 18.w,
                                         height: 18.w,
                                         fit: BoxFit.cover,
@@ -163,7 +164,7 @@ class ChangePasswordScreen extends BaseView<ChangePasswordController> {
                                     child: Padding(
                                       padding: EdgeInsets.symmetric(horizontal: 13.r),
                                       child: SvgPicture.asset(
-                                        "assets/images/cross.svg",
+                                        "${AppValues.imagePath}cross.svg",
                                         width: 18.w,
                                         height: 18.w,
                                         fit: BoxFit.cover,

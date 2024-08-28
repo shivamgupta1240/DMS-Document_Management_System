@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
@@ -205,7 +206,7 @@ class ProjectDetailScreen extends BaseView<ProjectDetailController> {
                                         crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
                                           SvgPicture.asset(
-                                            "assets/images/addAcc.svg",
+                                            "${AppValues.imagePath}addAcc.svg",
                                             fit: BoxFit.cover,
                                             height: 42.r,
                                             width: 42.r,
@@ -367,10 +368,10 @@ class ProjectDetailScreen extends BaseView<ProjectDetailController> {
                                             children: [
                                               SvgPicture.asset(
                                                 index == 0
-                                                    ? "assets/images/xdoc.svg"
+                                                    ? "${AppValues.imagePath}xdoc.svg"
                                                     : index == 1
-                                                        ? "assets/images/jdoc.svg"
-                                                        : "assets/images/csdoc.svg",
+                                                        ? "${AppValues.imagePath}jdoc.svg"
+                                                        : "${AppValues.imagePath}csdoc.svg",
                                                 fit: BoxFit.cover,
                                                 height: 42.r,
                                                 width: 32.r,
@@ -405,7 +406,7 @@ class ProjectDetailScreen extends BaseView<ProjectDetailController> {
                                                       mainAxisAlignment: MainAxisAlignment.start,
                                                       children: [
                                                         SvgPicture.asset(
-                                                          "assets/images/clock.svg",
+                                                          "${AppValues.imagePath}clock.svg",
                                                           height: 7.w,
                                                           width: 7.w,
                                                           fit: BoxFit.cover,
@@ -431,7 +432,7 @@ class ProjectDetailScreen extends BaseView<ProjectDetailController> {
                                                   color: Colors.transparent,
                                                   padding: EdgeInsets.all(15.r),
                                                   child: SvgPicture.asset(
-                                                    "assets/images/more.svg",
+                                                    "${AppValues.imagePath}more.svg",
                                                     height: 18.r,
                                                     width: 4.r,
                                                     fit: BoxFit.cover,
@@ -443,7 +444,7 @@ class ProjectDetailScreen extends BaseView<ProjectDetailController> {
                                         ),
                                       ),
                                       SvgPicture.asset(
-                                        "assets/images/newline.svg",
+                                        "${AppValues.imagePath}newline.svg",
                                         height: 2.r,
                                         width: Get.width,
                                         fit: BoxFit.cover,

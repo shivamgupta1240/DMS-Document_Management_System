@@ -1,11 +1,8 @@
-import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/data/local/secure_storage/secure_storage.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class AuthorizationInterceptor extends QueuedInterceptorsWrapper {
   @override
@@ -34,7 +31,6 @@ class AuthorizationInterceptor extends QueuedInterceptorsWrapper {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
-
     if (err.response?.statusCode == 401) {
       await SecureStorage.deleteAll();
       Get.offAllNamed(RouterName.login);

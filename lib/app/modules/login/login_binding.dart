@@ -24,10 +24,6 @@ class LoginController extends BaseController {
   TextEditingController passwordController = TextEditingController();
   bool isPasswordVisible = true;
   bool rememberMe = false;
-  bool isEmail(String email) {
-    final bool emailValid = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+").hasMatch(email);
-    return emailValid;
-  }
 
   Future<void> loginApi() async {
     isLoading.value = true;
@@ -74,8 +70,8 @@ class LoginController extends BaseController {
 
   @override
   void dispose() {
+    super.dispose();
     emailController.dispose();
     passwordController.dispose();
-    super.dispose();
   }
 }

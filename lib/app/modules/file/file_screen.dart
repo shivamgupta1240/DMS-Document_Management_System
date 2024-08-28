@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_search_widget.dart';
@@ -45,7 +46,7 @@ class FileScreen extends BaseView<FileController> {
                             color: Colors.transparent,
                             padding: EdgeInsets.all(15.r),
                             child: SvgPicture.asset(
-                              "assets/images/more.svg",
+                              "${AppValues.imagePath}more.svg",
                               height: 18.r,
                               width: 4.r,
                               fit: BoxFit.cover,
@@ -88,7 +89,7 @@ class FileScreen extends BaseView<FileController> {
                                   width: 15.r,
                                 ),
                                 SvgPicture.asset(
-                                  "assets/images/arrow.svg",
+                                  "${AppValues.imagePath}arrow.svg",
                                   height: 18.r,
                                   width: 18.r,
                                   fit: BoxFit.cover,

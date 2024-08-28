@@ -1,5 +1,3 @@
-import 'package:get/get.dart';
-
 abstract class AppValues {
   static const double padding = 16;
   static const double padding_zero = 0;
@@ -101,39 +99,12 @@ abstract class AppValues {
 
   static String DEFAULT_ERROR_MESSAGE = 'Something went wrong';
   static const String IS_LOGGED_IN = 'IS_LOGGED_IN';
-  // static const String IS_STUDENT_LOGIN = 'IS_STUDENT_LOGIN';
-  static const String IS_TRIP_STARTED = 'IS_TRIP_STARTED';
   static const String REFRESH_TOKEN = 'JWT_SESSION_TOKEN';
   static const String API_TOKEN = 'TOKEN_STRING_KEY';
-  static const String LAST_LOCATION_UPDATE = 'LAST_LOCATION_UPDATE';
   static const String DEVICE_ID = 'DEVICE_ID';
   static const String USER_DATA = 'USER_DATA';
   static const String USER_ID = 'USER_ID';
   static const String FIREBASE_TOKEN = 'FIREBASE_TOKEN';
-  static const String IS_INTRO_DISPLAYED = 'IS_INTRO_DISPLAYED';
-
-  static const String NOTIFICATION_TYPE_LIKE_POST = 'like_post';
-  static const String NOTIFICATION_TYPE_LIKE_COMMENT = 'like_comment';
-  static const String NOTIFICATION_TYPE_POST_COMMENT = 'post_comment';
-  static const String NOTIFICATION_TYPE_START_FOLLOW = 'start_follow';
-  static const String NOTIFICATION_TYPE_NEW_STORY = 'new_story';
-  static const String NOTIFICATION_TYPE_NEW_TIPS = 'new_tips';
-  static const String NOTIFICATION_TYPE_RECEIVED_COIN = 'recieved_coins';
-  static const String NOTIFICATION_TYPE_UPDATE_WALLET = 'update_wallet';
-  static const String NOTIFICATION_TYPE_WALLET_UPDATED = 'wallet_updated';
-  static const String NOTIFICATION_TYPE_TRANSFER_COIN = 'transfer_coins';
-  static const String NOTIFICATION_TYPE_CHATS = 'chat';
-  static const String NOTIFICATION_TYPE_NEW_SUBS = 'new_subscription';
-  static const String NOTIFICATION_TYPE_DOC_REJECTED = 'document_rejected';
-  static const String NOTIFICATION_TYPE_DOC_APPROVED = 'document_approved';
-  static const String NOTIFICATION_TYPE_VERIFICATION_UPDATES = 'VERIFICATION_UPDATES';
-  static const String NOTIFICATION_TYPE_NEW_SUBSCRIBER = 'NEW_SUBSCRIBER';
-  static const String NOTIFICATION_TYPE_PAYOUT_UPDATES = 'PAYOUT_UPDATES';
-  static const String NOTIFICATION_TYPE_TAG_IN_POST = 'TAG_IN_POST';
-  static const String NOTIFICATION_TYPE_LIVE_STREAM = 'live_stream';
-  static const String NOTIFICATION_TYPE_NEW_LIVESTREAM = 'new_livestream';
-  static const String NOTIFICATION_TYPE_POLL_VOTE = 'poll_vote';
-  static const String CHAT_TOKEN_STRING_KEY = 'CHAT_TOKEN_STRING_KEY';
   static const String APP_LANGUAGE_KEY = 'APP_LANGUAGE_KEY';
-  static const String TRACKING_ACTIVE = 'TRACKING_ACTIVE';
+  static const String imagePath = "assets/images/";
 }

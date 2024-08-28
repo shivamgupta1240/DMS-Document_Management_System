@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/custom_textfield.dart';
@@ -52,7 +53,7 @@ class UploadScreen extends BaseView<UploadController> {
                               child: Row(
                                 children: [
                                   SvgPicture.asset(
-                                    "assets/images/cloud.svg",
+                                    "${AppValues.imagePath}cloud.svg",
                                     width: 45.r,
                                     height: 45.r,
                                     fit: BoxFit.cover,
@@ -107,7 +108,7 @@ class UploadScreen extends BaseView<UploadController> {
                                 child: Column(
                                   children: [
                                     SvgPicture.asset(
-                                      "assets/images/cloud.svg",
+                                      "${AppValues.imagePath}cloud.svg",
                                       width: 45.r,
                                       height: 45.r,
                                       fit: BoxFit.cover,
@@ -158,7 +159,7 @@ class UploadScreen extends BaseView<UploadController> {
                                     child: Padding(
                                       padding: EdgeInsets.symmetric(horizontal: 13.r),
                                       child: SvgPicture.asset(
-                                        "assets/images/cross.svg",
+                                        "${AppValues.imagePath}cross.svg",
                                         width: 18.w,
                                         height: 18.w,
                                         fit: BoxFit.cover,
@@ -208,7 +209,7 @@ class UploadScreen extends BaseView<UploadController> {
                                     child: Padding(
                                       padding: EdgeInsets.symmetric(horizontal: 13.r),
                                       child: SvgPicture.asset(
-                                        "assets/images/cross.svg",
+                                        "${AppValues.imagePath}cross.svg",
                                         width: 18.w,
                                         height: 18.w,
                                         fit: BoxFit.cover,
@@ -264,7 +265,7 @@ class UploadScreen extends BaseView<UploadController> {
                                     child: Padding(
                                       padding: EdgeInsets.symmetric(horizontal: 13.r),
                                       child: SvgPicture.asset(
-                                        "assets/images/cross.svg",
+                                        "${AppValues.imagePath}cross.svg",
                                         width: 18.w,
                                         height: 18.w,
                                         fit: BoxFit.cover,
@@ -428,7 +429,7 @@ class UploadScreen extends BaseView<UploadController> {
                   width: 15.r,
                 ),
                 SvgPicture.asset(
-                  "assets/images/cross.svg",
+                  "${AppValues.imagePath}cross.svg",
                   width: 12.w,
                   height: 12.w,
                   fit: BoxFit.cover,

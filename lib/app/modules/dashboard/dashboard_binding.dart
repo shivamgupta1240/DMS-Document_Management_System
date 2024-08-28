@@ -15,6 +15,7 @@ class DashboardBinding extends Bindings {
 }
 
 class DashboardController extends BaseController {
+  final MainController mainController = Get.find();
   final Repository repository = Get.find(tag: (Repository).toString());
   var isLoading = false.obs;
   final BottomNavController bottomNavController = Get.find();

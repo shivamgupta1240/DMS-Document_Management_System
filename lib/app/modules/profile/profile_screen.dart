@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_appbar.dart';
 import 'package:document_management_system/app/core/widget/drawer_widget.dart';
@@ -40,7 +41,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                           color: Colors.transparent,
                           padding: EdgeInsets.all(15.r),
                           child: SvgPicture.asset(
-                            "assets/images/more.svg",
+                            "${AppValues.imagePath}more.svg",
                             height: 18.r,
                             width: 4.r,
                             fit: BoxFit.cover,
@@ -90,7 +91,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                                               Get.toNamed(RouterName.editProfile);
                                             },
                                             child: SvgPicture.asset(
-                                              "assets/images/cam.svg",
+                                              "${AppValues.imagePath}cam.svg",
                                               height: 24.r,
                                               width: 24.r,
                                               fit: BoxFit.cover,
@@ -121,7 +122,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                                             mainAxisAlignment: MainAxisAlignment.start,
                                             children: [
                                               SvgPicture.asset(
-                                                "assets/images/contact.svg",
+                                                "${AppValues.imagePath}contact.svg",
                                                 height: 18.r,
                                                 width: 18.r,
                                                 fit: BoxFit.cover,
@@ -145,7 +146,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                                             mainAxisAlignment: MainAxisAlignment.start,
                                             children: [
                                               SvgPicture.asset(
-                                                "assets/images/mail.svg",
+                                                "${AppValues.imagePath}mail.svg",
                                                 height: 18.r,
                                                 width: 18.r,
                                                 fit: BoxFit.cover,
@@ -175,7 +176,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                                     Get.toNamed(RouterName.editProfile);
                                   },
                                   child: SvgPicture.asset(
-                                    "assets/images/edit.svg",
+                                    "${AppValues.imagePath}edit.svg",
                                     height: 33.r,
                                     width: 33.r,
                                     fit: BoxFit.cover,
@@ -207,7 +208,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(20.r),
                                     child: SvgPicture.asset(
-                                      "assets/images/fav.svg",
+                                      "${AppValues.imagePath}fav.svg",
                                       fit: BoxFit.cover,
                                       width: 165.w,
                                       height: 157.w,
@@ -226,7 +227,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(20.r),
                                     child: SvgPicture.asset(
-                                      "assets/images/up.svg",
+                                      "${AppValues.imagePath}up.svg",
                                       fit: BoxFit.cover,
                                       width: 165.w,
                                       height: 157.w,
@@ -249,7 +250,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(20.r),
                                     child: Image.asset(
-                                      "assets/images/share.png",
+                                      "${AppValues.imagePath}share.png",
                                       width: 165.w,
                                       height: 157.w,
                                       fit: BoxFit.cover,
@@ -268,7 +269,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(20.r),
                                     child: SvgPicture.asset(
-                                      "assets/images/trash.svg",
+                                      "${AppValues.imagePath}trash.svg",
                                       fit: BoxFit.cover,
                                       width: 165.w,
                                       height: 157.w,
@@ -291,7 +292,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(20.r),
                                     child: SvgPicture.asset(
-                                      "assets/images/forPas.svg",
+                                      "${AppValues.imagePath}forPas.svg",
                                       fit: BoxFit.cover,
                                       width: 165.w,
                                       height: 157.w,
@@ -310,7 +311,7 @@ class ProfileScreen extends BaseView<ProfileController> {
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(20.r),
                                     child: SvgPicture.asset(
-                                      "assets/images/logout.svg",
+                                      "${AppValues.imagePath}logout.svg",
                                       fit: BoxFit.cover,
                                       width: 165.w,
                                       height: 157.w,

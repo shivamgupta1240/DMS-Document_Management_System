@@ -1,4 +1,5 @@
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/modules/main/controller/bottom_nav_controller.dart';
 import 'package:document_management_system/app/modules/main/controller/main_controller.dart';
 import 'package:flutter/material.dart';
@@ -50,7 +51,7 @@ class CustomBottomNavBar extends StatelessWidget {
                       color: Colors.transparent,
                       child: Center(
                         child: SvgPicture.asset(
-                          "assets/images/home.svg",
+                          "${AppValues.imagePath}home.svg",
                           height: 21.02.w,
                           width: 20.15.w,
                           fit: BoxFit.cover,
@@ -71,7 +72,7 @@ class CustomBottomNavBar extends StatelessWidget {
                       color: Colors.transparent,
                       child: Center(
                         child: SvgPicture.asset(
-                          "assets/images/folder.svg",
+                          "${AppValues.imagePath}folder.svg",
                           height: 21.50.w,
                           width: 22.79.w,
                           fit: BoxFit.cover,
@@ -101,7 +102,7 @@ class CustomBottomNavBar extends StatelessWidget {
                       color: Colors.transparent,
                       child: Center(
                         child: SvgPicture.asset(
-                          "assets/images/file.svg",
+                          "${AppValues.imagePath}file.svg",
                           height: 22.93.w,
                           width: 22.93.w,
                           fit: BoxFit.cover,
@@ -122,7 +123,7 @@ class CustomBottomNavBar extends StatelessWidget {
                       color: Colors.transparent,
                       child: Center(
                         child: SvgPicture.asset(
-                          "assets/images/pro.svg",
+                          "${AppValues.imagePath}pro.svg",
                           height: 22.w,
                           width: 26.81.w,
                           fit: BoxFit.cover,

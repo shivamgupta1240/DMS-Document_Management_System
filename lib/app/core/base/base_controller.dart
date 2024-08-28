@@ -72,6 +72,11 @@ abstract class BaseController extends GetxController {
     return CupertinoIcons.info_circle_fill;
   }
 
+  bool isEmail(String email) {
+    final bool emailValid = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+").hasMatch(email);
+    return emailValid;
+  }
+
   void showSnackBar(String message, String type, {int? duration}) {
     closeSnackBar();
     Get.showSnackbar(
@@ -127,12 +132,12 @@ abstract class BaseController extends GetxController {
 
   // ignore: long-parameter-list
   dynamic callDataService<T>(
-      Future<T> future, {
-        Function(Exception exception)? onError,
-        Function(T response)? onSuccess,
-        Function? onStart,
-        Function? onComplete,
-      }) async {
+    Future<T> future, {
+    Function(Exception exception)? onError,
+    Function(T response)? onSuccess,
+    Function? onStart,
+    Function? onComplete,
+  }) async {
     Exception? _exception;
 
     onStart == null ? showLoading() : onStart();

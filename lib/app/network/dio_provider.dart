@@ -1,9 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:document_management_system/app/network/auth_interceptor.dart';
+import 'package:document_management_system/flavors/build_config.dart';
+import 'package:document_management_system/flavors/environment.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-
-import '../../flavors/environment.dart';
-import '/flavors/build_config.dart';
-import 'auth_interceptor.dart';
 
 class DioProvider {
   static final String baseUrl = BuildConfig.instance.config.baseUrl;

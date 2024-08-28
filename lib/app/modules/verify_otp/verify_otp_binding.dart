@@ -25,7 +25,7 @@ class VerifyOtpController extends BaseController {
   var isLoading = false.obs;
   final otpPinFieldController = GlobalKey<OtpPinFieldState>();
   Timer? _timer;
-  Duration counter = Duration(minutes: 3);
+  Duration counter = const Duration(minutes: 3);
 
   @override
   void onInit() {
@@ -42,7 +42,7 @@ class VerifyOtpController extends BaseController {
           timer.cancel();
           update();
         } else {
-          counter = counter - Duration(seconds: 1);
+          counter = counter - const Duration(seconds: 1);
           update();
         }
       },
@@ -91,8 +91,8 @@ class VerifyOtpController extends BaseController {
 
   @override
   void dispose() {
+    super.dispose();
     _timer?.cancel();
     otpPinFieldController.currentState?.controller.dispose();
-    super.dispose();
   }
 }

@@ -1,4 +1,5 @@
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -45,7 +46,7 @@ class _CustomSearchWidgetState extends State<CustomSearchWidget> {
             child: Row(
               children: [
                 SvgPicture.asset(
-                  "assets/images/sear.svg",
+                  "${AppValues.imagePath}sear.svg",
                   height: 22.8.r,
                   width: 22.8.r,
                   fit: BoxFit.cover,
@@ -92,7 +93,7 @@ class _CustomSearchWidgetState extends State<CustomSearchWidget> {
             ),
             alignment: Alignment.center,
             child: SvgPicture.asset(
-              "assets/images/filter.svg",
+              "${AppValues.imagePath}filter.svg",
               height: 22.r,
               width: 26.r,
               fit: BoxFit.cover,

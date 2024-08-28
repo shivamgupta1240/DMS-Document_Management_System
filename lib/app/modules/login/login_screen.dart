@@ -1,5 +1,6 @@
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_submit_button.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
@@ -22,8 +23,9 @@ class LoginScreen extends BaseView<LoginController> {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 34.r),
             child: SingleChildScrollView(
+              physics: const ClampingScrollPhysics(),
               child: SizedBox(
-                height: Get.height * 0.9,
+                height: Get.height * 0.87,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,7 +62,7 @@ class LoginScreen extends BaseView<LoginController> {
                       keyboardType: TextInputType.emailAddress,
                       hintText: "Email ID",
                       prefixIcon: SvgPicture.asset(
-                        "assets/images/email.svg",
+                        "${AppValues.imagePath}email.svg",
                         height: 24.r,
                         width: 27.r,
                         fit: BoxFit.cover,
@@ -76,7 +78,7 @@ class LoginScreen extends BaseView<LoginController> {
                       obscureText: controller.isPasswordVisible,
                       hintText: "Password",
                       prefixIcon: SvgPicture.asset(
-                        "assets/images/lock.svg",
+                        "${AppValues.imagePath}lock.svg",
                         height: 30.r,
                         width: 23.95.r,
                         fit: BoxFit.cover,
@@ -87,7 +89,7 @@ class LoginScreen extends BaseView<LoginController> {
                           controller.update();
                         },
                         child: SvgPicture.asset(
-                          "assets/images/eyeoff.svg",
+                          "${AppValues.imagePath}eyeoff.svg",
                           height: 24.r,
                           width: 27.r,
                           fit: BoxFit.cover,

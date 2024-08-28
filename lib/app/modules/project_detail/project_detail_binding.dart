@@ -2,10 +2,7 @@ import 'package:document_management_system/app/core/base/base_controller.dart';
 import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/data/repository/repository.dart';
 import 'package:document_management_system/app/network/exceptions/base_exception.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:otp_pin_field/otp_pin_field.dart';
 
 class ProjectDetailBinding extends Bindings {
   @override

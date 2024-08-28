@@ -18,10 +18,6 @@ class ForgetPasswordController extends BaseController {
   final Repository repository = Get.find(tag: (Repository).toString());
   var isLoading = false.obs;
   TextEditingController emailController = TextEditingController();
-  bool isEmail(String email) {
-    final bool emailValid = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+").hasMatch(email);
-    return emailValid;
-  }
 
   Future<void> forgotPasswordApi() async {
     isLoading.value = true;
@@ -60,7 +56,7 @@ class ForgetPasswordController extends BaseController {
 
   @override
   void dispose() {
-    emailController.dispose();
     super.dispose();
+    emailController.dispose();
   }
 }

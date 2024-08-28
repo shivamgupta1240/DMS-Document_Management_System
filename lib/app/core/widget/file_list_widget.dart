@@ -1,4 +1,5 @@
 import 'package:document_management_system/app/core/values/app_colors.dart';
+import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';
 import 'package:document_management_system/app/core/widget/custom_search_widget.dart';
 import 'package:document_management_system/app/routes/router_name.dart';
@@ -60,10 +61,10 @@ class _FileListWidgetState extends State<FileListWidget> {
               children: [
                 SvgPicture.asset(
                   widget.index == 1
-                      ? "assets/images/pdf.svg"
+                      ? "${AppValues.imagePath}pdf.svg"
                       : widget.index == 2
-                          ? "assets/images/docs.svg"
-                          : "assets/images/excel.svg",
+                          ? "${AppValues.imagePath}docs.svg"
+                          : "${AppValues.imagePath}excel.svg",
                   // height: 95.r,
                   // width: 92.r,
                   fit: BoxFit.cover,
@@ -125,7 +126,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           SvgPicture.asset(
-                            "assets/images/clock.svg",
+                            "${AppValues.imagePath}clock.svg",
                             height: 7.r,
                             width: 7.r,
                             fit: BoxFit.cover,
@@ -221,7 +222,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                 color: Colors.transparent,
                 padding: EdgeInsets.all(20.r),
                 child: SvgPicture.asset(
-                  "assets/images/hmore.svg",
+                  "${AppValues.imagePath}hmore.svg",
                   height: 4.r,
                   width: 18.r,
                   fit: BoxFit.cover,
@@ -265,7 +266,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                           Get.toNamed(RouterName.upload);
                         },
                         child: SvgPicture.asset(
-                          "assets/images/new_edit.svg",
+                          "${AppValues.imagePath}new_edit.svg",
                           height: 34.w,
                           fit: BoxFit.cover,
                         ),
@@ -284,7 +285,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                           deleteDialog(context);
                         },
                         child: SvgPicture.asset(
-                          "assets/images/new_del.svg",
+                          "${AppValues.imagePath}new_del.svg",
                           height: 34.w,
                           fit: BoxFit.cover,
                         ),
@@ -308,7 +309,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                           showShareModalView(context);
                         },
                         child: SvgPicture.asset(
-                          "assets/images/new_share.svg",
+                          "${AppValues.imagePath}new_share.svg",
                           height: 34.w,
                           fit: BoxFit.cover,
                         ),
@@ -326,7 +327,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                           Get.back();
                         },
                         child: SvgPicture.asset(
-                          "assets/images/new_move.svg",
+                          "${AppValues.imagePath}new_move.svg",
                           height: 34.w,
                           fit: BoxFit.cover,
                         ),
@@ -349,7 +350,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                           // Get.toNamed(RouterName.myFavorite);
                         },
                         child: SvgPicture.asset(
-                          "assets/images/new_fav.svg",
+                          "${AppValues.imagePath}new_fav.svg",
                           height: 34.w,
                           fit: BoxFit.cover,
                         ),
@@ -389,7 +390,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                     height: 15.r,
                   ),
                   SvgPicture.asset(
-                    "assets/images/line.svg",
+                    "${AppValues.imagePath}line.svg",
                     height: 5.r,
                     width: 78.r,
                     fit: BoxFit.cover,
@@ -408,7 +409,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                               Get.toNamed(RouterName.upload);
                             },
                             child: SvgPicture.asset(
-                              "assets/images/new_edit.svg",
+                              "${AppValues.imagePath}new_edit.svg",
                               height: 56.r,
                               fit: BoxFit.cover,
                             ),
@@ -427,7 +428,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                               deleteDialog(context);
                             },
                             child: SvgPicture.asset(
-                              "assets/images/new_del.svg",
+                              "${AppValues.imagePath}new_del.svg",
                               height: 56.r,
                               fit: BoxFit.cover,
                             ),
@@ -446,7 +447,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                               showShareModalView(context);
                             },
                             child: SvgPicture.asset(
-                              "assets/images/new_share.svg",
+                              "${AppValues.imagePath}new_share.svg",
                               height: 56.r,
                               fit: BoxFit.cover,
                             ),
@@ -469,7 +470,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                               // Get.toNamed(RouterName.upload);
                             },
                             child: SvgPicture.asset(
-                              "assets/images/new_move.svg",
+                              "${AppValues.imagePath}new_move.svg",
                               height: 56.r,
                               fit: BoxFit.cover,
                             ),
@@ -489,7 +490,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                               // Get.toNamed(RouterName.myFavorite);
                             },
                             child: SvgPicture.asset(
-                              "assets/images/new_fav.svg",
+                              "${AppValues.imagePath}new_fav.svg",
                               height: 56.r,
                               fit: BoxFit.cover,
                             ),
@@ -831,7 +832,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                                           ],
                                         ),
                                         SvgPicture.asset(
-                                          "assets/images/newline.svg",
+                                          "${AppValues.imagePath}newline.svg",
                                           height: 2.r,
                                           width: Get.width,
                                           fit: BoxFit.cover,
@@ -924,7 +925,7 @@ class _FileListWidgetState extends State<FileListWidget> {
                                           ],
                                         ),
                                         SvgPicture.asset(
-                                          "assets/images/newline.svg",
+                                          "${AppValues.imagePath}newline.svg",
                                           height: 2.r,
                                           width: Get.width,
                                           fit: BoxFit.cover,
