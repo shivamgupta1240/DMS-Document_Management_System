@@ -8,13 +8,12 @@ import 'package:document_management_system/app/core/widget/drawer_widget.dart';
 import 'package:document_management_system/app/core/widget/file_list_widget.dart';
 import 'package:document_management_system/app/core/widget/loader.dart';
 import 'package:document_management_system/app/modules/file/file_binding.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+// ignore: use_key_in_widget_constructors
 class FileScreen extends BaseView<FileController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
@@ -68,7 +67,7 @@ class FileScreen extends BaseView<FileController> {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 34.r),
-                            child: CustomSearchWidget(),
+                            child: const CustomSearchWidget(),
                           ),
                           SizedBox(
                             height: 30.r,

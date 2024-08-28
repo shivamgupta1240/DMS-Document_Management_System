@@ -16,6 +16,7 @@ class IntroController extends BaseController {
   var isLoading = false.obs;
 
   @override
+  // ignore: unnecessary_overrides
   void onInit() {
     super.onInit();
   }

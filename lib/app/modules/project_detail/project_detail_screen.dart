@@ -11,6 +11,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+// ignore: use_key_in_widget_constructors
 class ProjectDetailScreen extends BaseView<ProjectDetailController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
@@ -330,7 +331,7 @@ class ProjectDetailScreen extends BaseView<ProjectDetailController> {
                                             color: AppColors.newColor78,
                                             radius: Radius.circular(8.r),
                                             borderType: BorderType.RRect,
-                                            dashPattern: [5, 5],
+                                            dashPattern: const [5, 5],
                                             strokeWidth: 1.r,
                                             child: Center(
                                               child: RichText(

@@ -118,7 +118,8 @@ class AuthorizationInterceptor extends QueuedInterceptorsWrapper {
   // }
 
   getApiToken() async {
-    final String token = await SecureStorage.readSecureData(AppValues.API_TOKEN) ?? "";
+    final String token = await SecureStorage.readSecureData(AppValues.API_TOKEN);
+    // ignore: unnecessary_null_comparison
     if (token != null) {
       return "Bearer $token";
     }

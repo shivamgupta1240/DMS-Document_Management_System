@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_typing_uninitialized_variables, avoid_print
+
 import 'package:document_management_system/app/core/base/base_controller.dart';
 import 'package:document_management_system/app/core/utils/permissions.dart';
 import 'package:document_management_system/app/core/values/app_values.dart';
@@ -55,10 +57,10 @@ class UploadController extends BaseController {
       } else {
         showErrorSnackBar(response.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
       }
-    } catch (e, s) {
+    } catch (e) {
       isLoading.value = false;
       if (e is BaseException) {
-        showErrorSnackBar(e.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
+        showErrorSnackBar(e.message);
       } else {
         showErrorSnackBar(AppValues.DEFAULT_ERROR_MESSAGE);
       }
@@ -230,10 +232,10 @@ class UploadController extends BaseController {
       } else {
         showErrorSnackBar(response.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
       }
-    } catch (e, s) {
+    } catch (e) {
       isLoading.value = false;
       if (e is BaseException) {
-        showErrorSnackBar(e.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
+        showErrorSnackBar(e.message);
       } else {
         showErrorSnackBar(AppValues.DEFAULT_ERROR_MESSAGE);
       }

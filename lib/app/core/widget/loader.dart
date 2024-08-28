@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LoaderWidget extends StatelessWidget {
+  // ignore: use_super_parameters
   const LoaderWidget({Key? key}) : super(key: key);
 
   @override

@@ -11,9 +11,11 @@ import 'package:get/get.dart';
 
 
 class MyApp extends StatefulWidget {
+  // ignore: use_super_parameters
   const MyApp({Key? key}) : super(key: key);
 
   @override
+  // ignore: library_private_types_in_public_api
   _MyAppState createState() => _MyAppState();
 }
 

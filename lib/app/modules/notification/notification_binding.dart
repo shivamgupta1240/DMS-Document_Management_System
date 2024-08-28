@@ -19,6 +19,7 @@ class NotificationController extends BaseController {
   bool isUnreadSelected = true;
 
   @override
+  // ignore: unnecessary_overrides
   void onInit() {
     super.onInit();
   }
@@ -36,10 +37,11 @@ class NotificationController extends BaseController {
       } else {
         showErrorSnackBar(response.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
       }
+    // ignore: unused_catch_stack
     } catch (e, s) {
       isLoading.value = false;
       if (e is BaseException) {
-        showErrorSnackBar(e.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
+        showErrorSnackBar(e.message);
       } else {
         showErrorSnackBar(AppValues.DEFAULT_ERROR_MESSAGE);
       }

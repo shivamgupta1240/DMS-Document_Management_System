@@ -27,6 +27,7 @@ class EnvConfig {
           // Colorful log messages
           printEmojis: true,
           // Print an emoji for each log message
+          // ignore: deprecated_member_use
           printTime: false // Should each log print contain a timestamp
           ),
     );

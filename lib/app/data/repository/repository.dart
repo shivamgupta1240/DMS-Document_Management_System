@@ -1,3 +1,5 @@
+// ignore_for_file: depend_on_referenced_packages, prefer_generic_function_type_aliases
+
 import 'dart:io';
 import 'package:path/path.dart' as path;
 import 'package:dio/dio.dart';
@@ -56,8 +58,10 @@ class Repository extends BaseRemoteSource {
   }
 
   Future<dynamic> uploadFileToChat(File file, OnUploadProgressCallback? onUploadProgress, {String? fileName}) async {
+    // ignore: unused_local_variable
     var endpoint = "${DioProvider.baseUrl}api/xyz";
 
+    // ignore: unused_local_variable
     var formData = FormData.fromMap({
       'image': await MultipartFile.fromFile(file.path, filename: fileName ?? path.basename(file.path)),
     });

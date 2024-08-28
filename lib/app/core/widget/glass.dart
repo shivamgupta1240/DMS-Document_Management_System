@@ -5,6 +5,7 @@ class GlassMorphism extends StatelessWidget {
   final Widget child;
   final double start;
   final double end;
+  // ignore: use_super_parameters
   const GlassMorphism({
     Key? key,
     required this.child,
@@ -27,7 +28,7 @@ class GlassMorphism extends StatelessWidget {
               begin: AlignmentDirectional.topStart,
               end: AlignmentDirectional.bottomEnd,
             ),
-            borderRadius: BorderRadius.all(Radius.circular(10)),
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
             border: Border.all(
               width: 1.5,
               color: Colors.white.withOpacity(0.2),

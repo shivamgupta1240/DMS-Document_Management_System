@@ -43,6 +43,7 @@ import 'package:get/get.dart';
 class AppPages {
   AppPages._();
 
+  // ignore: constant_identifier_names
   static const INITIAL = RouterName.splash;
 
   static final routes = [

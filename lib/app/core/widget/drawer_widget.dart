@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/core/values/text_styles.dart';

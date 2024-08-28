@@ -1,3 +1,5 @@
+// ignore_for_file: use_full_hex_values_for_flutter_colors
+
 import 'package:document_management_system/app/core/utils/material_color_generator.dart';
 import 'package:flutter/material.dart';
 

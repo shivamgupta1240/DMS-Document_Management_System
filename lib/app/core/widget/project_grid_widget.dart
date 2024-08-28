@@ -572,7 +572,9 @@ class _ProjectGridWidgetState extends State<ProjectGridWidget> {
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
                               itemBuilder: (context, index) {
+                                // ignore: unused_local_variable
                                 final shareColor = AppColors.shareColors[index % AppColors.shareColors.length];
+                                // ignore: unused_local_variable
                                 final shareTextColor = AppColors.shareTextColors[index % AppColors.shareTextColors.length];
                                 return GestureDetector(
                                   onTap: () {

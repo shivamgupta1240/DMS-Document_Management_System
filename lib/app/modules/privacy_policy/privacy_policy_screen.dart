@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+// ignore: use_key_in_widget_constructors
 class PrivacyPolicyScreen extends BaseView<PrivacyPolicyController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
@@ -111,7 +112,7 @@ class PrivacyPolicyScreen extends BaseView<PrivacyPolicyController> {
                 height: 10.h,
               ),
               Text(
-                description!,
+                description,
                 style: nexaTRegular.copyWith(
                   fontSize: 11.sp,
                   color: AppColors.newColor45,

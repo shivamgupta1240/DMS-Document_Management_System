@@ -81,20 +81,20 @@ abstract class BaseController extends GetxController {
     closeSnackBar();
     Get.showSnackbar(
       GetSnackBar(
-        margin: EdgeInsets.only(
+        margin: const EdgeInsets.only(
           left: 16,
           right: 16,
           top: 8,
         ),
         maxWidth: 700,
         borderRadius: 8,
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         snackStyle: SnackStyle.FLOATING,
         snackPosition: SnackPosition.TOP,
         borderWidth: 0,
         messageText: Text(
           message,
-          style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+          style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
         ),
         icon: Icon(
           renderIcon(type),
@@ -102,17 +102,15 @@ abstract class BaseController extends GetxController {
           size: 20,
         ),
         mainButton: Padding(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               vertical: 0,
               horizontal: 8,
             ),
             child: InkWell(
               onTap: closeSnackBar,
-              child: Container(
-                child: Text(
-                  "Dismiss",
-                  style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
-                ),
+              child: const Text(
+                "Dismiss",
+                style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
               ),
             )),
         shouldIconPulse: false,
@@ -138,6 +136,7 @@ abstract class BaseController extends GetxController {
     Function? onStart,
     Function? onComplete,
   }) async {
+    // ignore: no_leading_underscores_for_local_identifiers
     Exception? _exception;
 
     onStart == null ? showLoading() : onStart();

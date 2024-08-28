@@ -13,6 +13,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
+// ignore: use_key_in_widget_constructors
 class DashboardScreen extends BaseView<DashboardController> {
   @override
   Widget vBuilder(BuildContext context, controller) {

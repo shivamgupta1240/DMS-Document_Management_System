@@ -2,7 +2,6 @@ import 'package:document_management_system/app/core/base/base_controller.dart';
 import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/data/repository/repository.dart';
 import 'package:document_management_system/app/network/exceptions/base_exception.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -21,6 +20,7 @@ class ProjectController extends BaseController {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
+  // ignore: unnecessary_overrides
   void onInit() {
     super.onInit();
   }
@@ -38,10 +38,11 @@ class ProjectController extends BaseController {
       } else {
         showErrorSnackBar(response.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
       }
+    // ignore: unused_catch_stack
     } catch (e, s) {
       isLoading.value = false;
       if (e is BaseException) {
-        showErrorSnackBar(e.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
+        showErrorSnackBar(e.message);
       } else {
         showErrorSnackBar(AppValues.DEFAULT_ERROR_MESSAGE);
       }

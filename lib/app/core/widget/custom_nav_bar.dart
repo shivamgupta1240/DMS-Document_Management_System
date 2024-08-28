@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/app_values.dart';
 import 'package:document_management_system/app/modules/main/controller/bottom_nav_controller.dart';
@@ -7,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+// ignore: use_key_in_widget_constructors
 class CustomBottomNavBar extends StatelessWidget {
   final MainController mainController = Get.find();
   final BottomNavController bottomNavController = Get.find();

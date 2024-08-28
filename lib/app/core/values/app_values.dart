@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names, non_constant_identifier_names
+
 abstract class AppValues {
   static const double padding = 16;
   static const double padding_zero = 0;

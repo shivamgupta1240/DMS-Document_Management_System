@@ -27,7 +27,9 @@ abstract class BaseRemoteSource {
         var res = GenericReponseWrapper.fromJson(dioError.response?.data);
         throw BaseException(message: res.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
       } catch (error, s) {
+        // ignore: avoid_print
         print("222");
+        // ignore: avoid_print
         print(s);
         if (error is BaseException) {
           rethrow;
@@ -35,6 +37,7 @@ abstract class BaseRemoteSource {
           throw BaseException(message: AppValues.DEFAULT_ERROR_MESSAGE);
         }
       }
+    // ignore: unused_catch_stack
     } catch (error, s) {
       throw BaseException(message: AppValues.DEFAULT_ERROR_MESSAGE);
     }

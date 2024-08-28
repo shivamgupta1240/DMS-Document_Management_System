@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:document_management_system/app/core/base/base_view.dart';
 import 'package:document_management_system/app/core/values/app_colors.dart';
 import 'package:document_management_system/app/core/values/app_values.dart';
@@ -10,6 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+// ignore: use_key_in_widget_constructors
 class NotificationScreen extends BaseView<NotificationController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
@@ -83,7 +86,7 @@ class NotificationScreen extends BaseView<NotificationController> {
                                               ? Container(
                                                   height: 22.w,
                                                   width: 22.w,
-                                                  decoration: BoxDecoration(
+                                                  decoration: const BoxDecoration(
                                                     color: AppColors.newColor2,
                                                     shape: BoxShape.circle,
                                                   ),

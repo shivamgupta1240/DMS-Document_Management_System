@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class SplashScreen extends StatefulWidget {
+  // ignore: use_super_parameters
   const SplashScreen({Key? key}) : super(key: key);
 
   @override

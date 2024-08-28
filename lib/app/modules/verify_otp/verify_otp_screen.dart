@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:otp_pin_field/otp_pin_field.dart';
 
+// ignore: use_key_in_widget_constructors
 class VerifyOtpScreen extends BaseView<VerifyOtpController> {
   @override
   Widget vBuilder(BuildContext context, controller) {
