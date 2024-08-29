@@ -157,8 +157,9 @@ class NotificationScreen extends BaseView<NotificationController> {
                             height: 40.r,
                           ),
                           ListView.builder(
-                            itemCount: 4,
+                            itemCount: 12,
                             shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
                             itemBuilder: (context, index) {
                               final color = AppColors.notificationColors[index % AppColors.notificationColors.length];
                               return notificationWidget(
