@@ -19,18 +19,18 @@ abstract class BaseRemoteSource {
       return response;
     } on DioException catch (dioError, s) {
       if (kDebugMode) {
-        print("111 ${dioError.message}");
-        print("111 ${dioError.stackTrace}");
-        print(s);
+        debugPrint("111 ${dioError.message}");
+        debugPrint("111 ${dioError.stackTrace}");
+        debugPrint(s.toString());
       }
       try {
         var res = GenericReponseWrapper.fromJson(dioError.response?.data);
         throw BaseException(message: res.message ?? AppValues.DEFAULT_ERROR_MESSAGE);
       } catch (error, s) {
         // ignore: avoid_print
-        print("222");
+        debugPrint("222");
         // ignore: avoid_print
-        print(s);
+        debugPrint(s.toString());
         if (error is BaseException) {
           rethrow;
         } else {
@@ -54,7 +54,7 @@ abstract class BaseRemoteSource {
 //     return response;
 //   } on DioError catch (dioError, s) {
 //     Exception exception = handleDioError(dioError);
-//     print('<>>>>>>>>>>>>><<<<<<<<<<<<<<<$s');
+//     debugPrint('<>>>>>>>>>>>>><<<<<<<<<<<<<<<$s');
 //     logger.e("Throwing error from repository: >>>>>>> $exception : ${(exception as BaseException).message}");
 //     throw exception;
 //   } catch (error) {

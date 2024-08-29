@@ -42,10 +42,10 @@ class UploadScreen extends BaseView<UploadController> {
                           ),
                           InkWell(
                             onTap: () {
-                              print(controller.fileNameFocusNode.hasFocus);
-                              print(controller.projectNameFocusNode.hasFocus);
-                              print(controller.searchTagsFocusNode.hasFocus);
-                              print("<<<<<<<<<<<<<<<<<");
+                              debugPrint(controller.fileNameFocusNode.hasFocus.toString());
+                              debugPrint(controller.projectNameFocusNode.hasFocus.toString());
+                              debugPrint(controller.searchTagsFocusNode.hasFocus.toString());
+                              debugPrint("<<<<<<<<<<<<<<<<<");
                             },
                             child: Container(
                               padding: EdgeInsets.symmetric(horizontal: 14.r, vertical: 17.r),

@@ -87,8 +87,8 @@ class Repository extends BaseRemoteSource {
     //   });
     // } catch (e, s) {
     //   if (kDebugMode) {
-    //     print(e);
-    //     print(s);
+    //     debugPrint(e);
+    //     debugPrint(s);
     //   }
     //   rethrow;
     // }
@@ -128,8 +128,8 @@ class Repository extends BaseRemoteSource {
       });
     } catch (e, s) {
       if (kDebugMode) {
-        print(e);
-        print(s);
+        debugPrint(e.toString());
+        debugPrint(s.toString());
       }
       rethrow;
     }

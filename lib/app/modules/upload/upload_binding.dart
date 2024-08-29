@@ -142,10 +142,10 @@ class UploadController extends BaseController {
         // API method
         // await uploadMultipleAudioFiles(result.files);
       } else {
-        print('No files selected.');
+        debugPrint('No files selected.');
       }
     } else {
-      print('Permission denied.');
+      debugPrint('Permission denied.');
     }
   }
 
