@@ -30,3 +30,5 @@ Goto -> Edit Configurations -> In Dart Entrypoint select the path of main_dev.da
 
 To run the app in Prod env :
 Goto -> Edit Configurations -> In Dart Entrypoint select the path of main_prod.dart file
+
+APK - https://drive.google.com/file/d/1VYH60Ym1CCVFrYujwo6WqQu_UxoP7pV7/view?usp=sharing
